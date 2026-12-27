@@ -1,5 +1,5 @@
 'use strict';
-// Local STEP and STL meshes are visual overlays only. Never let a project request external geometry.
+// Keep visual meshes local. A reviewed STEP section is saved separately. Never let a project request external geometry.
 globalThis.CadMesh=(()=>{
  const map=new Map(),limit=100000;
  const key=d=>JSON.stringify([d.brand,d.model,d.ohm]);
@@ -54,6 +54,11 @@ globalThis.CadMesh=(()=>{
  // Cache one shaded orthographic projection. Repeated drivers use translations of the same view.
  function draw(d,proj,e){
   const m=get(d);if(!m)return '';
+  const mount=d.accessory?.mount||d.mount;
+  if(mount){
+   if(mount.axis!==m.axis||Math.abs(mount.offset-m.offset)>.001||mount.meshId&&globalThis.fitId?.(m)!==mount.meshId)return '';
+   e={...e,x:e.x-mount.center[0],y:e.y-mount.center[1]};
+  }
   const c=proj(e.x,e.y,0);
   const axes=[[1,0,0],[0,1,0],[0,0,1]].map(([x,y,z])=>proj(e.x+x,e.y+y,z).map((a,i)=>a-c[i]));
   const hash=axes.flat().map(n=>n.toFixed(7)).join(',');

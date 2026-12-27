@@ -1,4 +1,7 @@
-CM LautsprecherCAD 0.2.3
+CM LautsprecherCAD 0.2.4
+
+F1 öffnet die durchsuchbare Hilfe. Handbuch als PDF gibt alle Kapitel aus.
+Das Herzsymbol führt zum Entwicklerprofil, zu GitHub und zu PayPal.
 
 Öffne unter Neu eine Vorlage oder lade eine .cmls-Datei.
 Ändere die Bestückung über Chassis und die Stückzahl über + und −.
@@ -20,6 +23,15 @@ Unter CAD innen siehst du die Lage von Chassis und Zubehör.
 Daten → CAD & 3D öffnet Zeichnungen und den STEP- und STL-Import.
 Die Windows-App lädt Herstellerdateien im Hintergrund, insgesamt rund 206 MB.
 Unter CAD innen → 3D-Modellverwaltung lässt sich der Abruf abschalten.
+
+Öffne STEP im Projekt prüfen. Vergleiche Einbaumaße und Bohrbild mit dem
+Original. Passe den Vorbohrer bei Bedarf an. Ins Projekt übernehmen speichert
+die Konturen im Entwurf. Nach einer Änderung der Plattenstärke erneut prüfen.
+Nur bestätigte Durchbrüche und Bohrungen werden übernommen.
+Taschen, Einfräsungen für den Flansch und Senkungen im CAM ergänzen.
+
+Unter Bassreflex die Öffnungsform auswählen. Die Maße beschreiben den
+freien Luftweg. Die Wandstärke vergrößert den benötigten Ausschnitt.
 
 Unter Exportieren findest du die Werkstattdateien und den Einkauf.
 Die Bezugsquellen unterscheiden Artikelbeispiele und Händlersuchen.

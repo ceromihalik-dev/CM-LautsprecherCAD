@@ -9,7 +9,7 @@ globalThis.ModelManager=(()=>{
  const templates=()=>Accessories.catalog.concat(modelData.filter(q=>q.product).map(template));
  const fitting=a=>{
   const product=byId(a.modelId)?.product;
-  return {accessory:a,brand:'Zubehör',model:product||a.label,ohm:product?0:[a.shape,a.w,a.h,a.outerW,a.outerH,a.depth].join('/'),cut:a.w,outer:Math.max(a.outerW,a.outerH),depth:a.depth};
+  return {accessory:a,brand:'Zubehör',model:product||a.label,ohm:product?0:a.mount?.meshKey||[a.shape,a.w,a.h,a.outerW,a.outerH,a.depth].join('/'),cut:a.w,outer:Math.max(a.outerW,a.outerH),depth:a.depth};
  };
  const target=q=>q.product?fitting(template(q)):stock.find(d=>d.brand===q.brand&&d.model===q.model&&d.ohm===q.ohm);
  const ready=q=>CadMesh.get(target(q));

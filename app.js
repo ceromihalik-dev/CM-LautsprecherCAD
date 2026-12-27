@@ -63,10 +63,26 @@ function head(){
  document.title=(dirty?'• ':'')+p.title+' | CM LautsprecherCAD';
  refresh('nav',button('new','new','Neu')+button('open','folder','Öffnen')+button('save','save','Speichern','','Projekt speichern · Strg+S')+
  '<span class="sep"></span>'+button('updates','rotate',autoState?.phase==='download'?autoState.progress+' %':'Updates')+
- ib('theme',document.documentElement.classList.contains('light')?'moon':'sun','Design wechseln')+ib('help','help','Hilfe · F1')+button('export','download','Exportieren','export'));
+ ib('theme',document.documentElement.classList.contains('light')?'moon':'sun','Design wechseln')+ib('help','help','Hilfe und Handbuch · F1')+ib('about','heart','Entwickler und Spenden')+button('export','download','Exportieren','export'));
  refresh('ribbon',(p.form?[['model','box','Schnittmodell'],['sim','wave','Simulation'],['plans','layers','Bauplan']]:[['model','box','3D-Modell'],['inside','box','CAD innen'],['front','ruler','Schallwand'],['sim','wave','Simulation'],['weiche','cross','Frequenzweiche'],['pcb','chip','Platine'],['plans','layers','Bauplan']]).map(([key,i,t])=>button(key,i,t,tab===key?'on':'')).join('')+
  '<span class="sep"></span>'+button('accessory','layers','Zubehör',tab==='accessory'?'on':'')+button('shapes','layers','Bauformen')+button('catalog','library','Chassis')+button('nest','nest','CM Nesting')+
  '<div class="spacer"></div>'+button('undo','undo','','icon','Rückgängig · Strg+Z',!historyStack.length)+button('redo','undo','','icon flip','Wiederholen · Strg+Y',!redoStack.length));
+}
+function portSettings(){
+ const g=Ports.geometry(p),custom=Ports.custom(p),round=g.shape==='rounded';
+ const choices=Object.entries(Ports.options).map(([k,label])=>'<option value="'+k+'" '+(k===g.shape?'selected':'')+'>'+label+'</option>').join('');
+ const tune=fld('fb','Abstimmung','Hz'),wall=fld('wall','Wand','mm');
+ const cut=custom?fmt(g.w,2)+' × '+fmt(g.h,2)+' mm':'Ø '+fmt(g.w,2)+' mm';
+ return '<section>'+topRow('Bassreflex',ib('portHelp','help','Kanal und Abstimmung erklären'))+
+ '<label>Öffnungsform<select data-key="portShape">'+choices+'</select></label>'+
+ (custom?fields(fld('portW','Breite innen','mm'),fld('portH','Höhe innen','mm'))+
+  (round?fields(tune,wall,fld('portR','Radius innen','mm')):fields(tune,wall)):
+  fields(tune,fld('port','Innen-Ø','mm'),wall))+
+ '<div style="height:14px"></div>'+summary([
+  ['Freier Querschnitt',num(g.area/100,2,' cm²')],['Ausschnitt',cut],
+  ...(round?[['Radius außen',num(g.outerR,2,' mm')]]:[]),
+  ['Länge inkl. Front',r.L>=p.t?num(r.L,1,' mm'):'prüfen']])+
+ (custom?note('Gerader Einsatz, außen bündig. Die Länge ist ein Näherungswert. Abstimmung nach dem Einbau messen.'):'')+'</section>';
 }
 function right(){
  if(tab==='inside')return insideSettings();
@@ -77,14 +93,13 @@ function right(){
  '<div style="margin-top:12px">'+fields(fld('w','Breite','mm'),fld('h','Höhe','mm'),fld('d','Tiefe','mm'))+'</div>'+
  '<div class="row btns"><div style="flex:1.8">'+sel('material','Material',['Birke Multiplex','MDF','Sperrholz','Spanplatte'])+'</div><div style="flex:1">'+fld('t','Stärke','mm')+'</div></div>'+
  fields(fld('loss',isMW()?'Einbauten Bass':'Einbauten','l'),sel('fill','Dämmung',['Ohne','Wandauflage','Locker gefüllt']))+
- note(isMW()?'Die Gehäuseart und das Zielvolumen gelten für den Bass. Die übrigen Kammern sind geschlossen.':'Außenmaße je Box. Verdrängung aller Einbauten ohne Rohr selbst eintragen.')+(p.auto&&p.sizing?note('Ziel je Hauptchassis · '+num(p.sizing.net/p.sizing.count,2,' l')+' netto'):'')+'</section>';
- const port=r.br?'<section>'+topRow('Bassreflexrohr',ib('portHelp','help','Rohrabstimmung erklären'))+fields(fld('fb','Abstimmung','Hz'),fld('port','Innen-Ø','mm'),fld('wall','Wand','mm'))+
- '<div style="height:14px"></div>'+summary([['Rohrlänge inkl. Front',r.L>=p.t?num(r.L,1,' mm'):'prüfen'],['Ausschnitt',num(p.port+2*p.wall,2,' mm')]],false)+'</section>':'';
+ note(isMW()?'Die Gehäuseart und das Zielvolumen gelten für den Bass. Die übrigen Kammern sind geschlossen.':'Außenmaße je Box. Verdrängung aller Einbauten ohne Kanal selbst eintragen.')+(p.auto&&p.sizing?note('Ziel je Hauptchassis · '+num(p.sizing.net/p.sizing.count,2,' l')+' netto'):'')+'</section>';
+ const port=r.br?portSettings():'';
  let specific='';
  if(tab==='front')specific=stackControls()+'<section>'+topRow('Mittelpunkte',button('center','target','Verteilen','link'))+note('Von links und oben in mm. Ausschnitte direkt in der Zeichnung verschieben.')+r.entries.map((e,i)=>'<div class="note" style="margin:12px 0 6px">'+(i+1)+' · '+esc(e.label)+'</div>'+fields(...['x','y'].map(k=>fld('',k.toUpperCase(),'mm',e[k],'data-pos="'+i+'-'+k+'"')))).join('')+'</section>';
  if(tab==='sim')specific='<section>'+topRow(isMW()?'Bassvergleich':'Vergleich')+button('pin','layers',refSim?'Vergleich ersetzen':'Kurve merken','normal full')+(refSim?button('unpin','x','Vergleich entfernen','link full'):'')+(r.br?'<div class="btns">'+fld('ql','Angenommene Verlustgüte QL')+'</div>':'')+'</section>';
  if(['weiche','pcb'].includes(tab)&&x&&!isMW())specific='<section>'+topRow('Filter')+fld('freq','Trennfrequenz','Hz')+'<label>Flankensteilheit<select data-key="order"><option value="1" '+(p.order===1?'selected':'')+'>6 dB/Okt. · 1. Ordnung</option><option value="2" '+(p.order===2?'selected':'')+'>12 dB/Okt. · Butterworth</option></select></label><div style="height:16px"></div>'+summary([['Tiefton',num(r.low,2,' Ω')],['Hochton',num(Wiring.ways(p).at(-1).ohm,2,' Ω')],['Minimum im Modell',num(x.minimum.ohm,2,' Ω')]])+note('Reine Widerstandslasten. Die reale Impedanz muss gemessen werden.')+'</section>';
- const volume='<section>'+topRow(isMW()?'Basskammer':'Volumen')+summary([['Innen brutto',num(r.gross,2,' l')],['Einbauten','− '+num(p.loss,2,' l')],...(r.br?[['Rohr im Innenraum','− '+num(r.pv,2,' l')]]:[]),['Netto',r.net>0?num(r.net,2,' l'):'prüfen']],true)+'</section>';
+ const volume='<section>'+topRow(isMW()?'Basskammer':'Volumen')+summary([['Innen brutto',num(r.gross,2,' l')],['Einbauten','− '+num(p.loss,2,' l')],...(r.br?[['Kanal im Innenraum','− '+num(r.pv,2,' l')]]:[]),['Netto',r.net>0?num(r.net,2,' l'):'prüfen']],true)+'</section>';
  return (isMW()&&['weiche','sim','pcb'].includes(tab)?multiControls():'')+specific+(isMW()&&['plans','front'].includes(tab)?mwSettings():'')+common+(isMW()&&!['plans','front'].includes(tab)?mwSettings():'')+port+volume+'<section>'+button('tips','auto','Entwurf prüfen','primary full')+'</section>';
 }
 function footer(){
@@ -121,7 +136,7 @@ function center(){
  '<div class="strip">'+graph('bass',true)+'</div>'+stats();
  if(tab==='sim')return '<div class="page">'+(p.extra?.length?callout('Nur der Hauptweg wird simuliert. Zusatzchassis benötigen eine akustische Trennung. Verdrängung einschließlich der separaten Kammern eingeben.'):'')+'<div class="bigtitle"><h2>Simulation</h2>'+button('curveCSV','download','Rechenwerte als CSV','normal small','Berechnete Punkte als CSV')+'</div><div class="sheet">'+graph()+'</div><div class="sheet">'+graph('delay')+'</div>'+
  '<div class="sheet">'+topRow('Kleinsignalmodell')+note('Relativer Pegel bezogen auf den Durchlassbereich. Die gestrichelte Horizontale markiert −3 dB. Die Kurve enthält weder den Raum noch die Frequenzweiche, Schallwandbeugung, Maximalpegel oder Verzerrungen.')+
- (r.sim?'<div style="height:14px"></div>'+summary([['f₃',num(r.sim.f3,2,' Hz')],...(r.br?[['Verlustgüte QL',num(p.ql,2)],['f₃ ohne Rohr, Öffnung verschlossen',num(r.sealed?.f3,2,' Hz')]]:[['Resonanz Fc',num(r.sim.fc,2,' Hz')],['Systemgüte Qtc',num(r.sim.qc,3)]]),['Pegel bei 40 Hz',num(r.sim.db(40),2,' dB')],['Laufzeit bei 40 Hz',num(r.sim.delay(40),2,' ms')]]):'')+'</div></div>'+stats();
+ (r.sim?'<div style="height:14px"></div>'+summary([['f₃',num(r.sim.f3,2,' Hz')],...(r.br?[['Verlustgüte QL',num(p.ql,2)],['f₃ ohne Kanal, Öffnung zu',num(r.sealed?.f3,2,' Hz')]]:[['Resonanz Fc',num(r.sim.fc,2,' Hz')],['Systemgüte Qtc',num(r.sim.qc,3)]]),['Pegel bei 40 Hz',num(r.sim.db(40),2,' dB')],['Laufzeit bei 40 Hz',num(r.sim.delay(40),2,' ms')]]):'')+'</div></div>'+stats();
  if(tab==='plans')return planPage();
  if(Multi.eligible(p))return '<div class="page"><div class="sheet">'+topRow('Getrennte Kammern und Weiche')+note('Zusatzgruppen liegen zwischen Bass und Hochtöner. Die Mitteltöner folgen der Reihenfolge in der Bestückung. Für getrennte Kammern werden die Öffnungen neu verteilt.')+button('mwEnable','wave',(2+p.extra.length)+' Wege berechnen','primary full btns')+'</div></div>';
  if(p.extra?.length||!p.bass)return '<div class="page"><div class="sheet">'+topRow('Mehrere Chassistypen')+note('Das Gehäuse berücksichtigt alle Chassis. Die Weiche kann einen Hauptweg aus gleichen Treibern und genau einen Hochtöner berechnen. Für die aktuelle Bestückung wird deshalb keine Platine erzeugt.')+button('plans','layers','Bauplan ansehen','normal btns')+'</div></div>';
@@ -145,8 +160,8 @@ function planPage(){
  note(esc(p.material)+' · '+fmt(p.t)+' mm · '+fmt(r.surface,3)+' m² vor Verschnitt. Die Front und Rückwand decken die gesamte Fläche ab.')+'</div>'+
  (isMW()?multiChamberPanel():'')+
  '<div class="sheet">'+topRow('Chassis für alle Boxen')+table(['Modell','Je Box','Gesamt','Daten'],Box.groups(p).map(g=>[esc(g.driver.brand+' '+g.driver.model),g.qty,g.qty*p.boxes,esc(g.driver.kind||'Projekt')]))+'</div>'+
- '<div class="sheet">'+topRow('Schallwand',button('front','edit','Bearbeiten','link'))+table(['Ausschnitt','X links','Y oben','Ø'],r.entries.map(q=>[esc(q.label),fmt(q.x,3),fmt(q.y,3),fmt(q.d)]))+note('Alle Mittelpunkte in mm von links oben. Vor dem Fräsen am Chassis prüfen. Schrauben, Senkungen und Anschlussfeld separat anzeichnen.')+'</div>'+
- '<div class="sheet">'+topRow('Montage')+'<ol><li>Rohmaße und Materialdicke prüfen. Platten zuschneiden, Ausschnitte vorfräsen und Chassis probeweise einsetzen.</li><li>Boden und Deckel zwischen die durchgehenden Seiten setzen. Rechtwinklig verleimen. Rückwand vollflächig auf die Kanten setzen.</li><li>Anschlussfeld und Kabelwege planen. Streben, Weiche und Dämmung befestigen. '+esc(r.damping)+'</li><li>'+(r.br?'Rohr mit '+num(r.L,1)+' mm Gesamtlänge einpassen. ':'')+'Front luftdicht verleimen. Chassis mit Dichtband einsetzen und verschrauben.</li><li>Verdrahtung, Impedanz und Polarität kontrollieren. Bei kleinem Pegel auf Undichtigkeiten prüfen und anschließend messen.</li></ol>'+button('export','download','Werkstattunterlagen','primary full')+'</div></div>';
+ '<div class="sheet">'+topRow('Schallwand',button('front','edit','Bearbeiten','link'))+table(['Ausschnitt','X links','Y oben','Maße'],r.entries.map(q=>[esc(q.label),fmt(q.x,3),fmt(q.y,3),q.mount?fitLabel(q.mount):q.kind==='br'&&q.shape?Ports.geometry(p).holeLabel:'Ø '+fmt(q.d)]))+note('Alle Mittelpunkte in mm von links oben. Vor dem Fräsen am Chassis prüfen. Übernommene Bohrbilder im Fräsplan prüfen. Senkungen separat anzeichnen.')+'</div>'+
+ '<div class="sheet">'+topRow('Montage')+'<ol><li>Rohmaße und Materialdicke prüfen. Platten zuschneiden, Ausschnitte vorfräsen und Chassis probeweise einsetzen.</li><li>Boden und Deckel zwischen die durchgehenden Seiten setzen. Rechtwinklig verleimen. Rückwand vollflächig auf die Kanten setzen.</li><li>Anschlussfeld und Kabelwege planen. Streben, Weiche und Dämmung befestigen. '+esc(r.damping)+'</li><li>'+(r.br?'Reflexkanal ('+Ports.geometry(p).label+') mit '+num(r.L,1)+' mm Gesamtlänge einpassen. ':'')+'Front luftdicht verleimen. Chassis mit Dichtband einsetzen und verschrauben.</li><li>Verdrahtung, Impedanz und Polarität kontrollieren. Bei kleinem Pegel auf Undichtigkeiten prüfen und anschließend messen.</li></ol>'+button('export','download','Werkstattunterlagen','primary full')+'</div></div>';
 }
 function drawModel(){
  if(tab==='inside')return cadPaint();
@@ -275,7 +290,7 @@ function tips(){
  '<div class="row btns">'+button('front','ruler','Schallwand','normal')+button('target','target','Volumen anpassen','normal')+'</div>');
 }
 function targetDialog(){
- show('Tiefe aus Nettovolumen',note('Breite, Höhe und Plattenstärke bleiben gleich. Die Rechnung zieht Einbauten und gegebenenfalls das Reflexrohr ab.')+
+ show('Tiefe aus Nettovolumen',note('Breite, Höhe und Plattenstärke bleiben gleich. Die Rechnung zieht Einbauten und gegebenenfalls den Reflexkanal ab.')+
  '<div class="btns">'+fld('target','Zielvolumen je Box','l',p.target,'id="targetVol"')+'</div>'+
  (r.ideal&&!r.br?button('ideal',null,'Qtc 0,707 · '+fmt(r.ideal,2)+' l übernehmen','link btns'):'')+
  '<div class="callout btns" id="calculated"></div><div class="btns">'+button('setDepth','check','Tiefe übernehmen','primary full')+'</div>');
@@ -283,7 +298,7 @@ function targetDialog(){
   const v=Number($('targetVol').value),depth=Box.depthFor(p,v);
   const candidate={...p,d:+depth.toFixed(2)},res=Box.solve(candidate);
   const ok=v>=.1&&v<=10000&&depth>=60&&depth<=2500&&r.iw>0&&r.ih>0&&Math.abs(res.net-v)<Math.max(.1,.001*v)&&(!res.br||res.L>=p.t&&res.L<depth-p.t);
-  $('calculated').textContent=ok?'Neue Außentiefe '+fmt(depth,2)+' mm'+(res.errors.length?' · '+res.errors[0]:''):'Volumen oder Rohr passt nicht in den zulässigen Bereich.';
+  $('calculated').textContent=ok?'Neue Außentiefe '+fmt(depth,2)+' mm'+(res.errors.length?' · '+res.errors[0]:''):'Volumen oder Kanal passt nicht in den zulässigen Bereich.';
   modal.querySelector('[data-do=setDepth]').disabled=!ok;
  };
  $('targetVol').oninput();
@@ -304,15 +319,9 @@ $('projectFile').onchange=async e=>{
  if(f.size>4*1024*1024)return notify('Projekt größer als 4 MB.');
  try{openString(await f.text());}catch(err){notify(err.message);}
 };
-function help(){
- show('CM LautsprecherCAD · Hilfe','<div class="guide">'+
- '<h3>Eine Box planen</h3><ol><li>Unter „Neu“ eine Vorlage wählen. Die Bibliothek sortiert Modelle nach Hersteller. T/S steht für die Daten der Basssimulation, CAD für die Montageabmessungen. Die Quellenfilter unterscheiden Herstellerangaben, Tests, Archive und eigene Einträge. Mit einem Klick auf den Projektnamen umbenennen. „Einsatz“ ändert nur den Nutzungshinweis. Vorlagen ändern auch die Bestückung und Maße.</li><li>„Chassis hinzufügen“ ergänzt die Box. Ein Klick auf eine bestehende Gruppe ersetzt diese gezielt. Plus und Minus ändern die Stückzahl, der Papierkorb entfernt eine ganze Gruppe. „Boxen“ zählt vollständige Gehäuse. Bis zu zwölf Chassis je Box sind möglich. Zusatzchassis werden in der Konstruktion, im Bauplan und beim Export berücksichtigt. Für drei oder vier Wege nutze die Standbox-Vorlagen. Bei passender Bestückung aktiviert die linke Schaltfläche die Kammern und die Mehrwegeweiche. Die mittleren Gruppen sind von tief nach hoch geordnet. Jedes Chassis hat ein eigenes Lötaugenpaar. Die Platine verschaltet die Gruppen. Wähle die Verschaltung je Gruppe. Die erste Zahl nennt parallele Stränge, die zweite Chassis in Reihe. Die Weiche versorgt auch zehn Chassis, verteilt auf zwei bis vier Wege. Das Weichenpaket enthält den Verdrahtungsplan.</li><li>Die Größenautomatik passt Gehäuse und Reflexrohr bei Änderungen der Bestückung an. Für feste Maße ausschalten. Außenmaße und Plattenstärke in mm eintragen. Das Feld „Einbauten“ ist die geschätzte Verdrängung aller Chassis, Streben, Weiche und Anschlüsse in Litern pro Box. Die Verdrängung des Rohres wird berechnet.</li><li>In „Schallwand“ ändern die Pfeile die Reihenfolge der Chassis oder Kammern. Kreise verschieben oder die Mittelpunkte eingeben. „Verteilen“ zentriert alle Öffnungen neu. Bei einer Bestückungsänderung oder einem Wechsel des Gehäusetyps setzt das Programm die Positionen zurück.</li><li>„Kurve merken“ unter „Simulation“ ermöglicht einen Vergleich nach Änderungen. Werte an der Maus ablesen. Der Merker gilt bis zum nächsten Projekt.</li><li>Für einen Zweiwegeentwurf Trennfrequenz und Ordnung wählen. Vor einer Bestellung Schaltung und Baugrößen prüfen. Beide Wege am fertigen Gehäuse messen, Pegel abgleichen und die Polung testen.</li><li>Über „Exportieren“ den Bauplan als PDF oder alle Werkstattunterlagen als ZIP speichern. In CM Nesting die .cmnest-Datei öffnen und Plattenbestand, Fräser und Abstände festlegen.</li></ol>'+
- '<h3>CAD innen</h3>'+note('Mit der Maus drehen und mit dem Mausrad zoomen. Öffne in der Chassisliste „Daten“ und „CAD & 3D“ zum Anzeigen der Quellen oder zum Zuordnen einer eigenen STEP-, STP- oder STL-Datei. Geprüfte Einbaumaße bleiben für alle Baupläne maßgeblich.')+'<h3>Zubehör und Einkauf</h3>'+note('Unter Zubehör eine Fläche wählen und die Teile direkt auf das Holz ziehen. Fang einblenden oder ein Teil gegenüber kopieren. Alt unterdrückt den Fang. Maße und Verdrängung nach dem Originalteil anpassen. Unter Exportieren findest du die Bezugsquellen mit Gesamtmengen für alle Boxen. Händlerseiten öffnen erst nach einem Klick im Browser.')+'<h3>Weitere Bauformen</h3>'+note('Unter Bauformen findest du eigene Entwürfe für Transmissionline, mehrere Hörner, offene Schallwand, Dipole sowie Bandpass. Diese Varianten besitzen einen eigenen Schnittplan, feste Treiberanzahl und ein eigenes Berechnungsmodell. Parameter manuell anpassen und die Erklärung der Kurve beachten. Die Funktion „Mit Hauptchassis“ übernimmt den Haupttreiber in eine neue Vorlage.')+'<h3>Mehrwegesysteme</h3>'+note('Auf der rechten Seite kannst du die lichten Kammerhöhen und den Einbauverlust je Kammer ändern. Die Basskammer erhält die verbleibende Höhe. „Anpassen“ verteilt die Chassis und passt die Außenmaße an. Beim Wechsel der Ordnung wird die Polung zurückgesetzt. Die Automatik liefert Startwerte. Unter Simulation je Weg FRD und ZMA laden, um die Filter mit eigenen Messungen zu prüfen. Das Werkstattpaket enthält die Modellkurve. Messreihen separat exportieren.')+'<h3>Eigene Daten und Projekte</h3>'+note('Strg+S speichert eine .cmls-Datei mit den verwendeten Chassisdaten. Strg+O öffnet ein Projekt. Strg+Z und Strg+Y machen Änderungen rückgängig oder wiederholen sie. Eigene Chassis liegen zusätzlich lokal in der Bibliothek. Über „JSON“ verlustfrei sichern. „CSV“ exportiert die gesamte Bibliothek für Tabellenprogramme und vereinfacht Sonderzeichen. Beim Import sind JSON-Listen oder UTF-8-CSV mit Semikolon und ohne Textqualifizierer möglich.')+
- note('Spalten der CSV · brand, model, role, ohm, fs, qts, vas, sd, xmax, outer, cut, depth, source. Leere Messfelder bleiben leer. Rollen · Bass, Breitband, Mittelton, Hochton oder Subwoofer.')+
- '<h3 style="margin-top:18px">Grenzen der Berechnung</h3>'+note('Thiele/Small-Kleinsignalmodell mit gleicher Anregung aller Tieftöner in einer Kammer. Das Grundmodell der Weiche verwendet konstante Widerstände. Unter „Frequenzweiche“ können vier Messdateien inklusive Phase für eine separate Simulation und CSV-Ausgabe eingelesen werden. Die Messdaten gelten für die Sitzung. Eine Raum- oder Fahrzeugsimulation fehlt. Dämpfung, mechanische Belastung und Dauerleistung separat prüfen.')+'</div>');
-}
 async function act(a){
  const [op,key]=a.split(':');
+ if(op.startsWith('fit'))return fitAction(op,key);
  if(op.startsWith('part'))return accessoryAction(op,key);
  if(op.startsWith('supplier'))return supplierAction(op,key);
  if(op.startsWith('cad')&&op!=='cad')return cadAction(op,key);
@@ -362,7 +371,7 @@ async function act(a){
     if(appApi)await appApi.source(staged.source);else window.open(staged.source,'_blank','noopener,noreferrer');
    }break;
   }
-  case 'sizeInfo':show('Automatische Gehäusegröße',note('Beim Wechsel der Bestückung prüft die Software den Platz für die Körbe und die Tiefe. Die Stückzahl des Hauptwegs skaliert das Nettovolumen und bei Bassreflex die Rohrfläche. Die Abstimmfrequenz bleibt gleich. Kontrolliere den Rohrdurchmesser und die tatsächliche Verdrängung aller Einbauten.')+note('Die Automatik verwendet die zuletzt manuell eingestellten Außenmaße als Ausgangspunkt. Sie schätzt keine fehlenden Chassismaße. Mit abgeschalteter Automatik bleiben Breite, Höhe, Tiefe und Rohr bei Änderungen der Stückzahl fest. Die Anzahl ganzer Boxen ändert nur den Materialbedarf.')+button('fitBox','target','Jetzt an Bestückung anpassen','primary full btns'));break;
+  case 'sizeInfo':show('Automatische Gehäusegröße',note('Beim Wechsel der Bestückung prüft die Software den Platz für die Körbe und die Tiefe. Die Stückzahl des Hauptwegs skaliert das Nettovolumen und bei Bassreflex den Kanalquerschnitt. Die Abstimmfrequenz bleibt gleich. Kontrolliere die Kanalmaße und die tatsächliche Verdrängung aller Einbauten.')+note('Die Automatik verwendet die zuletzt manuell eingestellten Außenmaße als Ausgangspunkt. Sie schätzt keine fehlenden Chassismaße. Mit abgeschalteter Automatik bleiben Breite, Höhe, Tiefe und Kanal bei Änderungen der Stückzahl fest. Die Anzahl ganzer Boxen ändert nur den Materialbedarf.')+button('fitBox','target','Jetzt an Bestückung anpassen','primary full btns'));break;
   case 'fitBox':manageGroup('fit');break;
   case 'custom':custom();break;
   case 'copyDriver':custom(staged);break;
@@ -388,17 +397,17 @@ async function act(a){
   case 'ideal':$('targetVol').value=r.ideal.toFixed(2);$('targetVol').oninput();break;
   case 'setDepth':{const v=Number($('targetVol').value);modal.close();changed(()=>{delete p.sizing;p.target=v;p.d=+Box.depthFor(p,v).toFixed(2);});break;}
   case 'tips':tips();break;
-  case 'portHelp':show('Reflexrohr',note('Ein gerades Rohr vorn, außen bündig und innen frei. Die Länge umfasst die Frontplatte. Die Rechnung verwendet 343 m/s und eine Endkorrektur von 0,732 × Innendurchmesser. Die freie Länge im Inneren verdrängt inklusive Rohrwand Volumen. Die reale Abstimmung am aufgebauten Gehäuse über den Impedanzverlauf prüfen.'));break;
+  case 'portHelp':show('Bassreflexkanal',note('Breite, Höhe und Eckradius gelten für den freien Luftweg. Die Fräskontur enthält die Wandstärke. Bei „Oval“ ist die Öffnung innen eine Ellipse. Für einen Schlitz mit halbrunden Enden wählst du „Abgerundeter Schlitz“ und setzt den Radius auf die halbe kurze Seite.')+
+   note('Beim Formwechsel bleibt der freie Querschnitt im Rahmen der Maßgrenzen annähernd gleich. Der gerade Kanal beginnt bündig an der Außenfläche und endet frei im Gehäuse. Die Länge enthält die Frontplatte. Die Verdrängung im Innenraum berücksichtigt die Wände des Kanals.')+
+   note('Berechnet mit 343 m/s und einer Endkorrektur von 0,732 × Durchmesser eines flächengleichen Kreises. Bei schmalen Schlitzen und in Wandnähe ist die Abstimmung unsicherer. Länge nach einer Impedanzmessung am aufgebauten Gehäuse korrigieren.'));break;
   case 'export':exportMenu();break;
-  case 'help':help();break;
-  case 'about':show('CM LautsprecherCAD '+VERSION,topRow('C. Mihalik')+note('Lokale Entwicklungsfassung für den Lautsprecherbau. '+stock.length+' Datensätze, keine vollständige Modellhistorie. Die Gehäuseberechnung verwendet ein Thiele/Small-Kleinsignalmodell.')+'<div class="divider"></div>'+note('Schriftarten DM Sans und DM Mono · SIL Open Font License 1.1')+'<details style="margin-top:12px"><summary>Schriftlizenzen</summary><pre style="white-space:pre-wrap">'+esc(fontInfo)+'</pre></details><details><summary>STEP · Open CASCADE und Lizenzen</summary><pre style="white-space:pre-wrap">'+esc(stepLegal)+'</pre></details>');break;
-  case 'updates':{
-    if(autoState?.phase==='download')return appApi.updates();
-    if(appApi)autoState=await appApi.state();
-    show('GitHub-Updates',topRow('Installiert · '+VERSION)+note('Updatekanal · '+esc(repository)+' · stabile Versionen für Windows x64')+
-    (appApi?'<label class="row btns"><input type="checkbox" id="automatic" '+(autoState.automatic?'checked':'')+'> Beim Start automatisch prüfen</label><div class="btns">'+button('checkUpdate','rotate','Jetzt prüfen','primary full')+'</div>':note('Die Updatefunktion steht im installierten Windows-Programm bereit.'))+note('Installation nur nach Bestätigung. Solange kein öffentliches Release vorliegt, kann kein Update geladen werden.'));break;
-  }
-  case 'checkUpdate':modal.close();await appApi.updates();break;
+  case 'help':showHandbook();break;
+  case 'guide':guideAction(key);break;
+  case 'manual':return printHandbook();
+  case 'about':showInfo();break;
+  case 'web':return infoOpen(key);
+  case 'updates':return showUpdate();
+  case 'checkUpdate':modal.close();return monitorUpdate();
  }
 }
 document.addEventListener('click',e=>{
@@ -431,25 +440,35 @@ document.addEventListener('change',e=>{
   }
  }
  if(k==='count'){try{manageGroup('count','lf',v);}catch(e){el.value=p.count;notify(e.message);}return;}
+ if(k==='portShape'||Object.hasOwn(Ports.bounds,k)){
+  try{changed(()=>k==='portShape'?Ports.setShape(p,v):Ports.setSize(p,k,v));}
+  catch(error){el.value=p[k]??'circle';notify(error.message);return;}
+  if(r.errors.length)notify(r.errors[0]);
+  return;
+ }
  changed(()=>{p[k]=v;if(k==='order'&&isMW())p.multi.polarities=Multi.defaults(p).polarities;if(['w','h','d','t','loss','fb','port','wall'].includes(k))delete p.sizing;});
 });
 document.addEventListener('keydown',e=>{
+ if(document.querySelector('.cmPrompt[open]'))return;
+ if(e.key==='F1'){e.preventDefault();showHandbook();return;}
  if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.target.blur();return;}
- if(modal.open)return;
+ if(modal.open||$('cmGuide')?.open)return;
  const key=e.key.toLowerCase(),edit=['INPUT','SELECT'].includes(e.target.tagName);
  const a=e.key==='F1'?'help':e.ctrlKey||e.metaKey?({s:'save',o:'open',z:edit?null:'undo',y:edit?null:'redo',p:'pdf'})[key]:null;
  if(a){e.preventDefault();if(edit)e.target.blur();act(a).catch(err=>notify(err.message));}
 });
 modal.addEventListener('close',()=>{if(tab==='weiche')render();});
 window.addEventListener('beforeunload',event=>{
+ if(appApi&&closingDoc===projectDoc())return;
  if(dirty||drag||partDrag||cadDrag||document.activeElement?.matches('[data-key],#title,[data-pos],[data-partkey],[data-mw]')){event.preventDefault();event.returnValue=true;}
 });
 window.cmReadyForUpdate=freeze=>{
- if(dirty||drag||partDrag||cadDrag||modal.open||printing||document.activeElement?.matches('[data-key],#title,[data-pos],[data-partkey],[data-mw]'))return false;
+ if(dirty||drag||partDrag||cadDrag||modal.open||$('cmGuide')?.open||document.querySelector('.cmPrompt[open]')||printing||document.activeElement?.matches('[data-key],#title,[data-pos],[data-partkey],[data-mw]'))return false;
  if(freeze)document.body.inert=true;return true;
 };
 if(appApi){
- appApi.onOpen(openString);appApi.onState(v=>{autoState=v;head();});
+ appApi.onPrompt?.(data=>appPrompt(data).then(i=>appApi.answer(data.token,i)));
+ appApi.onOpen(openString);appApi.onState(v=>{autoState=v;head();updateProgress(v);});
 }
 document.querySelectorAll('i[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i));
 render();

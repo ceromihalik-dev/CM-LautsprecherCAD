@@ -18,7 +18,8 @@ function zipFiles(files){
  return result;
 }
 const cleanName=()=>p.title.replace(/[^\p{L}\p{N}._-]+/gu,'-').replace(/^[.-]+|[.-]+$/g,'').slice(0,68)||'Lautsprecher';
-const projectDoc=()=>JSON.stringify({format:(p.multi||p.form||p.accessories||p.tweetCount||p.extra?.some(q=>q.wire)||(!['Parallel','Reihe','2 × 2'].includes(p.wire))||p.count>8||p.extra?.some(g=>g.qty>8))?'CM-LautsprecherCAD-3':'CM-LautsprecherCAD-2',version:VERSION,project:p},null,2);
+const projectDoc=()=>JSON.stringify({
+ format:(p.portShape&&p.portShape!=='circle'||Box.groups(p).some(g=>g.driver.mount)||p.accessories?.some(a=>a.mount))?'CM-LautsprecherCAD-4':(p.multi||p.form||p.accessories||p.tweetCount||p.extra?.some(q=>q.wire)||(!['Parallel','Reihe','2 × 2'].includes(p.wire))||p.count>8||p.extra?.some(g=>g.qty>8))?'CM-LautsprecherCAD-3':'CM-LautsprecherCAD-2',version:VERSION,project:p},null,2);
 async function saveData(name,data){
  const bytes=typeof data==='string'?utf8.encode(data):data;
  if(appApi)return appApi.save(name,bytes);
@@ -67,7 +68,7 @@ function exportMenu(){
  (x?rowItem('crossZip','chip','Frequenzweiche · ZIP','Schaltplan, KiCad, SPICE, Gerber, Bohrdaten und Stückliste je Box'):'')+
  rowItem('supplierList','external','Bezugsquellen und Einkauf','Chassis, Gehäusezubehör und Weichenbauteile für alle Boxen')+
  rowItem('save','save','Projekt speichern · .cmls','Alle Werte und gewählten Chassis zum Weiterbearbeiten')+
- '<div class="btns">'+note('Die Durchbrüche haben Nennmaße. Befestigungslöcher, Radien und Frästoleranzen am Original bestimmen. Bei Sonderbauformen mit Zubehör zeigt Plattensatz.scad die Platten einzeln.')+'</div>');
+ '<div class="btns">'+note('Die Durchbrüche haben Nennmaße. Übernommene STEP-Bohrungen werden mit exportiert. Bohrdurchmesser, Radien und Spiel am Original prüfen. Bei Sonderbauformen mit Zubehör zeigt Plattensatz.scad die Platten einzeln.')+'</div>');
 }
 let printing=false;
 async function output(kind){

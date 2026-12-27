@@ -6,6 +6,8 @@ contextBridge.exposeInMainWorld('desktopAPI',{
  pdf:name=>ipcRenderer.invoke('pdf',name),
  updates:()=>ipcRenderer.invoke('updates'),state:()=>ipcRenderer.invoke('state'),
  auto:v=>ipcRenderer.invoke('auto',v),
+ onPrompt:fn=>ipcRenderer.on('prompt',(_,v)=>fn(v)),
+ answer:(token,index)=>ipcRenderer.invoke('answer',token,index),
  onState:fn=>ipcRenderer.on('update-state',(_,v)=>fn(v)),
  onOpen:fn=>ipcRenderer.on('document',(_,v)=>fn(v))
 });

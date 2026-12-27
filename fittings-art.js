@@ -16,6 +16,7 @@ globalThis.fittingArt=(()=>{
  };
  return function fittingArt(item,selected=false,plain=false){
   if(!item)return '';
+  if(item.mount)return fitArt(item,plain,selected);
   const {x,y,w}=item,round=item.shape==='circle',h=round?w:item.h;
   const outerW=item.outerW??w,outerH=item.outerH??(round?outerW:h);
   if(!Number.isFinite(x)||!Number.isFinite(y)||![w,h,outerW,outerH].every(n=>Number.isFinite(n)&&n>0))return '';

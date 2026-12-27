@@ -1,0 +1,72 @@
+.cmPrompt{width:min(540px,95vw);padding:0}
+.cmFocus{display:flex;align-items:flex-start;gap:18px;padding:24px;background:var(--panel)}
+.cmFocus.inset{padding:0 0 15px}
+.cmFocus h3{font-size:20px;line-height:1.28;margin:5px 0 10px;color:var(--title);overflow-wrap:anywhere}
+.cmFocus small{color:var(--accent);font:12px Mono,monospace}
+.cmFocus p,.cmLicense pre{font:14px/1.5 DM,sans-serif;color:var(--muted);white-space:pre-line;overflow-wrap:anywhere}
+.cmTile{display:grid;place-items:center;flex:0 0 50px;height:50px;border-radius:13px;background:var(--tint);color:var(--accent);border:1px solid var(--line2)}
+.cmTile svg{width:26px;height:26px}
+.cmActions,.cmLinks{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cmActions{border-top:1px solid var(--line);padding:16px 21px;background:var(--sub);justify-content:flex-end}
+.cmActions button{min-height:38px}.cmActions .danger{margin-right:auto}.cmActions button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.cmLinks button{min-height:38px;flex:auto}.cmLinks{margin:9px 0 12px}
+.cmLicense{margin-top:14px}.cmLicense summary{cursor:pointer;color:var(--muted)}
+.cmLicense pre{font-size:12px;max-height:27vh;overflow:auto}
+#cmMeter{margin:16px 0 8px}#cmMeter progress{accent-color:var(--accent);width:100%;height:8px;margin:6px 0}
+.syncNote{position:fixed;right:20px;bottom:54px;padding:11px 16px;display:flex;align-items:center;gap:9px;background:var(--panel);border-radius:8px;border:1px solid var(--line2);z-index:10}
+.syncNote svg{color:var(--accent)}
+.fitCard{margin:18px 0;border-radius:10px;border:1px solid var(--line2);overflow:hidden}
+.fitGrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:18px}
+.fitPreview{height:185px;display:grid;place-items:center;background:var(--desk);border:1px solid var(--line);border-radius:8px}
+.fitPreview svg{width:100%;height:180px}
+.fitHoles{max-height:194px;overflow:auto;margin-top:12px}
+.fitCheck{display:flex;align-items:center;gap:12px;background:var(--sub);padding:12px}.fitCheck span{margin-left:auto;color:var(--muted)}
+.fitCheck input,.fitHoles input{accent-color:var(--accent)}
+.fitHoles table{width:100%}.fitHoles td:first-child{text-align:center}.fitHoles th{position:sticky;top:0;background:var(--sub)}
+.fitBadge,#fitFound{padding:10px 12px;border:1px solid var(--line2);background:var(--tint);border-radius:8px;margin:10px 0;color:var(--title)}
+@media(max-width:700px){.fitGrid{grid-template-columns:1fr}}
+#cmGuide{width:min(1060px,96vw)}
+.guideSplit{display:grid;grid-template-columns:31% 1fr;height:min(75vh,740px)}
+.guideSplit aside{display:flex;flex-direction:column;background:var(--sub);padding:16px 9px 10px 12px;min-height:0;border-right:1px solid var(--line)}
+.guideSearch{display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid var(--line2);border-radius:8px;background:var(--field)}
+.guideSearch input{width:100%;border:0;height:40px;padding:0}
+.guideSearch input:focus{outline:none}.guideSearch:focus-within{border-color:var(--accent)}
+#guideCount{color:var(--muted);padding:12px 8px 8px}
+#guideNav,#guideView{overflow:auto;overscroll-behavior:contain}
+#guideNav strong{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:16px 9px 6px}
+#guideNav button{width:100%;white-space:normal;line-height:1.35;text-align:left;justify-content:flex-start;padding:9px;align-items:baseline;font-weight:400}
+#guideNav button span{font:12px Mono;color:var(--muted)}
+#guideNav button[aria-current=true]{background:var(--active);font-weight:bold;color:var(--accent)}
+#guideView{padding:28px 32px}
+.guideText{font:15px/1.53 DM,sans-serif;color:var(--text)}
+.guideTag,.manualBand{font:13px Mono,monospace;text-transform:uppercase;letter-spacing:1.3px;color:var(--accent)}
+.guideText h2{color:var(--title);font-size:1.8em;line-height:1.12;letter-spacing:-.03em;margin:.48em 0 .72em}
+.guideText h3{margin:1em 0 .35em;font-size:1.1em;color:var(--title)}
+.guideText p,.guideText ul,.guideText ol{margin:.65em 0}
+.guideText ul,.guideText ol{padding-left:1.35em}
+.guideText li{padding-left:.24em;margin:.35em 0}
+.guideText li::marker{font-weight:bold;color:var(--accent)}
+.guideText mark{background:#ffcf77;color:#2c200a;border-radius:3px}
+.guideArt{display:block;width:100%;height:auto;color:var(--accent);background:var(--sub);margin:1em 0;padding:1.1em;border-radius:8px}
+.guideTip{border-left:3px solid var(--accent);padding:1em 1.2em;background:var(--tint);margin:1.4em 0;border-radius:0 7px 7px 0}
+.guideTurn,.manualFoot,.manualLinks{display:flex;align-items:center;justify-content:space-between}
+.guideTurn{font:12px Mono;color:var(--muted);margin:1.5em 0}
+.guideSupport{border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:750px){.guideSplit{grid-template-columns:100%;grid-template-rows:32% 1fr}.guideSplit aside{padding:8px}.guideSplit #guideCount{display:none}#guideView{padding:16px}.guideText{font-size:14px}#cmGuide .dialog-top{flex-wrap:wrap}#cmGuide .dialog-top h2{font-size:14px}}
+@media print{
+ @page{size:A4 portrait;margin:0}
+ .syncNote,.cmPrompt,#cmGuide{display:none!important}
+ .manualPage{--accent:#116d71;--title:#152d40;--text:#243e4d;--tint:#fff4e5;--sub:#f0f5f6;display:block;position:relative;box-sizing:border-box;width:210mm;height:296.5mm;padding:18mm 19mm 20mm;margin:0;background:#fff;color:var(--text);font:11.5pt/1.45 DM,sans-serif;break-after:page;print-color-adjust:exact}
+ .manualPage:last-child{break-after:auto}.manualPage h1{font-size:30pt;line-height:1.1;color:var(--title);margin:4mm 0 7mm;letter-spacing:-1pt}
+ .manualPage .guideArt{height:51mm;max-width:100%;padding:3mm}
+ .manualPage .guideTip{border-color:#dc8029}.manualPage .guideTag{font-size:10pt}.manualPage h2{font-size:23pt}
+ .manualFoot{position:absolute;bottom:10mm;left:19mm;right:19mm;border-top:1px solid #bdcdd2;padding-top:3mm;color:#415969;font:9pt Mono,monospace}
+ .manualLink{display:grid;grid-template-columns:9mm auto 35mm 7mm;gap:2mm;align-items:center;border-bottom:1px solid #d5e0e4;color:#163042;font-size:10.4pt;text-decoration:none;height:10mm}
+ .manualLink small,.manualLink span{font:8pt DM;color:#526c76}.manualLink small{font:9pt Mono;color:#156f73}
+ .manualLinks{margin-top:8mm;font-size:10pt}.manualLinks a{color:#10666b}
+ .manualCover{background:#162e3e;color:white;--accent:#f6b366;--sub:#1d3b4e}
+ .manualCover h1{font-size:47pt;letter-spacing:-2pt;color:#fff;margin-top:27mm;margin-bottom:7mm}.manualCover p{font-size:16pt;color:#cedfe5}
+ .manualCover .guideArt{height:80mm;margin:21mm 0 11mm;padding:6mm}
+ .manualCover .manualFoot{color:#e1e9ed;border-color:#567182}
+ .coverBottom{font-size:12pt}
+}

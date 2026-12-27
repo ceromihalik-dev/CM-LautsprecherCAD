@@ -7,12 +7,12 @@ const normal=s=>s.normalize('NFKC').toLocaleLowerCase('de-DE').replace(/[^a-z0-9
 const emptySearch=()=>({query:'',brand:'',role:'Alle Typen',origin:'Alle Quellen',ready:'Alle Daten',scroll:0});
 let searchState=emptySearch(),slot=null,makers=[];
 function manageGroup(action,key,d){
- const before=[p.w,p.h,p.d].join(' × '),portBefore=p.port;
+ const before=[p.w,p.h,p.d].join(' × '),portBefore=Ports.geometry(p).label;
  const edited=Assembly.edit(p,action,key,d);
  modal.close();changed(()=>{p=edited;});
  if(r.errors.length)notify(r.errors[0]);
  else if(!isMW()&&Multi.eligible(p))notify('Mehrwegeplanung links unter Bestückung aktivieren.');
- else if(before!==[p.w,p.h,p.d].join(' × ')||portBefore!==p.port)notify('Automatisch angepasst · '+[p.w,p.h,p.d].map(n=>fmt(n)).join(' × ')+' mm'+(p.port!==portBefore?' · Rohr innen Ø '+fmt(p.port)+' mm':''));
+ else if(before!==[p.w,p.h,p.d].join(' × ')||portBefore!==Ports.geometry(p).label)notify('Automatisch angepasst · '+[p.w,p.h,p.d].map(n=>fmt(n)).join(' × ')+' mm'+(r.br&&Ports.geometry(p).label!==portBefore?' · '+Ports.geometry(p).label:''));
  else notify(Box.size(p)+' Chassis je Box · '+(p.auto?'Maße passen':'Maße fest'));
 }
 function listGroup(g){
@@ -113,4 +113,4 @@ function dataSheet(d,idx=null,group=null){
  (idx!==null&&idx<own.length?button('deleteDriver:'+idx,'trash','Eigenen Eintrag löschen','link danger btns'):''));
  modal.classList.add('driverInfo');
 }
-function useDriver(d){manageGroup(slot?'replace':'add',slot,d);}
+function useDriver(d){manageGroup(slot?'replace':'add',slot,fitUsedDriver(d));}

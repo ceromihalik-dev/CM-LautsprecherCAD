@@ -6,12 +6,24 @@ const pageURL=require('node:url').pathToFileURL(page).href;
 const windows=new Set(), allowed=new Set(['zip','cmls','cmnest','json','csv','svg','pdf','html']);
 app.setName('CM LautsprecherCAD');
 app.setAppUserModelId('CM.LautsprecherCAD.Desktop');
-const updates=require('./updates-ui.cjs')({app,windows,dialog:{
-  showMessageBox(w,{message,detail,buttons,cancelId,kind}){
-    return dialog.showMessageBox(w,{type:kind==='error'?'error':buttons.length>1?'question':'info',
-      title:'CM LautsprecherCAD',message,detail:detail||'',buttons,cancelId:cancelId??0,noLink:true});
-  }
-}});
+// Dialogs are drawn by the app so an update can be offered without replacing
+// an editor already open. Only an index for this particular window is accepted.
+const prompts=new Map();
+function ask(w,options){
+  if(w.isDestroyed())return Promise.resolve({response:options.cancelId??0});
+  return new Promise(resolve=>{
+    const token=randomUUID(),cancel=()=>finish(options.cancelId??0);
+    function finish(response){
+      if(!prompts.delete(token))return;
+      w.off('closed',cancel);w.webContents?.off('render-process-gone',cancel);
+      resolve({response});
+    }
+    prompts.set(token,{w,count:options.buttons.length,finish});
+    w.once('closed',cancel);w.webContents.once('render-process-gone',cancel);
+    w.webContents.send('prompt',{token,...options});
+  });
+}
+const updates=require('./updates-ui.cjs')({app,windows,dialog:{showMessageBox:ask}});
 function handle(key,handler){
   ipcMain.handle(key,(e,...args)=>{
     const w=BrowserWindow.fromWebContents(e.sender);
@@ -32,6 +44,10 @@ async function save(w,name,bytes){
   finally{await fs.unlink(temp).catch(()=>{});}
 }
 handle('save',save);
+handle('answer',(w,token,i)=>{
+ const job=prompts.get(token);
+ if(job&&job.w===w&&Number.isInteger(i)&&i>=0&&i<job.count)job.finish(i);
+});
 handle('model',(_,id)=>require('./models.cjs').load(id));
 const sources=new Set(require('./sources.json'));
 function shopQuery(url){
@@ -52,8 +68,15 @@ function openWindow(file){
   const c=w.webContents;
   c.on('will-navigate',e=>e.preventDefault());
   c.setWindowOpenHandler(()=>({action:'deny'}));
-  c.on('will-prevent-unload',e=>{
-    if(dialog.showMessageBoxSync(w,{type:'warning',message:'Ungespeicherten Entwurf verwerfen?',buttons:['Zurück','Verwerfen'],defaultId:0,cancelId:0})===1)e.preventDefault();
+  let closing=false;
+  c.on('will-prevent-unload',()=>{
+    // First close stays cancelled. The renderer rechecks unsaved data after
+    // Save As, including cancellation, I/O failure and changes during the save.
+    if(closing||c.isDestroyed())return;
+    closing=true;
+    c.executeJavaScript('window.cmRequestClose()').then(ok=>{
+      if(ok===true&&!w.isDestroyed())w.close();
+    }).catch(()=>{}).finally(()=>{closing=false;});
   });
   w.on('closed',()=>windows.delete(w));
   w.once('ready-to-show',()=>w.show());

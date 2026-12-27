@@ -5,29 +5,35 @@ globalThis.Assembly=(()=>{
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v)),round=n=>+n.toFixed(2);
  function base(p){
   const r=Box.solve(p);
-  return {w:p.w,h:p.h,d:p.d,port:p.port,count:p.count||1,net:r.net>0?r.net:p.target};
+  return {w:p.w,h:p.h,d:p.d,port:p.port,count:p.count||1,net:r.net>0?r.net:p.target,...Ports.read(p)};
  }
  // A single centre line is preferred. If the stack exceeds the maximum panel
  // height use multiple columns, preserving the original numbering in CAD.
  function layout(es,p,a){
   const clear=e=>Math.max(7,(e.d-e.outer)/2+p.t+4);
   const margin=Math.max(clear(es[0]),clear(es.at(-1)));
-  const minW=Math.ceil(Math.max(...es.map(e=>e.outer+2*clear(e))));
-  const minH=Math.ceil(es.reduce((v,e)=>v+e.outer,0)+margin*(es.length+1));
+  const minW=Math.ceil(Math.max(...es.map(e=>Ports.width(e)+2*clear(e))));
+  const minH=Math.ceil(es.reduce((v,e)=>v+Ports.height(e),0)+margin*(es.length+1));
   p.pos=null;
   p.w=clamp(Math.max(a.w,minW),60,3000);
   p.h=clamp(Math.max(a.h,minH),60,3500);
   if(minH<=3500)return;
-  const edge=Math.max(...es.map(clear)),diam=Math.max(...es.map(e=>e.outer)),pitch=diam+edge;
-  const rows=Math.floor((3500-edge)/pitch);
+  // A wide slot spans the columns. Reserving one slot-sized square per
+  // driver would reject otherwise feasible rows of woofers.
+  const vent=es.at(-1)?.shape&&es.at(-1).kind==='br'?es.at(-1):null;
+  const grid=vent?es.slice(0,-1):es;
+  const edge=Math.max(...es.map(clear)),diam=Math.max(...grid.map(q=>q.outer)),pitch=diam+edge;
+  const footer=vent?edge+vent.h:0;
+  const rows=Math.floor((3500-edge-footer)/pitch);
   if(rows<1)return;
-  const cols=Math.ceil(es.length/rows),width=Math.ceil(cols*pitch+edge);
+  const cols=Math.ceil(grid.length/rows),width=Math.ceil(cols*pitch+edge);
   if(width>3000)return;
-  p.w=Math.max(a.w,width);p.h=Math.max(a.h,Math.ceil(Math.ceil(es.length/cols)*pitch+edge));
-  p.pos=es.map((e,i)=>{
-   const inRow=Math.min(cols,es.length-Math.floor(i/cols)*cols);
+  p.w=Math.max(p.w,width);p.h=Math.max(a.h,Math.ceil(Math.ceil(grid.length/cols)*pitch+edge+footer));
+  p.pos=grid.map((e,i)=>{
+   const inRow=Math.min(cols,grid.length-Math.floor(i/cols)*cols);
    return {x:round(p.w/2+(i%cols-(inRow-1)/2)*pitch),y:round(edge+diam/2+Math.floor(i/cols)*pitch)};
   });
+  if(vent)p.pos.push({x:p.w/2,y:round(p.h-edge-vent.h/2)});
  }
  function fit(before,p){
   p.pos=null;
@@ -41,7 +47,8 @@ globalThis.Assembly=(()=>{
   if(!p.bass){delete p.sizing;return;}
   const a=p.sizing=before.sizing||base(before);
   const factor=p.count/a.count,target=a.net*factor,br=p.type==='Bassreflex';
-  p.port=br?clamp(round(a.port*Math.sqrt(factor)),10,400):a.port;
+  if(Ports.custom(p))Ports.scale(p,a,br?Math.sqrt(factor):1);
+  else p.port=br?clamp(round(a.port*Math.sqrt(factor)),10,400):a.port;
   p.target=clamp(round(target),.1,10000);
   if(p.multi&&Chambers.active(p)){
    p.w=a.w;p.h=a.h;p.d=a.d;
@@ -56,7 +63,8 @@ globalThis.Assembly=(()=>{
    // A deep driver can impose a larger volume than requested. Increase vent
    // area if necessary so the physical vent reaches through the front.
    const minimum=(p.w-2*p.t)*(p.h-2*p.t)*(p.d-2*p.t)/1e6-p.loss;
-   if(p.port<400&&iter<14){
+   if(iter<14&&Ports.custom(p)&&Ports.enlarge(p,minimum))continue;
+   if(!Ports.custom(p)&&p.port<400&&iter<14){
     const original=p.port;
     while(p.port<400){
      const {C,end}=Box.portSpec(p);

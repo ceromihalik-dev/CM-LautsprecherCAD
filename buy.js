@@ -47,7 +47,11 @@ globalThis.Purchase=(()=>{
      q.info=(f?.name||a.face)+' · '+q.info;list.push(q);
     }
    }
-   if(r.br&&r.L>0)list.push(material('Rohr','Bassreflexrohr',p.boxes,'Bassreflexrohr '+p.port+' mm','Innen-Ø '+p.port+' mm · Länge '+format(r.L)+' mm. Maße und Endkorrektur des Artikels abgleichen.'));
+   if(r.br&&r.L>0&&Ports.custom(p)){
+    const g=Ports.geometry(p);
+    list.push(material('Reflexkanal','Reflexkanal · '+g.shapeLabel,p.boxes,'Bassreflex Kanal '+g.label,
+     'Innen '+g.label+' · Länge '+format(r.L)+' mm · Wand '+format(p.wall)+' mm. Einsatz nach Maß. Außenkontur und Abstimmung prüfen.'));
+   }else if(r.br&&r.L>0)list.push(material('Rohr','Bassreflexrohr',p.boxes,'Bassreflexrohr '+p.port+' mm','Innen-Ø '+p.port+' mm · Länge '+format(r.L)+' mm. Maße und Endkorrektur des Artikels abgleichen.'));
    if(!p.form&&p.fill!=='Ohne')list.push(material('Dämmung','Lautsprecherdämmung','nach Bedarf','Lautsprecher Dämmwolle',p.fill+' · Menge durch Messung bestimmen.'));
    if(!x)list.push(material('Kabel','Lautsprecherkabel','nach Bedarf','Lautsprecherkabel OFC','Querschnitt und Länge nach Anwendung wählen.'));
   }

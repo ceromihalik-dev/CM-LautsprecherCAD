@@ -31,6 +31,11 @@ app.on('browser-window-created',(_,win)=>{
     if(op==='pdf')assert(data.toString('ascii',0,4)==='%PDF');
     await fs.unlink(file+ext);
    }
+   await c.executeJavaScript('showHandbook();printHandbook()');
+   const manual=await fs.readFile(file+'.pdf');
+   assert(manual.toString('ascii',0,4)==='%PDF'&&manual.length>45000);
+   assert.equal(await c.executeJavaScript('document.querySelectorAll(".manualPage").length'),20);
+   await fs.unlink(file+'.pdf');
    console.log('PASS Electron file writes and printToPDF');app.exit(0);
   }catch(e){console.error(e);app.exit(1);}
  });

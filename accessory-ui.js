@@ -35,16 +35,16 @@ function addPart(i,pos){
 }
 function changePart(mod){
  const values=structuredClone(p.accessories||[]),a=values[partSel];if(!a)return;
- if(a.modelId&&['shape','w','h','outerW','outerH','depth','label'].some(k=>k in mod&&mod[k]!==a[k])){
-  delete a.modelId;
+ if((a.modelId||a.mount)&&['shape','w','h','outerW','outerH','depth','label'].some(k=>k in mod&&mod[k]!==a[k])){
+  delete a.modelId;delete a.mount;
   if(a.shape==='circle')a.outerW=a.outerH=Math.max(a.outerW,a.outerH);
   notify('Artikelmaße geändert. Herstellerzuordnung gelöst.');
  }
  Object.assign(a,mod);
- if(a.shape==='circle'&&!a.modelId){a.h=a.w;a.outerH=a.outerW;}
+ if(a.shape==='circle'&&!a.modelId&&!a.mount){a.h=a.w;a.outerH=a.outerW;}
  if(mod.w)a.outerW=Math.max(a.w,a.outerW);
  if(mod.h)a.outerH=Math.max(a.h,a.outerH);
- if(a.shape==='circle'&&!a.modelId)a.outerH=a.outerW;
+ if(a.shape==='circle'&&!a.modelId&&!a.mount)a.outerH=a.outerW;
  const clean=Accessories.read(values);
  faceId=clean[partSel].face;
  changed(()=>p.accessories=clean);
@@ -68,7 +68,7 @@ function partSettings(){
  '<label>Montagefläche<select id="changeFace">'+panelsToEdit().map(q=>'<option value="'+esc(q.id)+'" '+(q.id===a.face?'selected':'')+'>'+esc(q.name)+'</option>').join('')+'</select></label>'+
  fields(field('x','Mitte X'),field('y','Mitte Y'))+
  (circle?field('w','Ausschnitt Ø'):fields(field('w','Ausschnitt B'),field('h','Ausschnitt H'))) +
- (circle&&!a.modelId?field('outerW','Außen-Ø'):fields(field('outerW','Außen B'),field('outerH','Außen H'))) +
+ (circle&&!a.modelId&&!a.mount?field('outerW','Außen-Ø'):fields(field('outerW','Außen B'),field('outerH','Außen H'))) +
  field('depth','Tiefe ab Außenfläche')+
  '<div class="row btns">'+button('partCenter','target','Zentrieren','normal small')+(!circle?button('partTurn','rotate','90°','normal small'):'')+'</div>'+oppositeTools(faceToEdit(),a)+button('cadPart','box','CAD & 3D','normal full btns')+button('supplierPart','external','Bezugsquellen','link btns')+'</section>':
  '<section>'+topRow('Einbaumaße')+note('Ein Bauteil auswählen oder aus der linken Leiste auf die Platte ziehen. Die Maße lassen sich anschließend ändern.')+'</section>')+
@@ -80,7 +80,7 @@ function partPanelSVG(f,plain=false){
  const unit=Math.max(w,h)/420;
  return '<svg id="'+(plain?'partPrint':'partCanvas')+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" style="touch-action:none"><rect width="'+w+'" height="'+h+'" fill="'+(plain?'white':'#c89768')+'" stroke="#925f38" stroke-width="'+unit+'"/>'+
  (!p.form&&['front','back','left','right'].includes(f.id)?(r.partitions||[]).map(v=>'<rect width="'+w+'" height="'+p.t+'" y="'+v.y+'" fill="#694420" opacity=".38"/>').join(''):'')+
- (f.holes||[]).map(v=>'<circle cx="'+v.x+'" cy="'+v.y+'" r="'+v.d/2+'" stroke="#825634" fill="'+(plain?'#e4edf0':'#242b32')+'" stroke-width="'+unit+'"/>').join('')+
+ (f.holes||[]).map(v=>v.mount?fitArt(v,plain):v.shape==='rect'||v.shape==='poly'?'<polygon points="'+Ports.outline(v).join(' ')+'" stroke="#825634" fill="'+(plain?'#e4edf0':'#242b32')+'" stroke-width="'+unit+'"/>':'<circle cx="'+v.x+'" cy="'+v.y+'" r="'+v.d/2+'" stroke="#825634" fill="'+(plain?'#e4edf0':'#242b32')+'" stroke-width="'+unit+'"/>').join('')+
  (p.accessories||[]).map((a,i)=>a.face===f.id?'<g data-placed="'+i+'">'+fittingArt(a,i===partSel&&!plain,plain)+'<rect x="'+(a.x-a.outerW/2)+'" y="'+(a.y-a.outerH/2)+'" width="'+a.outerW+'" height="'+a.outerH+'" fill="transparent"/></g>':'').join('')+
  (plain?'':'<g id="snapLines" pointer-events="none"></g>')+'</svg>';
 }
@@ -184,8 +184,8 @@ function accessorySheets(){
  for(const f of faces){
   const aa=p.accessories.filter(q=>q.face===f.id);
   for(let i=0;i<aa.length;i+=8){
-   html+='<article class="accPg"><strong>CM LautsprecherCAD · '+esc(p.title)+'</strong><h1>Zubehör · '+esc(f.name)+'</h1><p>'+esc(shapeOrientation(f))+'</p>'+partPanelSVG(f,true)+table(['Bauteil','X','Y','Durchbruch','Tiefe','Gesamt'],aa.slice(i,i+8).map(a=>[esc(a.label),fmt(a.x,2),fmt(a.y,2),a.shape==='circle'?'Ø '+fmt(a.w,2):fmt(a.w,2)+' × '+fmt(a.h,2),fmt(a.depth,2),f.qty*p.boxes]))+
-   '<p>Beispielmaße in mm. Ausschnitte am Original prüfen. Radien und Befestigungslöcher separat planen. Einbauraum und Kabelreserve kontrollieren.</p></article>';
+   html+='<article class="accPg"><strong>CM LautsprecherCAD · '+esc(p.title)+'</strong><h1>Zubehör · '+esc(f.name)+'</h1><p>'+esc(shapeOrientation(f))+'</p>'+partPanelSVG(f,true)+table(['Bauteil','X','Y','Durchbruch','Tiefe','Gesamt'],aa.slice(i,i+8).map(a=>[esc(a.label),fmt(a.x,2),fmt(a.y,2),a.mount?fitLabel(a.mount):a.shape==='circle'?'Ø '+fmt(a.w,2):fmt(a.w,2)+' × '+fmt(a.h,2),fmt(a.depth,2),f.qty*p.boxes]))+
+   '<p>Alle Maße in mm. Ausschnitte und Bohrbilder am Original prüfen. Fehlende Radien und Befestigungsbohrungen ergänzen. Kabelreserve einplanen.</p></article>';
   }
  }
  return html;

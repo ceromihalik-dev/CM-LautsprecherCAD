@@ -27,6 +27,9 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y nsis p7zip-full
           python3 build.py
+          node test-ports.cjs
+          node test-step-fit.cjs
+          node test-custom-exports.cjs
           node test-acoustic.cjs
           node test-assembly.cjs
           node test-chambers.cjs
@@ -56,8 +59,9 @@ jobs:
           export SEVENZIP="$(command -v 7zz || command -v 7z)"
           python3 desktop/bundle.py "$PWD/build"
           cp win/cm-lautsprechercad.html "build/CM-LautsprecherCAD-$(node -p "require('./desktop/package.json').version")-Offline.html"
+          cp docs/Handbuch.pdf "build/CM-LautsprecherCAD-$(node -p "require('./desktop/package.json').version")-Handbuch.pdf"
           cd build
-          sha256sum CM-LautsprecherCAD-*-Setup-x64.exe *.html > SHA256SUMS.txt
+          sha256sum CM-LautsprecherCAD-*-Setup-x64.exe *.html *.pdf > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: CM-LautsprecherCAD-Setup
@@ -65,6 +69,7 @@ jobs:
             build/CM-LautsprecherCAD-*-Setup-x64.exe
             build/SHA256SUMS.txt
             build/*.html
+            build/*.pdf
           if-no-files-found: error
           compression-level: 0
   windows-smoke:
@@ -76,7 +81,7 @@ jobs:
         with:
           name: CM-LautsprecherCAD-Setup
           path: current
-      - name: Update 0.2.2, restart, clean install and uninstall
+      - name: Update 0.2.3, restart, clean install and uninstall
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -85,12 +90,12 @@ jobs:
           if (Test-Path -LiteralPath $dir) { throw 'Fresh runner required' }
           $setup = Get-ChildItem current -Filter '*.exe' | Select-Object -First 1
           if ((Get-FileHash $setup.FullName).Hash -ne ((Get-Content current/SHA256SUMS.txt) -split ' ')[0]) { throw 'Hash mismatch' }
-          $old = Join-Path $env:RUNNER_TEMP 'CM-LautsprecherCAD-0.2.2-Setup-x64.exe'
-          Invoke-WebRequest -Uri 'https://github.com/ceromihalik-dev/CM-LautsprecherCAD/releases/download/v0.2.2/CM-LautsprecherCAD-0.2.2-Setup-x64.exe' -OutFile $old -MaximumRetryCount 3
-          if ((Get-FileHash $old -Algorithm SHA256).Hash -ne '46ec885e747ee441900569027a5b329772d7aa9653d233c4f7c1a5e554b2c984') { throw 'Baseline hash mismatch' }
+          $old = Join-Path $env:RUNNER_TEMP 'CM-LautsprecherCAD-0.2.3-Setup-x64.exe'
+          Invoke-WebRequest -Uri 'https://github.com/ceromihalik-dev/CM-LautsprecherCAD/releases/download/v0.2.3/CM-LautsprecherCAD-0.2.3-Setup-x64.exe' -OutFile $old -MaximumRetryCount 3
+          if ((Get-FileHash $old -Algorithm SHA256).Hash -ne '2b4933b55a6491aa6aeb4c4cada360dabfccccac29730cab319ab7f49c3a46e6') { throw 'Baseline hash mismatch' }
           $exe = Join-Path $dir 'CM-LautsprecherCAD.exe'
           $prev = Start-Process -FilePath $old -ArgumentList '/S' -Wait -PassThru
-          if ($prev.ExitCode -or (Get-Item $exe).VersionInfo.FileVersion -ne '0.2.2.0') { throw 'Baseline installation failed' }
+          if ($prev.ExitCode -or (Get-Item $exe).VersionInfo.FileVersion -ne '0.2.3.0') { throw 'Baseline installation failed' }
           $update = Start-Process -FilePath $setup.FullName -ArgumentList '/UPDATE' -PassThru
           if (!$update.WaitForExit(90000) -or $update.ExitCode) { throw 'In-place update failed' }
           if ((Get-Item $exe).VersionInfo.FileVersion -ne $setup.VersionInfo.FileVersion) { throw 'In-place version mismatch' }
@@ -102,7 +107,7 @@ jobs:
           if (!$appWindow) { throw 'Update did not reopen application' }
           $null = $appWindow.CloseMainWindow()
           if (!$appWindow.WaitForExit(30000)) { throw 'Restarted app did not exit' }
-          Write-Host "PASS 0.2.2 upgrade and automatic restart to $($setup.VersionInfo.FileVersion)"
+          Write-Host "PASS 0.2.3 upgrade and automatic restart to $($setup.VersionInfo.FileVersion)"
           $clean = Start-Process -FilePath (Join-Path $dir 'Deinstallieren.exe') -ArgumentList '/S' -Wait -PassThru
           for ($i=0; $i -lt 30 -and (Test-Path $exe); $i++) { Start-Sleep -Seconds 1 }
           if ($clean.ExitCode -or (Test-Path $exe)) { throw 'Cleanup after update failed' }
@@ -161,6 +166,6 @@ jobs:
           test "$v" = "$(cat release/version.txt)"
           (cd current && sha256sum -c SHA256SUMS.txt)
           file="current/CM-LautsprecherCAD-$v-Setup-x64.exe"
-          gh release create "v$v" "$file" current/*.html current/SHA256SUMS.txt --target "$GITHUB_SHA" --title "CM LautsprecherCAD $v" --notes-file release/notes.md --latest
+          gh release create "v$v" "$file" current/*.html current/*.pdf current/SHA256SUMS.txt --target "$GITHUB_SHA" --title "CM LautsprecherCAD $v" --notes-file release/notes.md --latest
       - name: Verify the public release through the updater
         run: node tests/public-release.cjs current

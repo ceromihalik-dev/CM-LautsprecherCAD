@@ -78,7 +78,7 @@ with sync_playwright() as pw:
  for k,v in [('brand','Mein'),('model','Chassis'),('ohm','8'),('fs','35'),('qts','0.37'),('vas','36'),('outer','165'),('cut','143'),('depth','75')]:p.fill('#custom-'+k,v)
  click('addDriver');assert st()[1]=='Chassis'
  click('catalog');download('exportDB','Chassis.json');assert len(json.loads((out/'Chassis.json').read_text()))==p.evaluate('stock.length')+1
- click('close');click('help');click('close');click('updates');click('close')
+ click('close');click('help');click('guide:exit');click('updates');click('close')
  p.set_viewport_size(dict(width=1024,height=700));screen('small')
  p.set_viewport_size(dict(width=412,height=840));screen('mobile')
  assert not errors,errors[:5]

@@ -1,12 +1,23 @@
-# CM LautsprecherCAD 0.2.3
+# CM LautsprecherCAD 0.2.4
 
 Deutschsprachige Planung von HiFi-, Kfz- und PA-Lautsprechern und Subwoofern. Die Anwendung läuft lokal und speichert das Projekt mit seinen Chassisdaten als `.cmls`.
 
-[Windows-Setup und Offline-Datei](https://github.com/ceromihalik-dev/CM-LautsprecherCAD/releases/latest) · [Änderungen](CHANGELOG.md) · [Prüfungen](QA.md)
+[Handbuch als PDF](docs/Handbuch.pdf) · [Windows-Setup und Offline-Datei](https://github.com/ceromihalik-dev/CM-LautsprecherCAD/releases/latest) · [Änderungen](CHANGELOG.md) · [Prüfungen](QA.md)
 
 [CAD innen und STEP-Modelle](cad.md) · [Datenbank und JBL GT²](drivers.md)
 
 ## Neuerungen
+
+* **Hilfe und Handbuch** öffnet sich mit F1. Die Suche kombiniert Begriffe und markiert Treffer in 18 Kapiteln. Die PDF-Ausgabe enthält alle Kapitel und ein anklickbares Inhaltsverzeichnis.
+* **Windows-Dialoge** für Updates und Beenden folgen dem hellen oder dunklen Design. Speichern und schließen, Verwerfen oder Abbrechen sind direkt wählbar. Bei einem Speicherfehler bleibt der Entwurf offen.
+* **Über CM LautsprecherCAD** ist über das Herzsymbol erreichbar. Dort findest du C. Mihaliks Entwicklerprofil, das GitHub-Projekt und den PayPal-Spendenlink.
+* **CAD innen → STEP im Projekt prüfen** ermittelt Einbautiefe, Flansch, Durchbruch und Befestigungslöcher aus den lokal verfügbaren STEP-Modellen. Nach deiner Prüfung gelten die übernommenen Maße für die Kollisionsprüfung, die Baupläne und die Fertigungsdaten. Du kannst einzelne Bohrungen abwählen und den Vorbohrdurchmesser einstellen.
+* **Bassreflex → Öffnungsform** bietet Rund, Rechteck, Oval und abgerundeten Schlitz für Standardboxen und Mehrwege-Basskammern. Der Querschnitt geht in Abstimmung und Volumen ein. Bandpässe behalten ihre eigene Kanalauslegung.
+* **CM Nesting** erhält die bestätigten Durchbrüche und Bohrungen über DXF. Das Werkstattpaket enthält je nach Entwurf Bohr- und Konturpunktlisten. Projekte mit STEP-Einbaumaßen oder neuen Kanalformen verwenden das Dateiformat 4. Versionen 1 bis 3 bleiben lesbar.
+
+Die STEP-Auswertung nutzt Schnitte durch ein Dreiecksnetz und konvexe Hüllkonturen. Maße, Spiel und Bohrdurchmesser am Original prüfen. Taschen, Senkungen und Werkzeugkorrekturen im CAM ergänzen. Die berechnete Kanallänge ist ein Startwert für die Messung am fertigen Gehäuse. [Details zu den Reflexkanälen](ports.md)
+
+## 3D-Modelle und Zubehör
 
 Die Windows-App lädt nach dem Start die registrierten 3D-Modelle direkt bei SB Acoustics, PURIFI und Neutrik. **CAD innen → 3D-Modellverwaltung** zeigt den Fortschritt und erlaubt das Abschalten. Für alle 51 Zuordnungen zusammen sind beim ersten Abruf rund 206 MB erforderlich. [Import und Datenschutz](cad.md) beschreiben den lokalen Speicher.
 
@@ -46,7 +57,13 @@ for file in test-*.cjs tests/update_test.cjs; do node "$file" || exit 1; done
 
 Die Browserprüfungen in `tests` verwenden Python Playwright mit Chromium. Optional lassen sich CHROME_BIN, CM_OUTPUT und CM_NESTING setzen. Für die zusätzliche Platinenprüfung dienen `node test-crossover.cjs --drc`, `node test-multi-filter.cjs --drc` und `node test-pcb-drivers.cjs --drc` mit KiCad CLI 10.
 
-Der [Buildablauf](.github/workflows/windows.yml) erstellt ein Windows-x64-Setup und prüft die Aktualisierung von 0.2.2 mit automatischem Neustart sowie Installation, Fensterstart und Deinstallation auf einem Windows-Runner. Bei einer Änderung von `release/version.txt` auf main veröffentlicht der Ablauf nach erfolgreichen Tests die stabile Version samt Prüfsummen. Ein manuell gestarteter Testlauf veröffentlicht nichts. Der Windows-Updater prüft Repository, Dateigröße und SHA-256 des GitHub-Artefakts. Die HTML-Datei hat keine Selbstaktualisierung.
+Der [Buildablauf](.github/workflows/windows.yml) erstellt ein Windows-x64-Setup und prüft die Aktualisierung von 0.2.3 mit automatischem Neustart sowie Installation, Fensterstart und Deinstallation auf einem Windows-Runner. Bei einer Änderung von `release/version.txt` auf main veröffentlicht der Ablauf nach erfolgreichen Tests die stabile Version samt Prüfsummen. Ein manuell gestarteter Testlauf veröffentlicht nichts. Der Windows-Updater prüft Repository, Dateigröße und SHA-256 des GitHub-Artefakts. Die HTML-Datei hat keine Selbstaktualisierung.
+
+## Hilfe und Kontakt
+
+F1 öffnet die Hilfe auch über einem laufenden Bearbeitungsdialog. Probiere etwa „STEP Bohrung“ oder „Kammer“. **Handbuch als PDF** druckt immer die vollständige Ausgabe. Das Browserfenster nutzt beim Verlassen einer Seite den Schließdialog des jeweiligen Browsers.
+
+[Entwickler](https://github.com/ceromihalik-dev) · [Freiwillig per PayPal unterstützen](https://www.paypal.com/donate/?hosted_button_id=Y39Q96VMSJWG2)
 
 ## Grundlagen
 

@@ -33,7 +33,7 @@ function shapeLeft(){
  '<section>'+topRow('Bauform',button('shapes','layers','Wechseln','link'))+'<h3>'+esc(Forms.defs[p.form.id].name)+'</h3>'+note(esc(formInfo[p.form.id]))+'</section>'+
  '<section>'+topRow('Bestückung',p.count+' je Box')+button('swap:lf','swap',p.bass.brand+' '+p.bass.model,'normal full')+
  summary([['Nennimpedanz pro Chassis',num(p.bass.ohm,2,' Ω')],['Außenmaß',num(p.bass.outer,2,' mm')],['Ausschnitt',num(p.bass.cut,2,' mm')],['Einbautiefe',num(p.bass.depth,2,' mm')]])+
- button('details:lf','inspect','Daten und Quelle','link btns')+(p.count===2?note('Beide Treiber werden gemeinsam ersetzt.'):'')+'</section>'+
+ button('details:lf','inspect','Daten und Quelle','link btns')+button('cadGroup:lf','box','CAD und 3D','link btns')+button('fitAll','ruler','STEP im Projekt prüfen','normal full btns')+(p.count===2?note('Beide Treiber werden gemeinsam ersetzt.'):'')+'</section>'+
  '<section>'+topRow('Bauhinweise')+r.tips.map(v=>note(esc(v))).join('')+'</section>';
 }
 function shapeRight(){
@@ -83,12 +83,12 @@ function shapeReport(){
  const heading='<div style="font-size:10pt;border-bottom:1mm solid #18384b;padding:0 0 3mm;margin-bottom:6mm">CM LautsprecherCAD · '+esc(Forms.defs[p.form.id].name)+(p.title===Forms.defs[p.form.id].name?'':' · '+esc(p.title))+'</div>';
  const sheet=(title,body)=>'<article class="sh-pg">'+heading+'<h1>'+title+'</h1>'+body+'</article>';
  const inputs=table(['Eingabe','Wert'],Object.entries(Forms.defs[p.form.id].fields).map(([k,[label,unit]])=>[esc(label),fmt(p.form[k],3)+' '+esc(unit)]));
- const holes=r.panels.flatMap(q=>q.holes.map(c=>[esc(q.name),fmt(c.x,2),fmt(c.y,2),fmt(c.d,2)]));
+ const holes=r.panels.flatMap(q=>q.holes.map(c=>[esc(q.name),fmt(c.x,2),fmt(c.y,2),c.mount?fitLabel(c.mount):'Ø '+fmt(c.d,2)]));
  return '<style>@page{size:A4 portrait;margin:0}.sh-pg{box-sizing:border-box;width:210mm;min-height:295mm;padding:14mm 15mm;font:11pt/1.45 Arial;color:#18384b;background:#fff;margin:auto;break-after:page;overflow-wrap:anywhere}.sh-pg:last-child{break-after:auto}.sh-pg h2{color:#18384b;font-size:15pt;margin:6mm 0 3mm}.sh-pg h1{font-size:19pt;margin:0 0 4mm}.sh-pg table{width:100%;border-collapse:collapse;font:10pt Arial;color:#18384b}.sh-pg td,.sh-pg th{padding:1.9mm;text-align:left;background:white;color:#18384b;border-bottom:1px solid #becdd6}.sh-pg .shapeArt svg{width:100%;height:111mm;max-height:111mm}.sh-pg li{margin:2mm 0}</style>'+
  sheet('Konstruktion',esc(shapeDims()+' · '+p.material+' '+p.t+' mm · '+p.boxes+' Gehäuse')+'<p>'+esc((p.count*p.boxes)+' × '+p.bass.brand+' '+p.bass.model+' gesamt')+'</p>'+shapeDraw()+table(['Parameter','Wert'],r.stats.map(([a,b])=>[esc(a),esc(b)])))+
- sheet('Zuschnitt und Öffnungen',table(['Bauteil','Breite mm','Höhe mm','Je Box','Gesamt'],r.panels.map(q=>[esc(q.name),fmt(q.w,2),fmt(q.h,2),q.qty,q.qty*p.boxes]))+'<p>Abmessungen als Hüllrechteck. Schrägen, Stöße und tatsächliche Öffnungen am Original überprüfen. Innenkonturen nach DXF fertigen.</p>'+table(['Platte','X von links','Y von oben','Ø mm'],holes)+'<p>'+esc(p.bass.source)+'</p>')+
+ sheet('Zuschnitt und Öffnungen',table(['Bauteil','Breite mm','Höhe mm','Je Box','Gesamt'],r.panels.map(q=>[esc(q.name),fmt(q.w,2),fmt(q.h,2),q.qty,q.qty*p.boxes]))+'<p>Abmessungen als Hüllrechteck. Schrägen, Stöße und tatsächliche Öffnungen am Original überprüfen. Innenkonturen nach DXF fertigen. Bohrungen sind mit den jeweiligen Platten im Fräs- und Bohrplan aufgeführt, sofern ein Bohrbild vorliegt.</p>'+table(['Platte','X von links','Y von oben','Schnitt mm'],holes)+'<p>'+esc(p.bass.source)+'</p>')+
  (r.hornTable?sheet('Hornwangen und Gehrungen',hornDimensions()+'<h2>Auslegung</h2>'+inputs):'')+
- sheet(r.hornTable?'Montage und Modellgrenzen':'Montage und Auslegung',(r.hornTable?'':inputs)+'<ol>'+r.steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'+r.tips.map(t=>'<p>'+esc(t)+'</p>').join('')+(r.curve?'<p>'+esc(r.curveLabel)+' · Werte in Simulation.csv</p>':''));
+ sheet(r.hornTable?'Montage und Modellgrenzen':'Montage und Auslegung',(r.hornTable?'':inputs)+'<ol>'+r.steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'+r.tips.map(t=>'<p>'+esc(t)+'</p>').join('')+(r.curve?'<p>'+esc(r.curveLabel)+' · Werte in Simulation.csv</p>':''))+machiningSheets(p,r);
 }
 document.addEventListener('change',ev=>{
  const el=ev.target,k=el.dataset.shape;

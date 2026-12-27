@@ -61,13 +61,18 @@ globalThis.baseReport=function baseReport(p,r,x){
    const m=enclosure(p,r,{front,zoom:1,angle:31,pitch:16,explode:false,plain:true,dims:true},W,H,'rpt'+uid);
    if(!front)return m.svg;
    // Kurze Indexmarken lassen die Schnittkante sichtbar, auch bei engen Gruppen.
-   return m.svg.replace(/>(\d+) · Ø [^<]+<\/text>/g,'>$1</text>');
+   return m.svg.replace(/>(\d+) · [^<]+<\/text>/g,'>$1</text>');
  };
  const dimTitle=dims(p.w,p.h,p.d);
  const perBox=N===1?'1 Box':N+' Boxen';
  const view=p.title.trim()||'Lautsprecher';
  const area=r.surface;
- const bore=r.entries.map((e,i)=>[i+1,e.kind==='br'?'Reflexrohr':e.kind==='tw'?'Hochton':e.kind==='extra'?'Zusatz':b.role,fmt(e.x,3),fmt(e.y,3),fmt(e.d,3),fmt(e.outer,3),fmt(e.depth,3)]);
+ const channel=r.br?Ports.geometry(p):null;
+ const bore=r.entries.map((e,i)=>{
+   const duct=e.kind==='br'&&e.shape;
+   const size=d=>duct?fmt(e.w,3)+' × '+fmt(e.h,3):'Ø '+fmt(d,3);
+   return [i+1,duct?'Kanal':e.kind==='br'?'Reflexrohr':e.kind==='tw'?'Hochton':e.kind==='extra'?'Zusatz':b.role,fmt(e.x,3),fmt(e.y,3),e.mount?fitLabel(e.mount):size(e.d),e.mount?fmt(e.mount.outerW,3)+' × '+fmt(e.mount.outerH,3):size(e.outer),fmt(e.depth,3)];
+ });
  const source=a=>{
    let text=String(a.source||'').trim();
    if(!text)return 'Keine Quellenangabe. Vor dem Bau am Original prüfen.';
@@ -101,18 +106,21 @@ globalThis.baseReport=function baseReport(p,r,x){
    </g></svg>`;
  }
  const long=bore.length>6;
- const edge=Math.min(...r.entries.map(e=>Math.min(e.x,p.w-e.x,e.y,p.h-e.y)-e.d/2-p.t));
+ const edge=r.panels[0].machining?.length?Math.min(...r.panels[0].machining.map(c=>{
+  const [x0,x1,y0,y1]=Machining.profile(c).b;
+  return Math.min(x0,p.w-x1,y0,p.h-y1)-p.t;
+ })):Math.min(...r.entries.map(e=>Math.min(Math.min(e.x,p.w-e.x)-(e.w??e.d)/2,Math.min(e.y,p.h-e.y)-(e.h??e.d)/2)-p.t));
  const free=Math.min(...r.entries.map(e=>p.d-p.t-e.depth));
  const opt=r.tips.filter(q=>!q.startsWith('Bauteile erst')).slice(0,2).join(' ');
  const simpleSources=!extra&&[b,t].filter(Boolean).every(a=>driverName(a).length<74&&String(a.source||'').length<=145);
  add('Werkstatt','Schallwand und Plattenstöße',
-   sub('Alle Maße in mm. Den Mittelpunkt jeder Öffnung von links (X) und von oben (Y) anzeichnen. Blick auf die Außenseite.')+
+   sub('Alle Maße in mm ab der linken oberen Ecke der Front. X nach rechts, Y nach unten. Angegeben ist der Einbaumittelpunkt.')+
    '<div class="r-pair"><div><h3>Frontansicht</h3>'+art(drawing(true,346,348,'B'),bore.length>10?54:long?74:87)+'</div><div><h3>Draufsicht ohne Deckel</h3>'+art(plan(),bore.length>10?54:long?74:87)+'</div></div>'+
-   fine('Grün markiert den Durchbruch, Grau den Außenrand. Die gestrichelte Linie zeigt den Innenraum. Die Draufsicht zeigt die Plattenstöße ohne Ausschnitte.')+
+   fine(r.panels[0].machining?.length?'Die gestrichelte Linie zeigt den Innenraum. Öffnungsmaße, Konturen und Bohrungen stehen im Fräs- und Bohrplan.':'Grün markiert den Durchbruch, Grau den Außenrand. Die gestrichelte Linie zeigt den Innenraum. Die Draufsicht zeigt die Plattenstöße ohne Ausschnitte.')+
    '<h2>Öffnungen je Box</h2>'+
-   table(['Nr.','Einbau','X','Y','Schnitt Ø','Außen Ø','Tiefe¹'],bore,'r-tight')+
-   fine('¹ Einbautiefe laut Eingabe. Beim Rohr ist die gesamte Länge ab der Vorderfläche angegeben. Die Schallwand ist '+fmt(p.t,3)+' mm stark.')+
-   (r.br?tip('Reflexrohr je Box mit '+fmt(p.port)+' mm Innen-Ø, '+fmt(p.wall)+' mm Wand und '+fmt(r.L)+' mm Länge. Abstand am inneren Ende bis zur Rückwand '+fmt(p.d-p.t-r.L)+' mm. Flansch und Einpassung am tatsächlichen Rohr prüfen.'):tip('Für das geschlossene Gehäuse die Einbauteile umlaufend abdichten. Ein Anschlussterminal mit passendem Ausschnitt an der Rückwand gesondert einplanen.'))+
+   table(['Nr.','Einbau','X','Y','Schnitt','Außen','Tiefe¹'],bore,'r-tight')+
+   fine('¹ Einbautiefe laut Eingabe. Kanallänge ab Vorderfläche inklusive Front. Die Schallwand ist '+fmt(p.t,3)+' mm stark.')+
+   (r.br&&Ports.custom(p)?tip('Kanal innen · '+channel.label+' · '+fmt(channel.area/100,2)+' cm² · Wand '+fmt(p.wall,2)+' mm. Ausschnitt '+channel.holeLabel+'. Länge ca. '+fmt(r.L,2)+' mm. Rest zur Rückwand '+fmt(p.d-p.t-r.L,2)+' mm. Abstimmung durch Messung prüfen.'):r.br?tip('Reflexrohr je Box mit '+fmt(p.port)+' mm Innen-Ø, '+fmt(p.wall)+' mm Wand und '+fmt(r.L)+' mm Länge. Abstand am inneren Ende bis zur Rückwand '+fmt(p.d-p.t-r.L)+' mm. Flansch und Einpassung am tatsächlichen Rohr prüfen.'):tip('Für das geschlossene Gehäuse die Einbauteile umlaufend abdichten. Ein Anschlussterminal mit passendem Ausschnitt an der Rückwand gesondert einplanen.'))+
    (long?'':stats([['Frontdiagonale',val(Math.hypot(p.w,p.h),'mm')],['Kleinster Steg innen',val(edge,'mm')],['Resttiefe min.',val(free,'mm')]])+
      fine('Miss die Diagonalen der Front zur Winkelkontrolle. Der innere Steg reicht von der Schnittkante bis zur nächsten angrenzenden Platte. Die Resttiefe ist der freie Abstand zur Rückwand ohne Kabel.')));
  const sourceRows=[b,...(t?[t]:[])];
@@ -123,7 +131,7 @@ globalThis.baseReport=function baseReport(p,r,x){
    sub('Kleinsignalmodell einer Box · relativer Pegel in dB über der Frequenz in Hz')+
    (sim?art(chart(curves,{print:true,W:670,H:226,id:'rptLF'}),60)+'<div class="r-key"><b>'+esc(p.type)+'</b>'+(r.sealed?'<span>Blau gestrichelt · geschlossen bei gleichen Außenmaßen</span>':'')+'<div>Fein gestrichelt · −3 dB</div></div>':tip('Für die Berechnung fehlen Fs, Qts oder Vas. Prüfe Chassisdaten und Nettovolumen.'))+
    stats([['Grenzfrequenz f₃',val(sim?.f3,'Hz')],[r.br?'Abstimmung Fb':'Resonanz Fc',val(r.br?p.fb:sim?.fc,'Hz')],[r.br?'Verlustgüte Ql':'Systemgüte Qtc',val(r.br?p.ql:sim?.qc,'',3)]])+
-   '<p>'+(mw?'Basskammer innen ':'Innenmaße ')+dims(r.iw,mw?r.chambers[0].height:r.ih,r.id)+'. Aus '+val(r.gross,'l')+' Bruttovolumen abzüglich '+val(p.loss,'l')+' für Einbauten'+(r.br?' und '+val(r.pv,'l')+' für das Rohr':'')+' ergeben sich '+val(r.net,'l')+' netto.</p>'+
+   '<p>'+(mw?'Basskammer innen ':'Innenmaße ')+dims(r.iw,mw?r.chambers[0].height:r.ih,r.id)+'. Aus '+val(r.gross,'l')+' Bruttovolumen abzüglich '+val(p.loss,'l')+' für Einbauten'+(r.br?' und '+val(r.pv,'l')+' für den Kanal':'')+' ergeben sich '+val(r.net,'l')+' netto.</p>'+
    '<h2>'+(extra?'Hauptweg für ':'Chassis für ')+esc(perBox)+'</h2>'+
    table(['Typ','Stück','Ω','Fs Hz','Qts','Vas l','Sd cm²','Xmax mm'],sourceRows.map((a,i)=>[a.role,i?N*(p.tweetCount||1):n*N,val(a.ohm),val(a.fs),val(a.qts,'',4),val(a.vas,'',3),val(a.sd),val(a.xmax)]),'r-tight')+
    details+fine('k. A. bezeichnet einen fehlenden Wert. Maße und Revision mit dem Datenblatt der vorliegenden Variante abgleichen.')+
@@ -141,7 +149,7 @@ globalThis.baseReport=function baseReport(p,r,x){
    p.wire==='Reihe'?'Verbinde Ausgang + mit + am ersten Chassis. Führe jeweils − zum + des nächsten Chassis und das letzte − zum Ausgang −.':
    'Verbinde alle Pluspole gemeinsam mit Ausgang + und alle Minuspole gemeinsam mit Ausgang −.';
  const items=[
-   ['Maße und Bauteile prüfen', wg?'PURIFI WG104 · Zeichnung separat prüfen. Ø 81 mm Durchbruch, Ø 93 mm Stufe und bündige Frontmontage. CAD enthält nur die Durchgangsöffnung. Alte Entwürfe mit Ø 80 mm korrigieren.':'Miss die Plattenstärke nach. Teste jeden Ausschnitt in Restmaterial. Plane Kabeldurchführung, Anschlussfeld, Befestigungslöcher und eventuelle Korbversenkungen nach den Originalteilen.'],
+   ['Maße und Bauteile prüfen', wg?'PURIFI WG104 · Zeichnung separat prüfen. Ø 81 mm Durchbruch, Ø 93 mm Stufe und bündige Frontmontage. Die Stufe vor dem Fräsen gesondert prüfen.':'Miss die Plattenstärke nach. Teste jeden Ausschnitt in Restmaterial. Prüfe Bohrbilder, Kabeldurchführungen und Korbversenkungen an den Originalteilen. Ergänze fehlende Bohrungen vor der Montage.'],
    ['Gehäuse trocken zusammensetzen','Stelle die Seiten über die volle Höhe. Setze Boden und Deckel dazwischen. Die Front und die Rückwand überdecken alle Stirnkanten. Prüfe die Diagonalen und den Freiraum hinter den Chassis.'],
    ['Korpus verleimen','Verleime Seiten, Boden und Deckel rechtwinklig auf der Rückwand. Dichte die inneren Fugen ab. Ziehe das Volumen zusätzlicher Streben und Einbauten vor der endgültigen Abstimmung vom Innenraum ab.'],
    ['Einbauten und Dämpfung','Gewählt ist „'+p.fill+'“. '+r.damping+(t?' Befestige die Weiche isoliert und vibrationsfest mit Abstand zum Magneten.':'')],
@@ -204,7 +212,7 @@ globalThis.baseReport=function baseReport(p,r,x){
    add('Gehäuse','Kammern und Trennböden',
     sub('Seitenschnitt · Höhen in mm ab Gehäuseoberkante · Volumen je Kammer in Litern')+
     art(multiCut(p,r,true),90)+table(['Weg','Ab oben','Innenhöhe','Brutto l','Einbauten l','Netto l'],r.chambers.map((c,i)=>[labels[i],fmt(c.y,2),fmt(c.height,2),fmt(c.gross,2),fmt(c.loss,2),fmt(c.net,2)]),'r-tight')+
-    fine('Bei Bassreflex wird zusätzlich die Verdrängung des Rohres abgezogen. Alle Kammern zusammen ergeben '+fmt(r.totalNet,2)+' l netto.')+
+    fine('Bei Bassreflex wird zusätzlich die Verdrängung des Kanals abgezogen. Alle Kammern zusammen ergeben '+fmt(r.totalNet,2)+' l netto.')+
     '<h2>Trennböden von oben nach unten</h2>'+table(['Nr.','Breite mm','Tiefe mm','Oberkante mm','Unterkante mm'],r.partitions.map((c,i)=>[i+1,fmt(r.iw,2),fmt(r.id,2),fmt(c.y,2),fmt(c.y+p.t,2)]),'r-tight')+
     tip('Jeden Trennboden vor dem Verleimen einpassen. Durchführungen luftdicht verschließen. Einbauten und Versteifungen der jeweiligen Kammer zuordnen.'));
    add('Akustik','Mehrwegesimulation',
@@ -247,7 +255,7 @@ globalThis.baseReport=function baseReport(p,r,x){
  }
  add('CAD','Einbauräume und Kammern',sub('Perspektive und rechte Seitenansicht · Maße je Box · schematische Hüllkörper')+
    '<div class="r-pair">'+art(Cad3.render(p,r,{angle:43,pitch:16,skipMesh:true},350,540),135)+art(Cad3.render(p,r,{angle:90,pitch:0,skipMesh:true},350,540),135)+'</div>'+
-   fine('Türkis · Chassis   /   Orange · Magnetkontur   /   Blau · Reflexrohr   /   Violett · Zubehör   /   Ocker · Trennböden')+
+   fine('Türkis · Chassis   /   Orange · Magnetkontur   /   Blau · Reflexkanal   /   Violett · Zubehör   /   Ocker · Trennböden')+
    fine('Die Zeichnung zeigt den rechnerischen Einbauraum. Maßgeblich sind die Maße des vorhandenen Chassis und die Montagezeichnung. Importierte CAD-Modelle sind in dieser Maßskizze ausgeblendet.')+
    tip('Vor dem Zuschnitt Kabelanschlüsse, Freiraum für die Polkernbohrung und Schrauben prüfen. Die Kontur des Korbs ist vereinfacht. Magnetmaße erscheinen nur, wenn sie separat belegt sind.'));
  if(x&&Box.size(p)>2)add('Frequenzweiche','Verdrahtung der Chassis',
@@ -258,4 +266,70 @@ globalThis.baseReport=function baseReport(p,r,x){
  return css+pageList.map(({category,title,content},i)=>`<article class="lsc-sheet"><div class="r-meta"><div class="r-brand">${logo}CM LautsprecherCAD</div><div class="r-tag">${esc(category)} · ${num(i+1)} / ${num(pageList.length)}</div></div><h1>${esc(title)}</h1>${content}<div class="r-foot"><div class="r-trim">${esc(view)}</div><span style="white-space:nowrap">${esc(dimTitle)} · Entwurf</span></div></article>`).join('');
 };
 
-globalThis.paperReport=(p,r,x)=>baseReport(p,r,x)+(p.accessories?.length?accessorySheets():'');
+// Use the very same plate-local operations as the DXF and CM Nesting exports.
+// This includes inner baffles on horns and bandpasses, not just exterior faces.
+function machiningSheets(p,r){
+ const panels=(r.panels||[]).filter(q=>q.machining?.length);
+ if(!panels.length)return '';
+ let html=`<style>
+.machinePg{box-sizing:border-box;width:210mm;height:295mm;margin:0 auto;padding:13mm 15mm;color:#18384b;background:#fff;break-before:page;break-inside:avoid;font:10pt/1.35 Arial,sans-serif;font-variant-numeric:tabular-nums;print-color-adjust:exact}
+.machinePg header{border-top:1mm solid #18384b;padding-top:2mm;display:flex;justify-content:space-between;font-size:9pt;font-weight:bold}
+.machinePg h1,.machinePg p{color:#18384b;padding:0;margin:3mm 0;line-height:1.35}
+.machinePg h1{font-size:17pt}.machinePg p{font-size:9.5pt}
+.machinePg strong{color:#9a4d11}.machinePg .machineView{display:block;width:100%;height:66mm;margin:3mm auto}
+.machinePg table{width:100%;border-collapse:collapse;font:9pt/1.22 Arial,sans-serif}
+.machinePg th,.machinePg td{color:#18384b;background:#fff;white-space:nowrap;padding:1.5mm 1.6mm;text-align:right;border-bottom:.2mm solid #c3d4d7}
+.machinePg th{font-weight:bold;background:#e1ebee}
+.machinePg th:nth-child(-n+2),.machinePg td:nth-child(-n+2){text-align:left}
+.machinePg .machineBolt td:first-child{color:#994311;font-weight:bold}
+.machinePg .machineNote{border-left:.8mm solid #007871;padding-left:3mm}
+</style>`;
+ const nn=n=>fmt(n,3),max=15;
+ const short=(s,n)=>esc(s.length>n?s.slice(0,n-1)+'…':s);
+ function view(q,start){
+  const outer=q.outline||[[0,0],[q.w,0],[q.w,q.h],[0,q.h]];
+  const pad=Math.max(q.w,q.h)*.025;
+  const edge=(tag,fill,color,sw)=>'<'+tag+' fill="'+fill+'" stroke="'+color+'" stroke-width="'+sw+'" vector-effect="non-scaling-stroke"/>';
+  const svg='<svg class="machineView" xmlns="http://www.w3.org/2000/svg" viewBox="'+[-pad,-pad,q.w+pad*2,q.h+pad*2].join(' ')+'" aria-label="Plattenansicht mit Ausschnitten und Bohrungen">'+
+   edge('polygon points="'+outer.join(' ')+'"','#f6f9fa','#18384b',1.2);
+  return svg+q.machining.map((c,i)=>{
+   const bolt=c.kind==='bolt',active=i>=start&&i<start+max;
+   const tag=c.shape==='circle'?'circle cx="'+c.x+'" cy="'+c.y+'" r="'+c.d/2+'"':
+     'polygon points="'+Ports.outline(c).join(' ')+'"';
+   return edge(tag,bolt?(active?'#e78737':'#f8e3cc'):'#fff',active?(bolt?'#984311':'#006e66'):'#9caeb3',active?1.45:.85);
+  }).join('')+'</svg>';
+ }
+ for(const q of panels){
+  const {w,h,machining:cuts}=q;
+  const count=cuts.filter(c=>c.kind==='bolt').length;
+  const side=p.form?'Plattenansicht wie im Einzelteil.':({
+   left:'Seite links von außen, Front rechts.',right:'Seite rechts von außen, Front links.',
+   bottom:'Boden von innen, Front oben.',top:'Deckel von außen, Front oben.'
+  }[q.id]||'Ansicht von außen.');
+  const serial=new Map(),names=new Map();
+  const data=cuts.map(c=>{
+   const bolt=c.kind==='bolt';
+   const index=bolt?(serial.get(c.owner)||0)+1:0;
+   if(bolt)serial.set(c.owner,index);else names.set(c.owner,c.label);
+   const id=esc(c.owner)+(bolt?'.'+index:'');
+   const label=short(String(names.get(c.owner)||c.label||'Bauteil'),26);
+   const size=c.shape==='circle'?'Ø '+nn(c.d):nn(c.w)+' × '+nn(c.h);
+   const operation=bolt?'Bohrung':c.shape==='poly'?'Kontur':c.shape==='rect'?'Rechteck':'Kreis';
+   return '<tr'+(bolt?' class="machineBolt"':'')+'><td>'+id+'</td><td>'+label+'</td><td>'+operation+'</td><td>'+nn(c.x)+'</td><td>'+nn(c.y)+'</td><td>'+size+'</td></tr>';
+  });
+  for(let i=0;i<cuts.length;i+=max){
+   html+='<article class="machinePg"><header><span>CM LautsprecherCAD · '+short(p.title,42)+'</span><span>Platte '+(r.panels.indexOf(q)+1)+' · Blatt '+(i/max+1)+' / '+Math.ceil(cuts.length/max)+'</span></header>'+
+    '<h1>Fräs- und Bohrplan · '+esc(q.name)+'</h1>'+
+    '<p>'+nn(w)+' × '+nn(h)+' × '+nn(p.t)+' mm · '+q.qty*p.boxes+' Stück gesamt · '+count+' Befestigungsbohrungen je Platte</p>'+
+    '<p class="machineNote">'+side+' Alle Maße in mm ab der linken oberen Ecke der Platte. X nach rechts, Y nach unten. Bei schrägen Kanten gilt das umschließende Rechteck.</p>'+
+    view(q,i)+
+    '<table><thead><tr><th>Pos.</th><th>Bauteil</th><th>Bearbeitung</th><th>X</th><th>Y</th><th>Ø oder B × H</th></tr></thead><tbody>'+data.slice(i,i+max).join('')+'</tbody></table>'+
+    '<p>Grün markiert Durchbrüche, Orange Befestigungsbohrungen. Die Skizze dient zur Orientierung. Für freie Konturen gelten die DXF-Daten. B × H gibt die maximalen Abmessungen an.</p>'+
+    (count?'<p>Bohrungen sind als Durchgangsbohrungen vorgesehen. Durchmesser am Original und am Befestigungsmittel prüfen. Senkungen und Gewinde separat planen.</p>':'')+
+    (r.errors?.length?'<p><strong>Entwurf gesperrt. Vor der Fertigung die Geometriefehler im Projekt beheben.</strong></p>':'')+'</article>';
+  }
+ }
+ return html;
+}
+
+globalThis.paperReport=(p,r,x)=>baseReport(p,r,x)+(p.accessories?.length?accessorySheets():'')+(p.form?'':machiningSheets(p,r));

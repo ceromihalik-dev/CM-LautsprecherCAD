@@ -19,7 +19,7 @@ function enableMulti(){
  return q;
 }
 const isMW=()=>!!p.multi&&Chambers.active(p);
-const mwKey=()=>JSON.stringify([p.bass,p.tweet,p.extra,p.multi?.heights,p.multi?.stack,p.multi?.losses,p.w,p.h,p.d,p.t,p.type,p.fb,p.ql,p.port,p.wall,p.pos,p.fill,p.count,p.loss,p.wire,p.tweetCount,p.tweetWire,p.accessories]);
+const mwKey=()=>JSON.stringify([p.bass,p.tweet,p.extra,p.multi?.heights,p.multi?.stack,p.multi?.losses,p.w,p.h,p.d,p.t,p.type,p.fb,p.ql,p.port,p.portShape,p.portW,p.portH,p.portR,p.wall,p.pos,p.fill,p.count,p.loss,p.wire,p.tweetCount,p.tweetWire,p.accessories]);
 function multiCalculate(){
  const v=Multi.design(p,r);
  if(measuredSet&&measuredSet.key===mwKey())try{v.labRows=Multi.sweep(p,r,v,measuredSet.data);}catch(e){v.warnings.push(e.message);}
@@ -57,16 +57,16 @@ function multiCut(p,r,print=false){
   s+=box(l+t,y,w-2*t,b,col,.19)+'<path d="M'+cx+' '+(y+b/2)+' L207 '+yy+' H228" stroke="'+col+'" fill="none"/>';
   s+='<circle cx="228" cy="'+yy+'" r="3" fill="'+col+'"/><text x="241" y="'+(yy-2)+'" font-size="15" font-weight="bold" fill="'+text+'">'+labels[i]+' · '+num(c.net,2,' l')+'</text><text x="241" y="'+(yy+16)+'" fill="'+text+'" font-size="12">'+fmt(c.height,1)+' mm innen · '+(i===0?p.type:'Geschlossen')+'</text>';
  }
- if(r.br&&r.L>0)s+=box(l,top+(r.entries.at(-1).y-(p.port+2*p.wall)/2)*k,r.L*k,(p.port+2*p.wall)*k,print?'#526472':'#82909f');
+ if(r.br&&r.L>0)s+=box(l,top+(r.entries.at(-1).y-Ports.geometry(p).h/2)*k,r.L*k,Ports.geometry(p).h*k,print?'#526472':'#82909f');
  return s+'</svg>';
 }
 function multiChamberPanel(){
  return '<div class="sheet">'+topRow('Kammern im Seitenschnitt',button('front','ruler','Schallwand','link'))+'<div class="cutaway">'+multiCut(p,r)+'</div>'+
  table(['Trennboden','Oberkante ab oben','Unterkante'],r.partitions.map((s,i)=>[i+1,fmt(s.y,2)+' mm',fmt(s.y+p.t,2)+' mm']))+
- note('Von der oberen Außenkante messen. Alle Trennböden dicht verleimen. Die oberen Kammern sind geschlossen. Nur die Basskammer kann ein Reflexrohr enthalten.')+'</div>';
+ note('Von der oberen Außenkante messen. Alle Trennböden dicht verleimen. Die oberen Kammern sind geschlossen. Nur die Basskammer kann einen Reflexkanal enthalten.')+'</div>';
 }
 function multiChamberCSV(){
- return '\ufeffWeg;Oberkante innen mm;Höhe mm;Brutto l;Einbauten l;Rohr l;Netto l\r\n'+r.chambers.map((c,i)=>x.labels[i]+';'+[c.y,c.height,c.gross,c.loss,i?0:r.pv,c.net].map(n=>n.toFixed(4).replace('.',',')).join(';')).join('\r\n')+'\r\n';
+ return '\ufeffWeg;Oberkante innen mm;Höhe mm;Brutto l;Einbauten l;Reflexkanal l;Netto l\r\n'+r.chambers.map((c,i)=>x.labels[i]+';'+[c.y,c.height,c.gross,c.loss,i?0:r.pv,c.net].map(n=>n.toFixed(4).replace('.',',')).join(';')).join('\r\n')+'\r\n';
 }
 function multiCSV(rows){
  return '\ufeffHz;'+x.labels.map(v=>v+' dB').join(';')+';Summe dB;Phase Grad;Z Ohm\r\n'+rows.map(v=>[v.f,...v.ways,v.sum,v.phase,v.z].map(n=>n.toFixed(6).replace('.',',')).join(';')).join('\r\n')+'\r\n';

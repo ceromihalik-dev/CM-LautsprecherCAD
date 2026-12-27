@@ -50,8 +50,8 @@ function insideSettings(){
  return '<section>'+topRow('CAD innen')+note('Transparente Ansicht für die Montage. Außenringe, Öffnungen und Tiefen folgen den Eingabemaßen. Korbübergänge sind vereinfacht.')+
  (isMW()?Wiring.ways(p):Box.groups(p)).map(g=>'<div class="mwrow">'+button('cadGroup:'+g.key,'box',g.qty+' × '+g.driver.model,'link')+note(cadInfo(g.driver)+' · Loch '+num(g.driver.cut,2,' mm')+' · Tiefe '+num(g.driver.depth,2,' mm'))+'</div>').join('')+
  (p.accessories||[]).map((a,i)=>button('cadPart:'+i,'box',a.label,'link full')).join('')+
- button('cadManage','download','3D-Modellverwaltung','normal full btns')+'<div class="note" id="modelCount">'+esc(ModelManager.progress())+'</div>'+
- note('Ein Bauteil öffnet die STEP- und STL-Zuordnung. Für Kollisionen und Zuschnitt gelten die Maßangaben.')+
+ button('fitAll','ruler','STEP im Projekt prüfen','normal full btns')+button('cadManage','download','3D-Modellverwaltung','normal full btns')+'<div class="note" id="modelCount">'+esc(ModelManager.progress())+'</div>'+
+ note('Ein Bauteil öffnet die STEP- und STL-Zuordnung. Übernommene STEP-Konturen und Bohrungen gelten im Projekt für Kollisionen und Zuschnitt.')+
  button('cad','download','CAD-Paket','normal full','Gehäuse und Einbauten',!!r.errors.length)+'</section><section>'+topRow('Einbauhinweise')+(r.errors.length?r.errors.slice(0,5).map(a=>callout(esc(a),true)).join(''):note('Kabel, Belüftung und Schrauben am Original prüfen. Magnetdicke und Flansch nur bei vorliegenden Angaben dargestellt.'))+'</section>';
 }
 function cadDialog(d){
@@ -63,7 +63,7 @@ function cadDialog(d){
  const auto=ModelManager.spec(d);
  if(d.accessory){a.bass=null;a.accessories=[{...d.accessory,face:'front',x:a.w/2,y:a.h/2}];q.entries=[];}
  const art=Cad3.render(a,q,{angle:60,pitch:20,zoom:.95},390,232);
- show(d.brand+' '+d.model+' · CAD und 3D','<div class="cadDetails"><div><div class="cadPic">'+art+'</div><h3>'+esc(cadInfo(d))+'</h3>'+
+ show(d.brand+' '+d.model+' · CAD und 3D','<div class="cadDetails"><div><div class="cadPic">'+art+'</div>'+fitSummary(d,m)+'<h3>'+esc(cadInfo(d))+'</h3>'+
  (d.accessory?summary([['Außen B × H',fmt(d.accessory.outerW,2)+' × '+fmt(d.accessory.outerH,2)+' mm'],['Tiefe',num(d.depth,2,' mm')]]):summary([['Außen-Ø',num(d.outer,2,' mm')],['Ausschnitt',num(d.cut,2,' mm')],['Einbautiefe',num(d.depth,2,' mm')],['Magnet-Ø',num(profile?.magnet,2,' mm')],['Magnetdicke',num(profile?.magnetDepth,2,' mm')],['Flansch',num(profile?.flange,2,' mm')]]))+
  (d.accessory?note('Zuordnung für dieses Zubehörprofil. Maße und Befestigungslöcher separat prüfen.'):!cadReady(d)?callout('Maße vor dem Zuschnitt am Original ergänzen.'):note('Die Hülle dient zur Platzkontrolle. Anbauteile, Schrauben und die Form des Korbs können abweichen.'))+'</div><div><h3>Unterlagen</h3>'+
  (sources.length?sources.map((a,i)=>button('cadOpen:'+i,'external',a.format+' · '+new URL(a.url).hostname.replace(/^www[.]/,''),'normal buyOpen')).join(''):note('Keine weitere CAD-Datei für diese Modellvariante hinterlegt.'))+
@@ -76,7 +76,7 @@ function cadDialog(d){
  (m?button('cadForget','trash','Lösen','link danger')+note(esc(m.name)+' · '+m.size.map(n=>fmt(n,2)).join(' × ')+' mm · '+m.src.length/9+' Dreiecke')+
  fields('<label>Vorderseite<select id="cadAxis">'+['+X','+Y','+Z','−X','−Y','−Z'].map((s,i)=>'<option value="'+i+'" '+(m.axis===i?'selected':'')+'>'+s+'</option>').join('')+'</select></label>',fld('','Überstand','mm',m.offset,'id="cadOffset"'))+
  ((d.outer&&Math.abs(Math.max(m.size[0],m.size[1])-d.outer)>2)||(d.depth&&Math.abs(m.size[2]-m.offset-d.depth)>2)?callout('Maße weichen um mehr als 2 mm ab. Einheit und Ausrichtung prüfen.',true):''):'')+
- note('Nur lokale 3D-Ansicht. Die Zuordnung bleibt auf diesem Gerät. Es bleibt außerhalb der Projektdatei und der Werkstattpakete. Die CAD-Ausgabe nutzt die Maßdaten.')+'</div></div>'+
+ note('Das 3D-Modell bleibt lokal. Übernommene STEP-Konturen und Bohrungen speichert das Projekt. STL dient der Ansicht.')+'</div></div>'+
  button('close','','Fertig','normal btns'),true);
 }
 async function cadPersist(d,entry){
@@ -117,7 +117,9 @@ document.addEventListener('change',async e=>{
    notify('3D-Modell wird eingelesen …');el.disabled=true;
    try{
     const entry=await ModelImport.parse(f.name,await f.arrayBuffer());
-    await cadPersist(d,{...entry,axis:model?.axis??2,offset:model?.offset??CadIndex.get(d)?.flange??0});
+    const proposal=/[.]ste?p$/i.test(entry.name)?StepFit.suggest(entry.src,d):null;
+    await cadPersist(d,{...entry,axis:proposal?.axis??model?.axis??2,offset:proposal?.offset??model?.offset??CadIndex.get(d)?.flange??0});
+    if(modal.open&&cadChosen===d&&$('cadFile')&&$('fitFound')&&fitTarget(d))fitAction('fitEdit');
    }finally{el.disabled=false;}
   }else if(['cadAxis','cadOffset'].includes(el.id)){
    const a=$('cadOffset');

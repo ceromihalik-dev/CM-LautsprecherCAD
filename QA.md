@@ -1,4 +1,4 @@
-# CM LautsprecherCAD 0.2.3 · Prüfung vom 27.12.2026
+# CM LautsprecherCAD 0.2.4 · Prüfung vom 27.12.2026
 
 Die automatisierten Tests prüfen Rechenwege und Dateiformate. Die Beispiele sind ungemessene Entwürfe. Der jeweilige Windows-Lauf und die Veröffentlichung sind im [Buildprotokoll](https://github.com/ceromihalik-dev/CM-LautsprecherCAD/actions) getrennt ausgewiesen.
 
@@ -19,6 +19,14 @@ Die automatisierten Tests prüfen Rechenwege und Dateiformate. Die Beispiele sin
 | CAD innen | 32 Blickwinkel, sechs Montageflächen, Profile und Hüllkörper. Binäre und ASCII-STL, sechs Achsrichtungen, fehlerhafte Netze, Zuordnung und erneutes Laden im Browser, Entfernen und Abgrenzung zum CAD-Export geprüft. |
 | JBL GT² | Die drei verfügbaren Originaldatenblätter, alternative Schreibweisen, Bassberechnung, Eingabeprüfung und Schutz des Zuschnitts bei fehlendem Außenmaß. |
 | Desktop | Electron unter Linux mit Vorladeskript, freigegebenen und gesperrten URLs, Projekt-, Nesting-, ZIP- und PDF-Ausgabe. Lokale Updateprüfungen mit nachgebildeten GitHub-Antworten, Abbruch, falschem Hash, Datenverlustschutz und Neustartauftrag. |
+
+## Neue Prüfungen in 0.2.4
+
+* **Dialoge** unter Electron mit echten Fenstern und temporären Dateien. Abbruch, Escape, Verwerfen, doppeltes Schließen, Schreibfehler und Änderung während des Speicherns. Die Prüfung der Updateangebote, Abbruch, Fehleranzeige und Linkziele nutzte einen simulierten Dienst und abgefangene externe Browseraufrufe.
+* **Handbuch** im Chromium-Druck mit 20 A4-Seiten. Helles und dunkles Design, F1 über einem anderen Dialog, Wortkombinationen, Hervorhebungen, leere Trefferliste und Suche mit Umlautumschrift.
+* **STEP-Montage** mit OCCT-Geometrie der 51 Artikel auf 18-mm-Testplatten. 27 Kreise, 24 Polygonkonturen, 234 Bohrungen. Bei der Neutrik NL4MPXX ergibt sich ein Lochpaar mit 3,2 mm Durchmesser und Achsabständen von 19 und 24 mm.
+* **Fertigung** in CM Nesting 0.9.10. Sechs gemischte Projekte und 51 Einzelfälle ohne Importwarnung. 230 DXF-Quellen mit ezdxf geprüft. Vier Standardmodelle in OpenSCAD gerendert. Geschlossene STL-Netze und Volumina kontrolliert. Mehrseitige Fräspläne bis 64 Bohrungen sowie Standard-, Bandpass-, Horn-, Transmissionline- und offene Gehäuse geprüft.
+* **Bassreflex** mit 96 Varianten. Fläche, Kanallänge, Wandung, Verdrängung, Platzbedarf, Kammern, Größenautomatik, Gleichwertigkeit des runden Bestandsprojekts und Dateirundlauf.
 
 ## Grenzen
 

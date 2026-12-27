@@ -31,8 +31,18 @@ Das Modell wird über seine äußeren Grenzen am Ausschnitt zentriert. Die Vorde
 
 Die Oberfläche bleibt im lokalen Programmspeicher oder Browserprofil. Bei freien Einbauten bilden Name, Form und Abmessungen den Schlüssel. Eine Änderung von Artikelname oder Maß löst das Teil von der Herstellerzuordnung. Eine reine Verschiebung erhält sie. Originale bei einem Rechnerwechsel selbst sichern.
 
+## STEP im Projekt prüfen
+
+1. Stelle die tatsächliche Stärke der jeweiligen Platte ein. Öffne in **CAD innen** das Bauteil oder bei einer Sonderbauform **CAD und 3D**. Eine lokal importierte STEP-Datei öffnet bei eindeutiger Zuordnung direkt die Auswertung. Unter **STEP im Projekt prüfen** kannst du mehrere bereits verfügbare Modelle prüfen.
+2. Prüfe die Achse, den Überstand und die Lage des Flansches. Die automatische Ausrichtung sucht eine geeignete Auflageebene. Falls nötig, stelle die Vorderseite und den Abstand manuell ein und öffne **STEP prüfen** erneut.
+3. Das Programm projiziert die beim Plattendurchgang erfassten Dreiecke auf die Platte. Für einen Flansch dienen dessen Außenkontur, für den Körper dahinter eine eigene Hülle und die Einbautiefe zur Platzkontrolle. Eine Kreisöffnung übernimmt als Vorschlag ein größeres bisheriges Durchgangsmaß, sofern es in den Flansch passt. Gib das nötige Spiel am Durchmesser ein. Konvexe Polygonzüge können Einbuchtungen überbrücken.
+4. Die Lochsuche prüft mehrere Schnitte und den freien Durchgang. Gewinde, verdeckte Kanäle, Langlöcher, Senkungen und nicht koaxiale Bohrungen können unvollständig erkannt werden. Deaktiviere falsche Treffer. Für Holz einen passenden Vorbohrer eintragen. Das unveränderte Feld übernimmt den Durchmesser aus dem Modell.
+5. Mit **Ins Projekt übernehmen** setzt du alle aktivierten Konturen und Bohrungen. Die Prüfung umfasst Randabstände, Überschneidungen der Durchbrüche, Bohrungen und Flansche sowie vereinfachte Einbauhüllen. Bei anderer Plattenstärke erneut prüfen. **Strg+Z** nimmt die Übernahme zurück.
+
+Die Projektdatei hält bestätigte Maße und Bohrkoordinaten fest. Ein Modellabruf im Hintergrund ändert keinen gespeicherten Zuschnitt. Der STEP-Import wertet lokal ein trianguliertes Modell aus. Die originale Datei und das Netz bleiben außerhalb der Werkstattdateien. STL liefert nur die Ansicht.
+
 ## Werkstattdaten
 
 Im Gehäuseordner stehen zusätzlich die Dateien `Einbauten.scad`, `Einbaumasse.csv`, `Einbauraum.svg` und `CAD-Quellen.txt`. Die Bezugsebene des OpenSCAD-Modells liegt vorne unten links. X zeigt nach rechts, Y nach hinten, Z nach oben. Lokale Maße der Platten im Editor und in der CSV beziehen sich auf die angezeigte Ansicht der jeweiligen Platte. Bei Sonderformen enthält der Ordner die Quellenliste und die eigene Konstruktion der Bauform.
 
-Prüfe besonders Anschlussfahnen und Kabelradien hinter den Magneten. Die Kollisionsprüfung und der Zuschnitt verwenden die eingegebenen Abmessungen. Die lokal geladenen Dreiecksnetze sind reine Ansichtsdaten.
+Prüfe besonders Anschlussfahnen und Kabelradien hinter den Magneten. Ohne bestätigte STEP-Auswertung gelten die eingetragenen Maße. Die Angaben zu Werkzeug, Passung und Befestigung am realen Teil kontrollieren. [Schnittdaten und Ebenen](exports.md)

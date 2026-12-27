@@ -1,6 +1,6 @@
 # Zubehöröffnungen in CAD und Zuschnitt
 
-Die Zeichnungen enthalten die tatsächlichen Durchbrüche für Griffschalen, Anschlussterminals und weitere Einbauten. Die Außenmaße der Flansche dienen der Platzkontrolle. Für die Fräskontur gelten die Ausschnittmaße. Alle Maße in mm.
+Die Zeichnungen enthalten die tatsächlichen Durchbrüche für Griffschalen, Anschlussterminals und weitere Einbauten. Die Außenmaße der Flansche dienen der Platzkontrolle. Für die Fräskontur gelten die Ausschnittmaße oder die bestätigten [STEP-Konturen](cad.md). Alle Maße in mm.
 
 ## Fang und gegenüberliegende Griffe
 
@@ -26,9 +26,9 @@ Bei den zehn Sonderbauformen gelten die lokalen Achsen der jeweiligen Plattenzei
 
 ## Ausgabedateien
 
-- **DXF und SVG** enthalten Kreise und scharfkantige Rechtecke in Nennmaßen. DXF verwendet die Ebenen INNEN und AUSSEN und zählt die Y-Koordinate von unten. Die DXF-Koordinate ist daher Plattenhöhe minus Y der zugehörigen Tabellenzeile. Das Werkzeug und die Radien der Innenecken im CAM festlegen.
+- **DXF und SVG** enthalten Kreise, Rechtecke und bestätigte Polygonkonturen. DXF verwendet die Ebenen INNEN, BOHRUNG und AUSSEN und zählt die Y-Koordinate von unten. Die DXF-Koordinate ist daher Plattenhöhe minus Y der zugehörigen Tabellenzeile. Das Werkzeug und die Radien der Innenecken im CAM festlegen.
 - **Projekt.cmnest** enthält alle Konturen und Stückzahlen einschließlich des Zubehörs. Die beiden Seiten sowie Boden und Deckel sind in Standard- und Mehrwegeprojekten mit Zubehör getrennte Bauteile.
-- **Zubehoer.csv** enthält Mittelpunkte, Form, Ausschnitt, Flanschmaße, Tiefe und Mengen. **Ausschnitte.csv** enthält zusätzlich Chassis- und Rohröffnungen. Die Kreise sind durch Durchmesser und die Rechtecke durch Breite und Höhe beschrieben.
+- **Zubehoer.csv** enthält Mittelpunkte, Form, Ausschnitt, Flanschmaße, Tiefe und Mengen. **Ausschnitte.csv** enthält zusätzlich Chassis- und Rohröffnungen. Die Kreise sind durch Durchmesser und die Rechtecke durch Breite und Höhe beschrieben. Bei Polygonen gilt die Punkteliste in **Konturpunkte.csv**. **Bohrungen.csv** enthält die bestätigten Befestigungslöcher.
 - **Gehaeuse.scad und Gehaeuse.stl** enthalten bei rechteckigen Standard- und Mehrwegeprojekten alle sechs Außenplatten mit ihren Durchbrüchen und gegebenenfalls die Trennböden. Die Gehäusemodelle zeigen die Öffnungen. Die Einbauteile selbst sind nicht modelliert.
 - **Plattensatz.scad** zeigt bei Sonderbauformen mit Zubehör alle Platten und Rohlinge einer Box nebeneinander. Die Montage ergibt sich aus der Schnittzeichnung. In dieser Kombination entfällt die montierte 3D-Ausgabe. Schrägen und Gehrungen an Rohlingen separat herstellen.
 

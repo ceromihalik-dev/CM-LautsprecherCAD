@@ -45,6 +45,14 @@ function enclosure(p,r,view,W=700,H=460,uid='m'){
  }
  const rings=(radius,fill,stroke='none',sw=1)=>'<circle r="'+radius+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
  function speaker(e){
+  if(e.mount)return fitArt(e,front);
+  if(e.kind==='br'&&e.shape){
+   const outline=Ports.outline(e),{x,y,w,h}=e;
+   const body=(pts,fill,stroke,sw)=>'<polygon points="'+pts.join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw/k+'"/>';
+   const edges=body(outline,front?(plain?'#f0f5f7':'var(--panel)'):url('rim'),front?accent:edge,1.3);
+   if(front)return edges+'<path d="M'+(x-w/2-5)+' '+y+'h'+(w+10)+' M'+x+' '+(y-h/2-5)+'v'+(h+10)+'" fill="none" stroke="'+line+'" stroke-width="'+.8/k+'" stroke-dasharray="9 3 2 3"/>';
+   return edges+body(e.innerPoints,url('port'),'#07090b',.7);
+  }
   let g='<g transform="translate('+e.x+' '+e.y+') scale('+e.outer/200+')">';
   if(front)return g+rings(100,'none',line,1.3)+rings(e.d/e.outer*100,plain?'#f0f5f7':'var(--panel)',accent,2)+'<path d="M-112 0H112M0 -112V112" fill="none" stroke="'+line+'" stroke-width=".8" stroke-dasharray="9 3 2 3"/></g>';
   if(e.kind==='br')return g+rings(100,url('rim'),edge,2)+rings(94,url('port'))+rings(p.port/e.outer*88,'#07090b')+'</g>';
@@ -103,8 +111,18 @@ function enclosure(p,r,view,W=700,H=460,uid='m'){
    }
    html+='</g>';
    for(const e of r.entries.filter(e=>e.kind==='br'&&e.depth>0)){
-    const va=xy(e.x,e.y,t),vb=xy(e.x,e.y,e.depth);
-    html+='<path d="M'+va.join(' ')+'L'+vb.join(' ')+'" stroke="#24282e" stroke-width="'+(e.outer*k)+'" stroke-linecap="round"/>';
+    // Project the duct from the rear face of the baffle to its free end.
+    const edge=e.shape?Ports.outline(e):Ports.points(p,e.x,e.y);
+    const rear=edge.map(([x,y])=>[x,y,e.depth]);
+    html+=polygon(rear,'#16191d',.5);
+    for(let i=0;i<edge.length;i++){
+     const j=(i+1)%edge.length,from=[...edge[i],t],to=[...edge[j],t];
+     const [x,y]=xy(...from),[u,v]=xy(...to),[dx,dy]=xy(...rear[i]);
+     if((u-x)*(dy-y)-(v-y)*(dx-x)>=0)continue;
+     const shade=26+Math.round(26*(Math.abs(u-x)/Math.max(.001,Math.hypot(u-x,v-y))));
+     const rgb='rgb('+shade+','+(shade+4)+','+(shade+9)+')';
+     html+='<polygon points="'+fmtpt([from,to,rear[j],rear[i]])+'" fill="'+rgb+'" stroke="'+rgb+'" stroke-width=".6"/>';
+    }
    }
   }
   html+=polygon([[w,0,0],[w,0,t],[w,h,t],[w,h,0]],'#916946')+polygon([[0,0,0],[0,0,t],[w,0,t],[w,0,0]],'#e3bc90');
@@ -116,7 +134,7 @@ function enclosure(p,r,view,W=700,H=460,uid='m'){
  html+=fittings('front');
  for(const [i,e] of r.entries.entries()){
   html+='<g data-hole="'+i+'" style="cursor:'+(front?'move':'inherit')+'">'+speaker(e);
-  if(front)html+='<text x="'+e.x+'" y="'+(e.y+4/k)+'" text-anchor="middle" font-family="Mono,monospace" font-size="'+12/k+'" fill="'+color+'" stroke="'+(plain?'#fff':'var(--panel)')+'" stroke-width="'+(4/k)+'" paint-order="stroke">'+(i+1)+' · Ø '+fmt(e.d)+'</text>';
+  if(front)html+='<text x="'+e.x+'" y="'+(e.y+4/k)+'" text-anchor="middle" font-family="Mono,monospace" font-size="'+12/k+'" fill="'+color+'" stroke="'+(plain?'#fff':'var(--panel)')+'" stroke-width="'+(4/k)+'" paint-order="stroke">'+(i+1)+' · '+(e.kind==='br'&&e.shape?fmt(e.w,2)+' × '+fmt(e.h,2):'Ø '+fmt(e.d))+'</text>';
   html+='</g>';
  }
  html+='</g>';

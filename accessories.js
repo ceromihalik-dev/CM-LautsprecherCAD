@@ -32,8 +32,10 @@ globalThis.Accessories=(()=>{
     v[k]=a[k];
    }
    if(typeof a.modelId==='string'&&/^[a-zA-Z0-9._-]{1,120}$/.test(a.modelId))v.modelId=a.modelId;
+   if(a.mount)v.mount=Machining.read(a.mount);
+   if(v.mount&&(v.w!==v.mount.cut.w||v.h!==v.mount.cut.h||v.outerW!==v.mount.outerW||v.outerH!==v.mount.outerH||v.depth!==v.mount.depth))fail('STEP-Zuordnung passt nicht zu den Abmessungen.');
    if(v.w>v.outerW||v.h>v.outerH)fail('Außenmaß kleiner als Ausschnitt.');
-   if(v.shape==='circle'&&(v.w!==v.h||(!v.modelId&&v.outerW!==v.outerH)))fail('Bei Kreisen müssen Breite und Höhe gleich sein.');
+   if(v.shape==='circle'&&(v.w!==v.h||(!v.modelId&&!v.mount&&v.outerW!==v.outerH)))fail('Bei Kreisen müssen Breite und Höhe gleich sein.');
    return v;
   });
  }
@@ -65,7 +67,11 @@ globalThis.Accessories=(()=>{
   if(!id){
    const levels=r.partitions?.map(v=>v.y)||r.panels.find(q=>q.levels)?.levels||[];
    for(const y of levels)through('Trennboden',y);
-   for(const e of r.entries||[])if(e.d>0)stop(e.label,e.x-e.d/2,e.y-e.d/2,0,e.d,e.d,Math.max(t,e.depth||0));
+   for(const e of r.entries||[])if(e.d>0){
+    const W=e.w||e.d,H=e.h||e.d;
+    const [x0,x1,y0,y1]=e.mount?Machining.bounds(e.mount.body):[-W/2,W/2,-H/2,H/2];
+    stop(e.label,e.x+x0,e.y+y0,0,x1-x0,y1-y0,Math.max(t,e.depth||0));
+   }
   }else if(id==='bp4'||id==='bp6'){
    const y=t+f.frontH;
    through('Trennboden',y);
@@ -89,7 +95,8 @@ globalThis.Accessories=(()=>{
    for(const x of [m-depth,w-m-f.projection])stop('Chassis innen',x,(h-b.outer)/2,(d-b.outer)/2,depth+f.projection,b.outer,b.outer);
   }
   function actual(face,a){
-   const x=a.x-a.w/2,y=a.y-a.h/2,l=Math.max(t,a.depth),A=a.w,B=a.h;
+   const [x0,x1,y0,y1]=a.mount?Machining.bounds(a.mount.body):[-a.w/2,a.w/2,-a.h/2,a.h/2];
+   const x=a.x+x0,y=a.y+y0,l=Math.max(t,a.depth),A=x1-x0,B=y1-y0;
    const box=(...v)=>solid(a.label,...v);
    const basic=side=>{
     if(side==='front')return [box(x,y,0,A,B,l)];
@@ -164,6 +171,8 @@ globalThis.Accessories=(()=>{
      else maxDepth=p.d-t;
     }
     const others=face.holes.map((c,j)=>{
+     if(c.shape==='rect'||c.shape==='poly')return {...rect(c.label,c.w,c.h,c.w,c.h,0),x:c.x,y:c.y};
+     if(c.mount||(!f&&k==='front'&&r.entries?.[j]?.mount))return {mount:true};
      let diameter=c.d;
      if(!f&&k==='front')diameter=Math.max(diameter,r.entries?.[j]?.outer||0);
      if(f&&!bp&&i===0)diameter=Math.max(diameter,p.bass.outer||0);
@@ -175,7 +184,7 @@ globalThis.Accessories=(()=>{
      if(mx<a.outerW/2+2||my<a.outerH/2+2||mx<a.w/2+marginX+2||my<a.h/2+marginY+2)
        fail('Mindestens 2 mm Steg zum Rand und zu angrenzenden Platten einhalten.');
      if(a.depth>maxDepth)fail('Einbautiefe reicht in die gegenüberliegende Wand.');
-     for(const q of others)if(conflict(a,q))fail('Überlappt '+q.label+' oder hat weniger als 2 mm Abstand.');
+     for(const q of others)if(!a.mount&&!q.mount&&conflict(a,q))fail('Überlappt '+q.label+' oder hat weniger als 2 mm Abstand.');
      others.push(a);
      spatial(face,a,fail);
     }

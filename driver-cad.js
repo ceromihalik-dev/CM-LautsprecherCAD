@@ -32,6 +32,12 @@ globalThis.Cad3=(()=>{
   }
   for(const [i,e] of (r.entries||[]).entries()){
    const port=e.kind==='br',q=port?null:drivers[i];
+   if(port&&e.shape){
+    const channel=Ports.geometry(p);
+    append({label:e.label,entry:e,face:'front',x:e.x,y:e.y,W:e.w,H:e.h,A:e.w,B:e.h,D:num(e.depth),
+     port,channel,circle:false,color:blue,profile:'Reflexkanal innen · '+channel.label+' · Wand '+round(p.wall)+' mm'});
+    continue;
+   }
    const a=q&&globalThis.CadIndex?.get?.(q)||{};
    const W=num(e.d),D=num(e.depth);
    const outer=port?W:num(q?.outer)||num(a.outer)||(!q?num(e.outer):0);
@@ -84,7 +90,12 @@ globalThis.Cad3=(()=>{
   for(const item of plan(p,r)){
    const {u,v,n,center,W:A,H:B,D,A:outW,B:outH,circle,color,md,magnet,flange=0,bore}=item;
    const at=z=>add(center,n,z);
-   const ring=(width,height,z)=>{
+   const smooth=circle||item.channel&&item.entry.shape==='poly';
+   const ring=(width,height,z,inside=false)=>{
+    if(item.channel){
+     const outline=inside?item.entry.innerPoints:Ports.outline(item.entry);
+     return outline.map(([x,y])=>[x,y,z]);
+    }
     const origin=at(z),N=circle?48:4;
     return Array.from({length:N},(_,i)=>{
      const x=circle?Math.cos(2*Math.PI*i/N):[1,1,-1,-1][i];
@@ -107,9 +118,9 @@ globalThis.Cad3=(()=>{
    function cap(width,height,z,c,alpha,stroke=1.35){
     if(width&&height)put(at(z),'<g>'+tip+polygon(ring(width,height,z),c,alpha,.96,stroke)+'</g>');
    }
-   function barrel(x,y,z,xx,yy,zz,c,alpha){
+   function barrel(x,y,z,xx,yy,zz,c,alpha,inside=false){
     if(!x||!y||zz<=z)return;
-    const start=ring(x,y,z),end=ring(xx,yy,zz);
+    const start=ring(x,y,z,inside),end=ring(xx,yy,zz,inside);
     const N=start.length;
     // In orthographic projection only the two tangent generators of a
     // cylinder delimit its silhouette. Detect them via edge winding.
@@ -120,15 +131,29 @@ globalThis.Cad3=(()=>{
     let shell='';
     for(let i=0;i<N;i++){
      const j=(i+1)%N;
-     const flat=circle&&Math.abs(winds[i])<1e-8;
+     const flat=smooth&&Math.abs(winds[i])<1e-8;
      if(!flat){
-      const shade=circle?1+.44*Math.sin(i*Math.PI*2/N):1+(i%2)*.35;
+      const shade=smooth?1+.44*Math.sin(i*Math.PI*2/N):1+(i%2)*.35;
       shell+=polygon([start[i],start[j],end[j],end[i]],c,(alpha*shade).toFixed(3),alpha*.65,.8);
      }
-     if(!circle||(winds[i]>0)!==(winds[(i+N-1)%N]>0))shell+=path(start[i],end[i],c,1.2,.9);
+     if(!smooth||(winds[i]>0)!==(winds[(i+N-1)%N]>0))shell+=path(start[i],end[i],c,1.2,.9);
      else if(i%12===0)shell+=path(start[i],end[i],c,.7,.52,'4 4');
     }
     put(at((z+zz)/2),'<g>'+tip+shell+'</g>');
+   }
+   if(item.channel){
+    // Draw the same hollow duct as the SCAD export, including the rear lip.
+    for(const z of D?[0,D]:[0]){
+     const curve=inside=>'M'+points(ring(A,B,z,inside))+'Z';
+     const rim='<path d="'+curve(false)+curve(true)+'" fill-rule="evenodd" fill="'+color+'" fill-opacity=".29" stroke="'+color+'" stroke-width="1"/>';
+     put(at(z),'<g>'+tip+rim+'</g>');
+    }
+    if(D>0){
+     barrel(A,B,0,A,B,D,color,.09);
+     if(p.wall>0)barrel(A,B,0,A,B,D,color,.045,true);
+     put(at(D/2),path(at(-5),at(D+5),color,.96,.93,'11 3 2 3'));
+    }
+    continue;
    }
    if(flange)barrel(outW,outH,-flange,outW,outH,0,color,.24);
    cap(outW,outH,-flange,color,.14,1.65);
@@ -182,7 +207,21 @@ globalThis.Cad3=(()=>{
   for(const [i,a] of items.entries()){
    const {W,H,D,A,B,circle,flange,magnet,md,bore,port}=a;
    const m=matrix(p,a),tr='  multmatrix('+JSON.stringify(m)+') ';
-   rows.push([i+1,a.label,a.side,circle?'Kreis':'Rechteck',a.x,a.y,...m.slice(0,3).map(row=>row[3]),A||null,B||null,W||null,H||null,D||null,flange||null,magnet||null,a.magnetDepth||null,bore||null,a.profile]);
+   rows.push([i+1,a.label,a.side,a.channel?.shapeLabel||(circle?'Kreis':'Rechteck'),a.x,a.y,...m.slice(0,3).map(row=>row[3]),A||null,B||null,W||null,H||null,D||null,flange||null,magnet||null,a.magnetDepth||null,bore||null,a.profile]);
+   if(a.channel){
+    const section=(points,z,height)=>{
+     const local=points.map(([x,y])=>[round(x-a.x),round(y-a.y)]);
+     return 'translate([0,0,'+round(z)+']) linear_extrude(height='+round(height)+',convexity=4) polygon(points='+JSON.stringify(local)+');';
+    };
+    const outline=Ports.outline(a.entry);
+    holes.push(tr+section(outline,-.2,t+.4));
+    if(D>0){
+     const outer=section(outline,0,D),inner=section(a.entry.innerPoints,-.1,D+.2);
+     if(p.wall>0)solids.push(tr+'color("'+blue+'") difference(){ '+outer+' '+inner+' }');
+     else aux.push(tr+'color("'+blue+'",0.30) '+outer);
+    }
+    continue;
+   }
    const block=(width,height,z,length)=>circle?
     'translate([0,0,'+round(z)+']) cylinder(d='+round(width)+', h='+round(length)+');':
     'translate(['+[-width/2,-height/2,z].map(round)+']) cube(['+[width,height,length].map(round)+']);';

@@ -1,12 +1,23 @@
-# CM LautsprecherCAD 0.2.3
+# CM LautsprecherCAD 0.2.4
 
 Deutschsprachige Planung von HiFi-, Kfz- und PA-Lautsprechern und Subwoofern. Die Anwendung läuft lokal und speichert das Projekt mit seinen Chassisdaten als `.cmls`.
 
-[Windows-Setup und Offline-Datei](https://github.com/ceromihalik-dev/CM-LautsprecherCAD/releases/latest) · [Änderungen](CHANGELOG.md) · [Prüfungen](QA.md)
+[Handbuch als PDF](docs/Handbuch.pdf) · [Windows-Setup und Offline-Datei](https://github.com/ceromihalik-dev/CM-LautsprecherCAD/releases/latest) · [Änderungen](CHANGELOG.md) · [Prüfungen](QA.md)
 
 [CAD innen und STEP-Modelle](cad.md) · [Datenbank und JBL GT²](drivers.md)
 
 ## Neuerungen
+
+* **Hilfe und Handbuch** öffnet sich mit F1. Die Suche kombiniert Begriffe und markiert Treffer in 18 Kapiteln. Die PDF-Ausgabe enthält alle Kapitel und ein anklickbares Inhaltsverzeichnis.
+* **Windows-Dialoge** für Updates und Beenden folgen dem hellen oder dunklen Design. Speichern und schließen, Verwerfen oder Abbrechen sind direkt wählbar. Bei einem Speicherfehler bleibt der Entwurf offen.
+* **Über CM LautsprecherCAD** ist über das Herzsymbol erreichbar. Dort findest du C. Mihaliks Entwicklerprofil, das GitHub-Projekt und den PayPal-Spendenlink.
+* **CAD innen → STEP im Projekt prüfen** ermittelt Einbautiefe, Flansch, Durchbruch und Befestigungslöcher aus den lokal verfügbaren STEP-Modellen. Nach deiner Prüfung gelten die übernommenen Maße für die Kollisionsprüfung, die Baupläne und die Fertigungsdaten. Du kannst einzelne Bohrungen abwählen und den Vorbohrdurchmesser einstellen.
+* **Bassreflex → Öffnungsform** bietet Rund, Rechteck, Oval und abgerundeten Schlitz für Standardboxen und Mehrwege-Basskammern. Der Querschnitt geht in Abstimmung und Volumen ein. Bandpässe behalten ihre eigene Kanalauslegung.
+* **CM Nesting** erhält die bestätigten Durchbrüche und Bohrungen über DXF. Das Werkstattpaket enthält je nach Entwurf Bohr- und Konturpunktlisten. Projekte mit STEP-Einbaumaßen oder neuen Kanalformen verwenden das Dateiformat 4. Versionen 1 bis 3 bleiben lesbar.
+
+Die STEP-Auswertung nutzt Schnitte durch ein Dreiecksnetz und konvexe Hüllkonturen. Maße, Spiel und Bohrdurchmesser am Original prüfen. Taschen, Senkungen und Werkzeugkorrekturen im CAM ergänzen. Die berechnete Kanallänge ist ein Startwert für die Messung am fertigen Gehäuse. [Details zu den Reflexkanälen](ports.md)
+
+## 3D-Modelle und Zubehör
 
 Die Windows-App lädt nach dem Start die registrierten 3D-Modelle direkt bei SB Acoustics, PURIFI und Neutrik. **CAD innen → 3D-Modellverwaltung** zeigt den Fortschritt und erlaubt das Abschalten. Für alle 51 Zuordnungen zusammen sind beim ersten Abruf rund 206 MB erforderlich. [Import und Datenschutz](cad.md) beschreiben den lokalen Speicher.
 
@@ -46,7 +57,13 @@ for file in test-*.cjs tests/update_test.cjs; do node "$file" || exit 1; done
 
 Die Browserprüfungen in `tests` verwenden Python Playwright mit Chromium. Optional lassen sich CHROME_BIN, CM_OUTPUT und CM_NESTING setzen. Für die zusätzliche Platinenprüfung dienen `node test-crossover.cjs --drc`, `node test-multi-filter.cjs --drc` und `node test-pcb-drivers.cjs --drc` mit KiCad CLI 10.
 
-Der [Buildablauf](.github/workflows/windows.yml) erstellt ein Windows-x64-Setup und prüft die Aktualisierung von 0.2.2 mit automatischem Neustart sowie Installation, Fensterstart und Deinstallation auf einem Windows-Runner. Bei einer Änderung von `release/version.txt` auf main veröffentlicht der Ablauf nach erfolgreichen Tests die stabile Version samt Prüfsummen. Ein manuell gestarteter Testlauf veröffentlicht nichts. Der Windows-Updater prüft Repository, Dateigröße und SHA-256 des GitHub-Artefakts. Die HTML-Datei hat keine Selbstaktualisierung.
+Der [Buildablauf](.github/workflows/windows.yml) erstellt ein Windows-x64-Setup und prüft die Aktualisierung von 0.2.3 mit automatischem Neustart sowie Installation, Fensterstart und Deinstallation auf einem Windows-Runner. Bei einer Änderung von `release/version.txt` auf main veröffentlicht der Ablauf nach erfolgreichen Tests die stabile Version samt Prüfsummen. Ein manuell gestarteter Testlauf veröffentlicht nichts. Der Windows-Updater prüft Repository, Dateigröße und SHA-256 des GitHub-Artefakts. Die HTML-Datei hat keine Selbstaktualisierung.
+
+## Hilfe und Kontakt
+
+F1 öffnet die Hilfe auch über einem laufenden Bearbeitungsdialog. Probiere etwa „STEP Bohrung“ oder „Kammer“. **Handbuch als PDF** druckt immer die vollständige Ausgabe. Das Browserfenster nutzt beim Verlassen einer Seite den Schließdialog des jeweiligen Browsers.
+
+[Entwickler](https://github.com/ceromihalik-dev) · [Freiwillig per PayPal unterstützen](https://www.paypal.com/donate/?hosted_button_id=Y39Q96VMSJWG2)
 
 ## Grundlagen
 
@@ -161,11 +178,51 @@ Das Modell wird über seine äußeren Grenzen am Ausschnitt zentriert. Die Vorde
 
 Die Oberfläche bleibt im lokalen Programmspeicher oder Browserprofil. Bei freien Einbauten bilden Name, Form und Abmessungen den Schlüssel. Eine Änderung von Artikelname oder Maß löst das Teil von der Herstellerzuordnung. Eine reine Verschiebung erhält sie. Originale bei einem Rechnerwechsel selbst sichern.
 
+## STEP im Projekt prüfen
+
+1. Stelle die tatsächliche Stärke der jeweiligen Platte ein. Öffne in **CAD innen** das Bauteil oder bei einer Sonderbauform **CAD und 3D**. Eine lokal importierte STEP-Datei öffnet bei eindeutiger Zuordnung direkt die Auswertung. Unter **STEP im Projekt prüfen** kannst du mehrere bereits verfügbare Modelle prüfen.
+2. Prüfe die Achse, den Überstand und die Lage des Flansches. Die automatische Ausrichtung sucht eine geeignete Auflageebene. Falls nötig, stelle die Vorderseite und den Abstand manuell ein und öffne **STEP prüfen** erneut.
+3. Das Programm projiziert die beim Plattendurchgang erfassten Dreiecke auf die Platte. Für einen Flansch dienen dessen Außenkontur, für den Körper dahinter eine eigene Hülle und die Einbautiefe zur Platzkontrolle. Eine Kreisöffnung übernimmt als Vorschlag ein größeres bisheriges Durchgangsmaß, sofern es in den Flansch passt. Gib das nötige Spiel am Durchmesser ein. Konvexe Polygonzüge können Einbuchtungen überbrücken.
+4. Die Lochsuche prüft mehrere Schnitte und den freien Durchgang. Gewinde, verdeckte Kanäle, Langlöcher, Senkungen und nicht koaxiale Bohrungen können unvollständig erkannt werden. Deaktiviere falsche Treffer. Für Holz einen passenden Vorbohrer eintragen. Das unveränderte Feld übernimmt den Durchmesser aus dem Modell.
+5. Mit **Ins Projekt übernehmen** setzt du alle aktivierten Konturen und Bohrungen. Die Prüfung umfasst Randabstände, Überschneidungen der Durchbrüche, Bohrungen und Flansche sowie vereinfachte Einbauhüllen. Bei anderer Plattenstärke erneut prüfen. **Strg+Z** nimmt die Übernahme zurück.
+
+Die Projektdatei hält bestätigte Maße und Bohrkoordinaten fest. Ein Modellabruf im Hintergrund ändert keinen gespeicherten Zuschnitt. Der STEP-Import wertet lokal ein trianguliertes Modell aus. Die originale Datei und das Netz bleiben außerhalb der Werkstattdateien. STL liefert nur die Ansicht.
+
 ## Werkstattdaten
 
 Im Gehäuseordner stehen zusätzlich die Dateien `Einbauten.scad`, `Einbaumasse.csv`, `Einbauraum.svg` und `CAD-Quellen.txt`. Die Bezugsebene des OpenSCAD-Modells liegt vorne unten links. X zeigt nach rechts, Y nach hinten, Z nach oben. Lokale Maße der Platten im Editor und in der CSV beziehen sich auf die angezeigte Ansicht der jeweiligen Platte. Bei Sonderformen enthält der Ordner die Quellenliste und die eigene Konstruktion der Bauform.
 
-Prüfe besonders Anschlussfahnen und Kabelradien hinter den Magneten. Die Kollisionsprüfung und der Zuschnitt verwenden die eingegebenen Abmessungen. Die lokal geladenen Dreiecksnetze sind reine Ansichtsdaten.
+Prüfe besonders Anschlussfahnen und Kabelradien hinter den Magneten. Ohne bestätigte STEP-Auswertung gelten die eingetragenen Maße. Die Angaben zu Werkzeug, Passung und Befestigung am realen Teil kontrollieren. [Schnittdaten und Ebenen](exports.md)
+
+
+# Bassreflexkanäle
+
+Für ein Standardgehäuse oder eine Basskammer wählst du unter **Gehäuse → Bassreflex** die Öffnungsform. Die Maße beschreiben den freien Luftweg. Die Wandstärke kommt beim Fräsausschnitt ringsum dazu. Bei einer manuellen Platzierung bleibt der Mittelpunkt beim Formwechsel erhalten.
+
+| Öffnungsform | Eingaben in mm | Freier Querschnitt |
+| --- | --- | --- |
+| Rund | Innendurchmesser D | π D² / 4 |
+| Rechteck / Schlitz | Breite B und Höhe H | B H |
+| Oval | Breite B und Höhe H einer Ellipse | π B H / 4 |
+| Abgerundeter Schlitz | Breite B, Höhe H, Innenradius R | B H − (4 − π) R² |
+
+Für einen Schlitz mit zwei halbrunden Enden setzt du den Radius auf die Hälfte der kürzeren Seite. Eine Öffnung mit 150 × 30 mm und 15 mm Radius hat beispielsweise 43,07 cm² Luftquerschnitt. Bei 3 mm Wandstärke brauchst du einen Ausschnitt von 156 × 36 mm mit 18 mm Außenradius. Bei einem ovalen Kanal folgt die Außenkontur der Ellipse mit gleichbleibendem Abstand.
+
+## Einbau und Abstimmung
+
+Die Software plant je Basskammer einen geraden Einsatz mit konstantem Querschnitt. Die Gesamtlänge reicht von der Vorderfläche der Schallwand bis zum freien Ende. Die Verdrängung im Innenraum entspricht der Außenfläche des Querschnitts mal der Länge hinter der Schallwand. Für einen selbst gebauten Kanal musst du die Einzelbretter oder das Profil des Einsatzes gesondert fertigen. Der Plan setzt einen bündigen Einbau voraus. Für abgewinkelte Kanäle, Wandkanäle und Trichter gelten andere Randbedingungen.
+
+Beim Formwechsel bleibt die freie Fläche ungefähr gleich, sofern die Maßgrenzen das zulassen. Ändert sich bei aktiver Größenautomatik die Anzahl der Tieftöner, skaliert die Software die Querschnittsfläche mit der Stückzahl. Die Gehäuseart und der gemeinsame Kanal gelten nur für die Basskammer. Sonderbauformen wie Bandpässe behalten ihre eigene Kanalauslegung.
+
+Die Längenrechnung verwendet das Helmholtz-Modell mit 343 m/s und einer Endkorrektur von 0,732 D für ein bündiges und ein freies Ende. Für nicht kreisförmige Querschnitte mit Fläche A dient der Durchmesser eines flächengleichen Kreises D = √(4 A / π) als Näherung. Bei schmalen Schlitzen, geringen Wandabständen und abgerundeten Mündungen kann die Abstimmung deutlich abweichen. Überprüfe sie am fertigen Gehäuse per Impedanzmessung, bevor du den Kanal endgültig ablängst.
+
+Zur [Endkorrektur an Reflexöffnungen](https://jahonen.kapsi.fi/Audio/Papers/Portlengths.pdf#page=6) und zur [Berechnung der Kanallänge](https://www.omnicalculator.com/other/port-length).
+
+## Zeichnungen und Projektdateien
+
+Die Schallwand zeigt den äußeren Fräsausschnitt. Das 3D-Modell zeigt auch den Luftweg. Die eingegebenen Wandstärken enthalten keine zusätzliche Montagezugabe. Kontrolliere die Passung am echten Bauteil. Bei ovalen und abgerundeten Öffnungen nähern sich kurze Geraden der Kontur an.
+
+Projekte mit neuen Kanalformen verwenden das Dateiformat CM-LautsprecherCAD-4. Ältere Projekte mit rundem Reflexrohr bleiben lesbar. Die Rechen- und Geometrietests laufen mit `node test-ports.cjs`.
 
 
 # Gehäuse mit getrennten Kammern
@@ -554,15 +611,23 @@ Die Formkennungen heißen `open`, `dipole` und `wdipole`. Die Zahlenfelder in `p
 
 # Gehäuse für die Werkstatt
 
-In Version 0.2.3 enthält das Werkstattpaket den bearbeitbaren Entwurf `Entwurf.cmls`, die `Bauanleitung.html`, die Chassisliste und den Ordner `Gehaeuse`. Bei berechneter [Frequenzweiche](crossover.md) kommen Verdrahtung, Schaltplan, Stückliste und Platinenunterlagen im Ordner `Weiche` hinzu. Unter **Exportieren** kannst du Bauplan und Anleitung auch als PDF ausgeben.
+Das Werkstattpaket enthält den bearbeitbaren Entwurf `Entwurf.cmls`, die `Bauanleitung.html`, die Chassisliste und den Ordner `Gehaeuse`. Bei berechneter [Frequenzweiche](crossover.md) kommen Verdrahtung, Schaltplan, Stückliste und Platinenunterlagen im Ordner `Weiche` hinzu. Unter **Exportieren** kannst du Bauplan und Anleitung auch als PDF ausgeben.
 
 ## Vom Entwurf nach CM Nesting
 
-1. Prüfe am vorhandenen Chassis den tatsächlichen Ausschnitt, den Korbrand, die Einbautiefe und den Platz für die Anschlussfahnen. Chassis und Rohre erhalten runde Durchbrüche. Für [Zubehör](accessories-cad.md) sind auch Rechtecke möglich.
+1. Prüfe am vorhandenen Chassis den tatsächlichen Ausschnitt, den Korbrand, die Einbautiefe und den Platz für die Anschlussfahnen. Wähle die Öffnungsform des Reflexkanals und kontrolliere das [Zubehör](accessories-cad.md). Bei STEP-Modellen prüfst du zusätzlich die Auflagefläche und die Bohrungen. Übernimm die Auswertung vor dem Export ins Projekt.
 2. Öffne in CM Nesting 0.9.10 die Datei `Projekt.cmnest`. Sie enthält die DXF-Quellen, Material, Stärke und die Stückzahlen aller Boxen. Importiere die losen DXF-Dateien anschließend kein zweites Mal.
 3. Kontrolliere die Platte und die Drehregeln. Das Projekt startet mit einer Beispielplatte von 2.500 × 1.250 mm, 12 mm Rand, 8 mm Abstand und Drehungen in 90°-Schritten. Bei Furnier die Faserrichtung berücksichtigen. Materialpreis und Stundensatz sind anfangs null. Der Bestand von 500 Standardplatten ist ein Rechenlimit. Die mitgelieferten Werkzeugwerte sind Platzhalter.
 4. Passe Bestand, Format und Werkzeug an. Wähle **Teile anordnen** und prüfe die Anzahl der platzierten Teile. Werkstücknullpunkt, Werkzeugkorrektur, Stege, Spannmittel und Bearbeitungsfolge im CAM festlegen. Innere Durchbrüche zuerst bearbeiten.
-5. Fräse oder säge einen Probeausschnitt in Restmaterial und teste Chassis, Rohr und Zubehör. Ergänze die Befestigungsbohrungen nach der jeweiligen Schablone.
+5. Fräse oder säge einen Probeausschnitt in Restmaterial und teste Chassis, Rohr und Zubehör. Prüfe das Lochbild an der Schablone. Ergänze fehlende Bohrungen separat.
+
+## Ebenen in CM Nesting
+
+* **AUSSEN** beschreibt den Rand der einzelnen Platte als geschlossene Polylinie.
+* **INNEN** umfasst kreisförmige Durchbrüche und geschlossene Polylinien für Rechtecke, ovale und abgerundete Reflexkanäle sowie übernommene freie Konturen. Das Flanschmaß erzeugt keinen zweiten Durchbruch.
+* **BOHRUNG** enthält die in der STEP-Auswertung aktivierten Befestigungsbohrungen als echte Kreise. CM Nesting 0.9.10 behandelt sie als Bohrungen. Prüfe den passenden Bohrer für das Plattenmaterial und den gewählten Schraubentyp. Eine Modellbohrung für eine durchgesteckte Schraube kann größer als das Vorbohrmaß im Holz sein.
+
+Alle Öffnungen reichen durch die gesamte Platte. Taschen, Stufen, Fasen und Senkungen legst du gesondert im CAM fest. Bei einem runden STEP-Ausschnitt gilt das bestätigte Maß inklusive Spiel. Passe bei polygonalen Ausschnitten die Toleranz und den Werkzeugradius an. Für die geometrische Auswertung zählt die Plattenstärke des Projekts. Wiederhole die Auswertung nach einer Änderung der Stärke.
 
 ## Welche Datei wofür?
 
@@ -570,9 +635,12 @@ In Version 0.2.3 enthält das Werkstattpaket den bearbeitbaren Entwurf `Entwurf.
 | --- | --- |
 | `Chassis.csv` im Werkstattpaket | Hersteller, Modell, Zuordnung, Menge pro Gehäuse und Gesamtbedarf, Nennimpedanz, Herkunft und Hinweise |
 | `Zuschnitt.csv` | Breite, Höhe, Stärke, Stück pro Box, Zahl der Boxen, Gesamtmenge und bei rechteckigen Standardboxen Bruttofläche ohne Verschnitt |
-| `Ausschnitte.csv` | Mittelpunkte in lokalen Plattenkoordinaten, Durchmesser oder Rechteckmaße |
-| `Front`, `Rueckwand`, `Seite`, `Boden-Deckel` | Bei rechteckigen Gehäusen ohne Zubehör pro Plattentyp eine DXF und eine SVG im Maßstab 1∶1, nominale Kontur ohne Werkzeugradius. DXF in mm mit echten Kreisen auf INNEN und geschlossener Polylinie auf AUSSEN |
-| `Gehaeuse.scad` | Montiertes Modell einer Box. Bei rechteckigen Gehäusen ohne Zubehör setze in OpenSCAD die Variable `abstand` auf 35 für eine Explosionsansicht. Mit F6 das Modell neu berechnen. |
+| `Ausschnitte.csv` | Mittelpunkte von links oben, Durchmesser oder Breite und Höhe. Bei STEP oder unrunden Kanälen zusätzlich Kontur-Nummer und Ebene |
+| `Bohrungen.csv` | Bei aktivierten Bohrungen je Platte zugehöriges Bauteil, Lage, Durchmesser, Stärke und Stückzahlen |
+| `Konturpunkte.csv` | Bei rechteckigen und polygonalen Öffnungen im erweiterten Export die geordneten Punkte je Kontur. Verbinde den letzten Punkt wieder mit dem ersten. |
+| `Bearbeitung.txt` | Bei STEP oder unrunden Kanälen Hinweise zu Koordinaten, Ebenen und Bearbeitung |
+| `Front`, `Rueckwand`, `Seite`, `Boden-Deckel` | Bei rechteckigen Gehäusen ohne Zubehör pro Plattentyp eine DXF und eine SVG im Maßstab 1∶1, bestätigte Kontur ohne Werkzeugradius |
+| `Gehaeuse.scad` | Montiertes Modell einer Box. Beim Grundmodell mit runden Öffnungen ohne Zubehör und ohne übernommene STEP-Konturen setze in OpenSCAD die Variable `abstand` auf 35 für eine Explosionsansicht. Mit F6 das Modell neu berechnen. |
 | `Gehaeuse.stl` | Geschlossenes Dreiecksnetz für rechteckige Standard- und Mehrwegegehäuse. Beim Import mm wählen und für die Plattenbearbeitung die DXF verwenden. |
 
 Die CSV-Dateien verwenden UTF-8, Semikolon als Spaltentrenner und Dezimalkomma. Im DXF liegt der Nullpunkt unten links. Der DXF-Y-Wert eines Mittelpunkts beträgt daher Plattenhöhe abzüglich des Abstands von oben.
@@ -581,7 +649,7 @@ Die CSV-Dateien verwenden UTF-8, Semikolon als Spaltentrenner und Dezimalkomma. 
 
 * Bei [drei oder vier Wegen](chambers.md) kommen je Box zwei oder drei Trennböden hinzu. `Trennboeden.csv` gibt die Lage ab Gehäuseoberseite an. Im Werkstattpaket stehen die Volumina in `Kammern.csv` und bei berechenbarem Modell die Kurven in `Mehrwege-Simulation.csv`.
 * Mit Zubehör erhalten die Seiten, Boden und Deckel der rechteckigen Box eigene Zeichnungen. `Zubehoer.csv` enthält Maße und Stückzahlen. Die [Plattenausrichtung](accessories-cad.md) bestimmt die Lage der Durchbrüche.
-* Für die zehn Sonderbauformen gibt es eigene Plattensätze und `Montage.txt`. Die Anleitungen erläutern [Bandpass vierter und sechster Ordnung](forms-bp.md), [Transmissionline und vier Hornvarianten](forms-line.md) sowie [offene Schallwand, H- und W-Dipol](forms-open.md). Die Dateien heißen `Teil-01.dxf`, `Teil-01.svg` und entsprechend fortlaufend. Die Ausgabe enthält kein STL. Bei Zubehör ersetzt `Plattensatz.scad` das montierte OpenSCAD-Modell. Wiederholte Platten erhalten die gleichen Öffnungen. Schrägen und Gehrungen an den Rohlingen separat herstellen.
+* Für die zehn Sonderbauformen gibt es eigene Plattensätze und `Montage.txt`. Die Anleitungen erläutern [Bandpass vierter und sechster Ordnung](forms-bp.md), [Transmissionline und vier Hornvarianten](forms-line.md) sowie [offene Schallwand, H- und W-Dipol](forms-open.md). Die Dateien heißen `Teil-01.dxf`, `Teil-01.svg` und entsprechend fortlaufend. Die Ausgabe enthält kein STL. Bei Zubehör oder übernommenen STEP-Konturen ersetzt `Plattensatz.scad` das montierte OpenSCAD-Modell. Wiederholte Platten erhalten die gleichen Öffnungen. Schrägen und Gehrungen an den Rohlingen separat herstellen.
 
 ## Kontrollbeispiel
 
@@ -596,18 +664,22 @@ Zwei Boxen ohne Trennböden mit je 300 × 520 × 340 mm Außenmaß und 19 mm Pla
 
 Front und Rückwand decken die gesamten Stirnseiten ab. Die Seiten verlaufen zwischen Front und Rückwand über die volle Höhe. Boden und Deckel sitzen zwischen den Seiten. Ein Mittelpunkt 120 mm unter der Oberkante liegt im DXF des Beispiels bei Y = 400 mm.
 
-Die 3D-Modelle zeigen die Gehäuseplatten samt Durchbrüchen. Konkrete Befestigungsbohrungen, Falze, Korbversenkungen, Einbaukörper des Anschlussterminals, Reflexrohrkörper, Versteifungen und Weichenhalter sind separat zu planen. Bei Änderungen direkt in OpenSCAD die Passung erneut prüfen. Die übrigen Exporte aktualisieren sich dabei nicht.
+Die 3D-Modelle zeigen die Gehäuseplatten samt Durchbrüchen. Die aktivierten STEP-Bohrungen sind in den Gehäuseplatten enthalten. Falze, Korbversenkungen, Einbaukörper des Anschlussterminals, Reflexrohrkörper, Versteifungen und Weichenhalter planst du separat. Bei Änderungen direkt in OpenSCAD die Passung erneut prüfen. Die übrigen Exporte aktualisieren sich dabei nicht.
 
 ## Prüfen im Quellprojekt
 
 `node test-exports.cjs` prüft die Projektstruktur, Mengen, Koordinaten, CSV-Werte und die Kanten und Volumina mehrerer STL-Modelle. Mit `node test-exports.cjs pruefprojekt` entstehen zusätzlich die Beispieldateien im Ordner `pruefprojekt`.
 
-Der frühere Integrationstest für das Standardgehäuse ohne Zubehör mit den gebauten Quellen von CM Nesting 0.9.10 öffnete das Prüfprojekt in Chromium ohne Importwarnungen. Alle zwölf Platten des Beispielpaars wurden angeordnet. Im Test sind vier Ausschnitte je Front und ein zusätzlicher Testausschnitt je Rückwand enthalten. Der Testausschnitt dient der Kontrolle der Rückansicht. Die vier DXF-Dateien bestanden die Prüfung mit ezdxf ohne Reparatur. OpenSCAD renderte das Modell. Beide STL-Netze bestanden die Prüfung mit trimesh auf geschlossene Oberfläche, konsistente Orientierung und Außenabmessungen. Ein physischer Zuschnitt war kein Teil des Tests.
+`node test-custom-exports.cjs pruefprojekte` erzeugt sechs Varianten. Dazu gehören eine offene Schallwand, eine Box mit Reflexoval und Rückwandeinbau sowie ein Gehäuse mit zwei Trennböden. Die Tests vergleichen unter anderem die inneren Konturen, Bohrungen und Koordinaten in den Ausgabeformaten. Für jedes STL-Modell prüfen sie das Materialvolumen und die gerichteten Kanten.
+
+Die sechs Projekte ließen sich in CM Nesting 0.9.10 ohne Importwarnungen öffnen. Stückzahlen, Konturen und Bohrungen stimmten. Vier Standardmodelle wurden zusätzlich in OpenSCAD gerendert. Die direkten STL-Dateien und die vier gerenderten Modelle hatten laut trimesh geschlossene Oberflächen, konsistente Orientierung und korrekte Außenmaße. Die Prüfungen umfassen keine physische Fräsprobe.
+
+Für einen weiteren Importtest wurde jedes der 51 zugeordneten Herstellermodelle als Einzelteil an einer 18 mm starken Prüfplatte ausgewertet. Daraus entstanden 27 runde und 24 polygonale Öffnungen sowie 234 erkannte Befestigungsbohrungen. Bei runden Durchbrüchen hatte ein größeres Ausschnittmaß aus dem Katalog Vorrang. CM Nesting las alle 51 Prüfprojekte mit den erwarteten Kontur- und Bohrungszahlen ein. Insgesamt prüfte ezdxf in beiden Testreihen 230 DXF-Quellen ohne Fehler oder Reparatur. Die Übereinstimmung der Dateiinhalte sagt noch nichts über die Passung am echten Bauteil aus.
 
 
 # Zubehöröffnungen in CAD und Zuschnitt
 
-Die Zeichnungen enthalten die tatsächlichen Durchbrüche für Griffschalen, Anschlussterminals und weitere Einbauten. Die Außenmaße der Flansche dienen der Platzkontrolle. Für die Fräskontur gelten die Ausschnittmaße. Alle Maße in mm.
+Die Zeichnungen enthalten die tatsächlichen Durchbrüche für Griffschalen, Anschlussterminals und weitere Einbauten. Die Außenmaße der Flansche dienen der Platzkontrolle. Für die Fräskontur gelten die Ausschnittmaße oder die bestätigten [STEP-Konturen](cad.md). Alle Maße in mm.
 
 ## Fang und gegenüberliegende Griffe
 
@@ -633,9 +705,9 @@ Bei den zehn Sonderbauformen gelten die lokalen Achsen der jeweiligen Plattenzei
 
 ## Ausgabedateien
 
-- **DXF und SVG** enthalten Kreise und scharfkantige Rechtecke in Nennmaßen. DXF verwendet die Ebenen INNEN und AUSSEN und zählt die Y-Koordinate von unten. Die DXF-Koordinate ist daher Plattenhöhe minus Y der zugehörigen Tabellenzeile. Das Werkzeug und die Radien der Innenecken im CAM festlegen.
+- **DXF und SVG** enthalten Kreise, Rechtecke und bestätigte Polygonkonturen. DXF verwendet die Ebenen INNEN, BOHRUNG und AUSSEN und zählt die Y-Koordinate von unten. Die DXF-Koordinate ist daher Plattenhöhe minus Y der zugehörigen Tabellenzeile. Das Werkzeug und die Radien der Innenecken im CAM festlegen.
 - **Projekt.cmnest** enthält alle Konturen und Stückzahlen einschließlich des Zubehörs. Die beiden Seiten sowie Boden und Deckel sind in Standard- und Mehrwegeprojekten mit Zubehör getrennte Bauteile.
-- **Zubehoer.csv** enthält Mittelpunkte, Form, Ausschnitt, Flanschmaße, Tiefe und Mengen. **Ausschnitte.csv** enthält zusätzlich Chassis- und Rohröffnungen. Die Kreise sind durch Durchmesser und die Rechtecke durch Breite und Höhe beschrieben.
+- **Zubehoer.csv** enthält Mittelpunkte, Form, Ausschnitt, Flanschmaße, Tiefe und Mengen. **Ausschnitte.csv** enthält zusätzlich Chassis- und Rohröffnungen. Die Kreise sind durch Durchmesser und die Rechtecke durch Breite und Höhe beschrieben. Bei Polygonen gilt die Punkteliste in **Konturpunkte.csv**. **Bohrungen.csv** enthält die bestätigten Befestigungslöcher.
 - **Gehaeuse.scad und Gehaeuse.stl** enthalten bei rechteckigen Standard- und Mehrwegeprojekten alle sechs Außenplatten mit ihren Durchbrüchen und gegebenenfalls die Trennböden. Die Gehäusemodelle zeigen die Öffnungen. Die Einbauteile selbst sind nicht modelliert.
 - **Plattensatz.scad** zeigt bei Sonderbauformen mit Zubehör alle Platten und Rohlinge einer Box nebeneinander. Die Montage ergibt sich aus der Schnittzeichnung. In dieser Kombination entfällt die montierte 3D-Ausgabe. Schrägen und Gehrungen an Rohlingen separat herstellen.
 
@@ -647,6 +719,17 @@ Vor der Fertigung die Öffnungen am Originalteil prüfen und an Restmaterial tes
 
 
 # CM LautsprecherCAD
+
+## 0.2.4 · 27.12.2026
+
+* **Hilfe und Handbuch** öffnet sich mit F1. Die Suche kombiniert Begriffe und markiert Treffer in 18 Kapiteln. Die PDF-Ausgabe enthält alle Kapitel und ein anklickbares Inhaltsverzeichnis.
+* **Windows-Dialoge** für Updates und Beenden folgen dem hellen oder dunklen Design. Speichern und schließen, Verwerfen oder Abbrechen sind direkt wählbar. Bei einem Speicherfehler bleibt der Entwurf offen.
+* **Über CM LautsprecherCAD** ist über das Herzsymbol erreichbar. Dort findest du C. Mihaliks Entwicklerprofil, das GitHub-Projekt und den PayPal-Spendenlink.
+* **CAD innen → STEP im Projekt prüfen** ermittelt Einbautiefe, Flansch, Durchbruch und Befestigungslöcher aus den lokal verfügbaren STEP-Modellen. Nach deiner Prüfung gelten die übernommenen Maße für die Kollisionsprüfung, die Baupläne und die Fertigungsdaten. Du kannst einzelne Bohrungen abwählen und den Vorbohrdurchmesser einstellen.
+* **Bassreflex → Öffnungsform** bietet Rund, Rechteck, Oval und abgerundeten Schlitz für Standardboxen und Mehrwege-Basskammern. Der Querschnitt geht in Abstimmung und Volumen ein. Bandpässe behalten ihre eigene Kanalauslegung.
+* **CM Nesting** erhält die bestätigten Durchbrüche und Bohrungen über DXF. Das Werkstattpaket enthält je nach Entwurf Bohr- und Konturpunktlisten. Projekte mit STEP-Einbaumaßen oder neuen Kanalformen verwenden das Dateiformat 4. Versionen 1 bis 3 bleiben lesbar.
+
+Die STEP-Auswertung nutzt Schnitte durch ein Dreiecksnetz und konvexe Hüllkonturen. Maße, Spiel und Bohrdurchmesser am Original prüfen. Taschen, Senkungen und Werkzeugkorrekturen im CAM ergänzen. Die berechnete Kanallänge ist ein Startwert für die Messung am fertigen Gehäuse.
 
 ## 0.2.3 · 27.12.2026
 

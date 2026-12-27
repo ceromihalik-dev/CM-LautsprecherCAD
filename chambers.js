@@ -11,7 +11,7 @@ globalThis.Chambers=(()=>{
   return [{driver:p.bass,qty:p.count,key:'lf'},...p.extra.map((g,i)=>({...g,key:'e'+i})),{driver:p.tweet,qty:p.tweetCount||1,key:'ht'}];
  }
  const diameter=d=>d.outer||d.cut||40;
- const vent=(p,g)=>g.key==='lf'&&p.type==='Bassreflex'?p.port+2*p.wall:0;
+ const vent=(p,g,axis='h')=>g.key==='lf'&&p.type==='Bassreflex'?Ports.geometry(p)[axis]:0;
  // At each edge both the flange and the panel behind the cutout need clearance.
  const widthFor=(p,g,n)=>Math.max(diameter(g.driver),(g.driver.cut||0)+2*p.t)+10+(n-1)*(diameter(g.driver)+8);
  const columns=(p,g)=>{
@@ -111,25 +111,26 @@ globalThis.Chambers=(()=>{
    if(d.depth>id)errors.push(d.model+' ist tiefer als der freie Innenraum.');
    positions.forEach(({x,y},j)=>entries.push({
     x,y,key:c.key,kind:c.key==='ht'?'tw':'extra',label:d.model+(c.qty>1?' '+(j+1):''),
-    d:d.cut||0,outer:diameter(d),depth:d.depth||0
+    d:d.cut||0,outer:diameter(d),depth:d.depth||0,...(d.mount?{mount:d.mount}:{})
    }));
   }
   const r=baseSolve(q);
   Object.assign(lf,{gross:r.gross,net:r.net,sim:r.sim});
-  for(const e of r.entries)entries.push({...e,key:'lf',y:p.pos?.[entries.length]?.y??round(e.y+lf.y-p.t)});
+  for(const e of r.entries)entries.push(Ports.position(p,{...e,key:'lf',y:p.pos?.[entries.length]?.y??round(e.y+lf.y-p.t)}));
   for(const [i,e] of entries.entries()){
+   if(e.mount)continue;
    const c=chambers.find(v=>v.key===e.key);
    const v=Math.min(e.y-c.y,c.y+c.height-e.y),h=Math.min(e.x,p.w-e.x);
-   if(v<e.d/2+.1)errors.push(e.label+' · Ausschnitt außerhalb der zugehörigen Kammer oder am Trennboden. Position und Kammerhöhe prüfen.');
-   if(Math.min(h,e.y,p.h-e.y)<e.outer/2||h-e.d/2<p.t+.1)errors.push(e.label+' liegt zu nah am Rand. Position oder Gehäusemaße ändern.');
+   if(v<(e.h??e.d)/2+.1)errors.push(e.label+' · Ausschnitt außerhalb der zugehörigen Kammer oder am Trennboden. Position und Kammerhöhe prüfen.');
+   if(h<Ports.width(e)/2||Math.min(e.y,p.h-e.y)<Ports.height(e)/2||h-(e.w??e.d)/2<p.t+.1)errors.push(e.label+' liegt zu nah am Rand. Position oder Gehäusemaße ändern.');
    for(let j=0;j<i;j++){
     const a=entries[j];
-    if(Math.hypot(e.x-a.x,e.y-a.y)<(a.outer+e.outer)/2+1)errors.push(a.label+' und '+e.label+' überschneiden sich oder haben weniger als 1 mm Abstand.');
+    if(Ports.overlap(a,e))errors.push(a.label+' und '+e.label+' überschneiden sich oder haben weniger als 1 mm Abstand.');
    }
   }
   const ih=p.h-2*p.t;
   const panels=[
-   {name:'Front',w:p.w,h:p.h,qty:1,holes:entries.map(({x,y,d,label})=>({x,y,d,label}))},
+   {name:'Front',w:p.w,h:p.h,qty:1,holes:entries.map(Ports.hole)},
    {name:'Rückwand',w:p.w,h:p.h,qty:1,holes:[]},
    {name:'Seite',w:id,h:p.h,qty:2,holes:[]},
    {name:'Boden / Deckel',w:iw,h:id,qty:2,holes:[]},
@@ -152,7 +153,7 @@ globalThis.Chambers=(()=>{
   const goal=valid(goalNet,.1,10000)?goalNet:0;
   if(goal)p.target=round(goal);
   for(let pass=0;pass<15;pass++){
-   p.w=clamp(Math.max(original.w,Math.ceil(Math.max(minWidth,vent(p,lf)+2*t+10))),60,3000);
+   p.w=clamp(Math.max(original.w,Math.ceil(Math.max(minWidth,vent(p,lf,'w')+2*t+10))),60,3000);
    p.multi.heights=original.heights;
    let cells=fixedCells(p,true);
    const fixedHeight=()=>sum(cells.map(c=>c.height+t));
@@ -176,7 +177,7 @@ globalThis.Chambers=(()=>{
     const area=gross*1e6/iw;
     // Prefer a free diameter behind the vent if the baffle can be short
     // enough. Otherwise keep the fit warning from the LF solver.
-    const needed=Math.max(minDepth,br?portL+t+p.port:0);
+    const needed=Math.max(minDepth,br?portL+t+Ports.geometry(p).equiv:0);
     const maxLF=Math.floor(overhead+area/(needed-2*t))-overhead;
     hLF=Math.max(minLF,Math.min(maxLF,Math.max(hLF,area/(d-2*t))),area/(2500-2*t));
    }
@@ -187,7 +188,8 @@ globalThis.Chambers=(()=>{
    if(!br||p.h<=overhead||iw<=0)break;
    const raw=(p.h-overhead)*iw*(p.d-2*t)/1e6-p.loss;
    const before=p.port;
-   if(pass<14)while(p.port<400){
+   if(pass<14&&Ports.custom(p)&&Ports.enlarge(p,raw))continue;
+   if(pass<14&&!Ports.custom(p))while(p.port<400){
     const {C,end}=Box.portSpec(p);
     if(C/Math.max(.1,raw)-end>=t+.01)break;
     p.port=Math.min(400,Math.floor(p.port)+1);
