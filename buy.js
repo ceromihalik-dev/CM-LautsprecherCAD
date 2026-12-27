@@ -47,6 +47,8 @@ globalThis.Purchase=(()=>{
      q.info=(f?.name||a.face)+' · '+q.info;list.push(q);
     }
    }
+   if(p.form&&r.top)list.push(material('Horn','Beyma TD-194',p.boxes,'Beyma TD-194','1-Zoll-Horn für den CD-11Fe · Durchbruch 177 × 177 mm.'));
+   if(p.form&&r.ports)for(const tube of r.ports)list.push(material('Rohr',tube.label,p.boxes,'Bassreflexrohr '+tube.d+' mm','Innen-Ø '+format(tube.d)+' mm · Außen-Ø '+format(tube.outer)+' mm · Länge '+format(tube.L)+' mm.'));
    if(r.br&&r.L>0&&Ports.custom(p)){
     const g=Ports.geometry(p);
     list.push(material('Reflexkanal','Reflexkanal · '+g.shapeLabel,p.boxes,'Bassreflex Kanal '+g.label,

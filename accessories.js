@@ -42,6 +42,7 @@ globalThis.Accessories=(()=>{
  function faces(p,r){
   const q=r.panels||[],items=read(p.accessories);
   const make=(a,id,name,qty)=>({...a,id,name:name||a.name,qty:qty||a.qty,holes:a.holes||[],accessories:items.filter(v=>v.face===id)});
+  if(globalThis.PAMount?.list(p.form?.id))return PAMount.panels(p.form.id,q.map((panel,i)=>make(panel,'s'+i)));
   if(p.form)return q.flatMap((panel,i)=>(exterior[p.form.id]||[]).includes(i)?[make(panel,'s'+i)]:[]);
   if(q.length<4)return [];
   const split=q.length>=6;
@@ -59,6 +60,7 @@ globalThis.Accessories=(()=>{
  // the thickness of its mounting panel. Interior envelopes are conservative.
  function space(p,r){
   const {w,h,d,t,form:f,bass:b}=p,id=f?.id;
+  if(globalThis.PAMount?.list(id))return PAMount.space(p,r);
   const obstacles=[],parts=[];
   const solid=(name,x,y,z,W,H,D)=>({name,x,y,z,W,H,D});
   const stop=(...args)=>obstacles.push(solid(...args));
@@ -175,7 +177,7 @@ globalThis.Accessories=(()=>{
      if(c.mount||(!f&&k==='front'&&r.entries?.[j]?.mount))return {mount:true};
      let diameter=c.d;
      if(!f&&k==='front')diameter=Math.max(diameter,r.entries?.[j]?.outer||0);
-     if(f&&!bp&&i===0)diameter=Math.max(diameter,p.bass.outer||0);
+     if(f&&!bp&&!face.paFace&&i===0)diameter=Math.max(diameter,p.bass.outer||0);
      return {...disc(c.label||'Ausschnitt',c.d,diameter,0),x:c.x,y:c.y};
     });
     for(const a of face.accessories){

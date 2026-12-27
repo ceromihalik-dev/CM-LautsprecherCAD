@@ -34,7 +34,7 @@ app.on('browser-window-created',(_,win)=>{
    await c.executeJavaScript('showHandbook();printHandbook()');
    const manual=await fs.readFile(file+'.pdf');
    assert(manual.toString('ascii',0,4)==='%PDF'&&manual.length>45000);
-   assert.equal(await c.executeJavaScript('document.querySelectorAll(".manualPage").length'),20);
+   assert.equal(await c.executeJavaScript('document.querySelectorAll(".manualPage").length'),24);
    await fs.unlink(file+'.pdf');
    console.log('PASS Electron file writes and printToPDF');app.exit(0);
   }catch(e){console.error(e);app.exit(1);}

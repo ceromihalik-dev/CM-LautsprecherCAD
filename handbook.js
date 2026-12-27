@@ -22,8 +22,17 @@ const guideTips=[
  'Am ersten Brett Außenmaß, Bohrdurchmesser und Abstand der Lochmitten nachmessen. So fällt ein falscher Maßstab sofort auf.',
  'Montiere Chassis und Zubehör probeweise in Restholz derselben Stärke. Das spart Nacharbeit an der fertigen Schallwand.',
  'Abbrechen lässt den Entwurf geöffnet. Bei „Speichern und schließen“ bleibt er auch dann geöffnet, wenn du den Dateidialog abbrichst.'
+,
+ 'Miss an der fertigen Box die Impedanz. Das Minimum zwischen den beiden Bassspitzen gibt dir einen Anhaltspunkt für die Abstimmung.',
+ 'Markiere beide Seiten jedes Rohlings. Probiere den Einbau des Treibers und den Weg zum späteren Ausbau vor dem Verleimen aus.',
+ 'Beide Membranen sollen die mittlere Kammer gleichzeitig verdichten. Prüfe die Bewegungsrichtung jedes Treibers einzeln.',
+ 'Drucke die Schallwandschablone in Originalgröße. Prüfe am Horn die Bohrungen, die Eckenradien und den Platz für den Flansch.'
 ];
 function guideArt(i){
+ if(i>=18){
+  const rep=Box.solve(shapePreset(['slant15','fold18','pa218','top12'][i-18]));
+  return '<div class="guideFigure">'+rep.svg+'</div>';
+ }
  const circle=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>';
  const rect=(x,y,w,h,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'"/>';
  const text=(x,y,t)=>'<text fill="currentColor" stroke="none" text-anchor="middle" x="'+x+'" y="'+y+'" font-size="15">'+t+'</text>';

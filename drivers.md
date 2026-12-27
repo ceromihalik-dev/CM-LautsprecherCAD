@@ -1,16 +1,16 @@
 # Chassiskatalog
 
-Version 0.2.3 enthält 1.304 Profile von 66 Marken. Neu sind Davis Acoustics und Vifa. Gegenüber 0.2.0 kamen 357 Profile hinzu, davon 96 aus Herstellerunterlagen und 261 aus Archiven.
+Version 0.2.5 enthält 1.315 Profile von 66 Marken. Neu sind RCF L18P300, beide Impedanzen des B&C 15SW100, vier 18Sound-Modelle und vier Beyma-Treiber. Die drei PA-Topteile verwenden zusätzlich das TD-194 als Hornvorsatz. Links zu den Maßblättern stehen in den Chassisdetails und den Kapiteln zu den Bauformen.
 
-| Bestand | 0.2.0 | 0.2.3 | Zuwachs |
+| Bestand | 0.2.0 | 0.2.5 | Zuwachs |
 | --- | ---: | ---: | ---: |
-| Profile | 947 | 1.304 | 357 |
+| Profile | 947 | 1.315 | 368 |
 | Marken | 64 | 66 | 2 |
-| Verschiedene Kombinationen aus Marke und Modell | 915 | 1.272 | 357 |
-| Mit Fs, Qts und Vas | 832 | 1.060 | 228 |
-| Davon als Hauptweg wählbar | 831 | 1.001 | 170 |
-| Mit Außenmaß, Ausschnitt und Tiefe | 828 | 1.182 | 354 |
-| Mit beiden Feldgruppen | 726 | 951 | 225 |
+| Verschiedene Kombinationen aus Marke und Modell | 915 | 1.282 | 367 |
+| Mit Fs, Qts und Vas | 832 | 1.070 | 238 |
+| Davon als Hauptweg wählbar | 831 | 1.011 | 180 |
+| Mit Außenmaß, Ausschnitt und Tiefe | 828 | 1.192 | 364 |
+| Mit beiden Feldgruppen | 726 | 961 | 235 |
 
 Quellen zu einer Modellbezeichnung können sich bei der Impedanz oder Revision unterscheiden. Der Katalog umfasst auch ältere Philips-Chassis und einzelne neuere Messungen daran. Eine lückenlose Historie seit 1990 und die Lieferbarkeit sind offen.
 
@@ -18,7 +18,7 @@ Quellen zu einer Modellbezeichnung können sich bei der Impedanz oder Revision u
 
 Die linke Liste ist nach Marke sortiert, die Modelle innerhalb einer Marke in natürlicher Zahlenfolge. Das Suchfeld durchsucht Hersteller, Modell, Typ und Publikation. Bindestriche und Leerzeichen sind unerheblich. Aktive Filter werden kombiniert. Der runde Pfeil setzt die Suche zurück. Beim Ersetzen des Hochtöners werden nur Hochtöner angeboten.
 
-* 609 Herstellerprofile stammen aus Produktdaten, Katalogen und Datenblättern. Manche Originaldatenblätter liegen auf Archivseiten.
+* 620 Herstellerprofile stammen aus Produktdaten, Katalogen und Datenblättern. Manche Originaldatenblätter liegen auf Archivseiten.
 * 400 Testprofile umfassen 96 KLANG+TON-Datensätze, 40 ausdrücklich CAR & HIFI zugeordnete Profile, 259 weitere HiFiTest-Einträge aus dem Car-HiFi-Bereich und fünf private Einzelmessungen. Die Monatsangaben bei HiFiTest können das Datum der Online-Veröffentlichung bezeichnen. Es wurden öffentlich verfügbare Auszüge und Testseiten ausgewertet. Das ist kein vollständiges Heftarchiv.
 * 295 Archivprofile stammen aus Händlerkatalogen, Fremddatenbanken oder wiedergegebenen Messungen. Für den Bau die konkrete Variante prüfen.
 * Für den Hauptweg schließt die Auswahl Hochtöner aus. Die Filter prüfen die Anwesenheit der Daten, keine akustische Eignung oder Fertigungstoleranz.

@@ -1,10 +1,19 @@
 'use strict';
 // Special cabinets use their own construction, acoustic model and cutting schedule.
 globalThis.Forms=(()=>{
- const defs={...globalThis.LineForms,...globalThis.BPForms,...globalThis.OpenForms};
- const count=id=>id==='wdipole'?2:1;
+ const defs={...globalThis.LineForms,...globalThis.BPForms,...globalThis.OpenForms,...globalThis.FoldForms,...globalThis.FloorForms,...globalThis.PABPForms,...globalThis.TopForms};
+ const count=id=>['wdipole','floor215','pa218','pa221'].includes(id)?2:1;
+ const drivers={fold18:['L18P300',8],floor15:['15SW100',4],slant15:['15SW100',4],floor215:['15SW100',8],
+  pa12:['12LW1400',8],pa21:['21LW1400',8],pa218:['18NLW9601',8],pa221:['21NLW9601',8],
+  top10:['10CMV2',8],top12:['12CMV2',8],top15:['15CMV2',8]};
+ function preset(id,stock){
+  const [m,z]=drivers[id]||[];
+  return stock.find(a=>a.kind==='Hersteller'&&a.model===m&&a.ohm===z);
+ }
  function read(p,source){
-  if(typeof source.id!=='string'||!Object.hasOwn(defs,source.id)||!p.bass||p.tweet||p.extra.length||p.multi||p.pos||p.count!==count(source.id))throw Error('Bestückung der Bauform ist ungültig.');
+  if(typeof source.id!=='string'||!Object.hasOwn(defs,source.id)||!p.bass||!!p.tweet!==!!defs[source.id].top||p.extra.length||p.multi||p.pos||p.count!==count(source.id))throw Error('Bestückung der Bauform ist ungültig.');
+  if(defs[source.id].top&&(!p.tweet||p.tweet.model!=='CD-11Fe'||p.tweet.brand!=='Beyma'||p.tweet.ohm!==8||p.tweet.mount||(p.tweetCount||1)!==1||p.order!==2||p.freq<1500))throw Error('Das PA-Topteil benötigt einen CD-11Fe und eine Weiche ab 1.500 Hz mit 12 dB/Okt.');
+  if(drivers[source.id]&&p.wire!=='Parallel')throw Error('Diese PA-Vorlage verwendet eine Parallelschaltung.');
   const result={id:source.id};
   for(const [k,[label,unit,min,max]] of Object.entries(defs[source.id].fields)){
    const v=source[k];
@@ -25,10 +34,12 @@ globalThis.Forms=(()=>{
   }
   return read(p,form);
  }
- function init(p,id){
+ function init(p,id,high=null){
   const def=defs[id];p.form={id};delete p.multi;delete p.sizing;
   delete p.tweetCount;delete p.tweetWire;delete p.accessories;p.type='Geschlossen';p.wire='Parallel';p.tweet=null;p.extra=[];p.pos=null;p.auto=false;
   p.count=count(id);
+  if(def.top)p.tweet=high;
+  if(drivers[id])p.boxes=1;
   for(const [k,a] of Object.entries(def.fields))p.form[k]=a[4];
   def.init(p);
   p.form=read(p,p.form);return p;
@@ -41,10 +52,10 @@ globalThis.Forms=(()=>{
   const panels=(r.panels||[]).map(q=>({...q,holes:q.holes||[]}));
   for(const q of panels){
    if(![q.w,q.h,q.qty].every(n=>Number.isFinite(n)&&n>0)||!Number.isInteger(q.qty))errors.push(q.name+' · Abmessungen prüfen.');
-   for(const c of q.holes)if(!(c.d>0&&Math.min(c.x,c.y,q.w-c.x,q.h-c.y)>c.d/2))errors.push(q.name+' · Ausschnitt berührt einen Plattenrand.');
+   for(const c of q.holes)if(!(c.d>0&&Math.min(c.x,q.w-c.x)>(c.w||c.d)/2&&Math.min(c.y,q.h-c.y)>(c.h||c.d)/2))errors.push(q.name+' · Ausschnitt berührt einen Plattenrand.');
   }
   const surface=panels.reduce((s,q)=>s+q.w*q.h*q.qty*p.boxes/1e6,0);
   return {...r,errors:[...new Set(errors)],panels,surface,entries:[],br:false,net:0,sim:null,low:p.bass.ohm/p.count};
  }
- return {defs,init,solve,read,hornProfile};
+ return {defs,init,solve,read,hornProfile,preset,drivers};
 })();

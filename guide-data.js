@@ -229,3 +229,47 @@ globalThis.GuideData=[
     </ul>`
   }
 ];
+GuideData.push(
+ {
+  title:'Bodenport mit gerader oder geneigter Front',group:'PA-Subwoofer',
+  keywords:'Bodenkanal Bassreflex Schlitz Jobst JM-Sub15K v2 15SW100 B&C Doppelbass',
+  html:`<p>Suche unter <b>Bauformen</b> nach „Bodenport“. Die beiden Einzelboxen starten mit dem B&amp;C 15SW100 in 4 Ω. In der Doppelbox laufen zwei Exemplare mit je 8 Ω parallel. Das ergibt 4 Ω Nennimpedanz.</p>
+  <h3>Den Kanal einstellen</h3>
+  <ol><li>Wähle die gerade oder geneigte Schallwand. Stelle Außenmaße, Plattenstärke und Rücksprung ein. Bei der schrägen Front wandert die Oberkante nach hinten.</li>
+  <li>Wähle die lichte Schlitzhöhe und die Länge des Kanalbretts. Bei der Doppelbox teilt ein Steg den Luftweg. Die freie Fläche zählt beide Öffnungen.</li>
+  <li>Trage die Verdrängung von Chassis und Einbauten ein. Vergleiche Nettovolumen und Abstimmung im Schnittmodell. Ein längeres Brett verändert beides.</li></ol>
+  <p>Die Einzelboxen greifen das Bodenport-Prinzip des Jobst JM-Sub15K v2 auf. Die Maße im Programm sind eigene Auslegungen. Den Originalbauplan und die DSP-Daten erhältst du separat bei Jobst.</p>
+  <p>Beim schrägen Zuschnitt gilt die Bohrposition auf dem flach liegenden Rohling. Beachte den Versatz aus <b>Bodenport.csv</b>.</p>`
+ },
+ {
+  title:'Gefaltetes 18-Zoll-Basshorn',group:'PA-Subwoofer',
+  keywords:'Achenbach Falthorn RCF L18P300 Schallweg Mund V4 Gehrungen Faltbretter Brettecken',
+  html:`<p>Suche unter <b>Bauformen</b> nach „Achenbach“. Das Beispiel mit dem RCF L18P300 misst 536 × 1.000 × 1.000 mm. Die 16 Bretter bilden die Rückkammer, den gefalteten Schallweg und die Aussteifung am Mund.</p>
+  <h3>Die Faltung anzeichnen</h3>
+  <ol><li>Übertrage die Eckpunkte aus <b>Brettecken.csv</b> auf die erste Seitenwand. Der räumliche Nullpunkt liegt außen vorn links unten. Y läuft nach hinten, Z nach oben.</li>
+  <li>Schneide zuerst die Rohlinge zu. <b>Faltbretter.csv</b> enthält Bezugslängen und Winkel ab Rechteckschnitt. Einige Winkel übersteigen 45°. Prüfe sie an Restholz.</li>
+  <li>V4 trägt den Treiber. Für den rückseitigen Einbau des RCF sind 418 mm Durchmesser vorgesehen. Prüfe den Abstand des Magneten zur Kammerwand.</li></ol>
+  <p>In der veröffentlichten Zeichnung und der Materialliste von Dieter Achenbach stehen für F1 unterschiedliche Werte von 443 und 444 mm. Aus den Schnittpunkten ergeben sich in diesem Entwurf 443,56 mm. Der Quersteg M2 besteht aus zwei Hälften.</p>
+  <p>Die Simulation schätzt den relativen Mundpegel mit einem eindimensionalen Modell. Raumeinfluss und Maximalpegel bleiben offen.</p>`
+ },
+ {
+  title:'PA-Bandpass mit einer oder zwei Membranen',group:'PA-Subwoofer',
+  keywords:'18Sound 12LW1400 21LW1400 18NLW9601 21NLW9601 doppelt Kammer Reflexrohre parallel',
+  html:`<p>Unter <b>Bauformen → PA-Bandpass</b> findest du 1 × 12″, 1 × 21″, 2 × 18″ und 2 × 21″. Die Doppelboxen nutzen eine gemeinsame mittlere Kammer A. Die Magnete liegen in zwei getrennten Kammern B.</p>
+  <h3>Abstimmungen vergleichen</h3>
+  <ol><li>Lege die Breite von Kammer A fest. Kontrolliere das Volumen und die Einbautiefe <b>je</b> Kammer B. Berücksichtige die Verdrängung zusätzlicher Streben und Anschlüsse.</li>
+  <li>Stelle die Rohre beider Kammerseiten ein. Die Länge zählt ab der Außenseite der Front. Innen- und Außendurchmesser stehen in <b>Reflexrohre.csv</b>.</li>
+  <li>Speichere eine Variante mit beiden Rohrgruppen. Setze anschließend den Innendurchmesser von B auf 0. Die Rückkammern sind jetzt geschlossen. Vergleiche beide Kurven und speichere die zweite Variante unter anderem Namen.</li></ol>
+  <p>Die Grafik zeigt den relativen Summenpegel. Die Bandgrenzen eignen sich zum Vergleichen. Hub, Strömungsgeräusch und Belastbarkeit müssen am Aufbau geprüft werden. Halte für jeden Treiber eine dicht verschließbare Montageöffnung frei.</p>`
+ },
+ {
+  title:'Trapez-Topteil mit Hochtonhorn',group:'PA-Topteile',
+  keywords:'Beyma 10CMV2 12CMV2 15CMV2 CD-11Fe TD-194 Gehrungen Rückbreite Reflexrohre',
+  html:`<p>Unter <b>Bauformen → PA-Topteile</b> wählst du einen 10-, 12- oder 15-Zoll-Tiefmitteltöner. Alle drei Vorlagen starten mit zwei Boxen. Pro Box sitzt ein Beyma CD-11Fe am Hochtonhorn TD-194.</p>
+  <h3>Zuschnitt und Einbau</h3>
+  <p>Die hintere Breite bestimmt die Neigung der Seiten. Deckel und Boden haben bereits die Trapezkontur. Die Wandplatten werden als Rohlinge ausgegeben. Schneide die senkrechten Kanten anschließend nach <b>Gehrungen.csv</b> schräg an. Bei der Front ist die Außenseite breiter, bei der Rückwand die Innenseite.</p>
+  <p>Für das 202 × 202 mm große Horn ist ein Durchbruch von 177 × 177 mm vorgesehen. Prüfe den tatsächlichen Flansch vor dem Fräsen. Unter dem Tieftöner sitzen zwei gleiche Reflexrohre.</p>
+  <h3>Die Trennung abstimmen</h3>
+  <p>Die Simulation zeigt den Bass. <b>Frequenzweiche</b> und <b>Platine</b> verwenden eine elektrische Trennung mit 12 dB pro Oktave ab 1.500 Hz. Starte bei 2.000 Hz. Prüfe den Pegelunterschied, die Phasenlage und den Impedanzverlauf mit beiden Chassis im Gehäuse, bevor du die Weiche fertigst.</p>`
+ }
+);

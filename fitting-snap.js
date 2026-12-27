@@ -4,8 +4,8 @@
 globalThis.FittingSnap=(()=>{
  const pair={left:'right',right:'left',front:'back',back:'front',top:'bottom',bottom:'top'};
  function project(a,f){
-  if(!a||!f||pair[a.face]!==f.id)return null;
-  return {x:['top','bottom'].includes(f.id)?a.x:+(f.w-a.x).toFixed(6),y:a.y};
+  if(!a||!f||(f.mate?f.mate!==a.face:pair[a.face]!==f.id))return null;
+  return {x:f.sameX||['top','bottom'].includes(f.id)?a.x:+(f.w-a.x).toFixed(6),y:a.y};
  }
  function candidates(f,parts,index=-1){
   return parts.flatMap((a,i)=>{

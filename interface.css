@@ -61,7 +61,7 @@
  .manualPage .guideArt{height:51mm;max-width:100%;padding:3mm}
  .manualPage .guideTip{border-color:#dc8029}.manualPage .guideTag{font-size:10pt}.manualPage h2{font-size:23pt}
  .manualFoot{position:absolute;bottom:10mm;left:19mm;right:19mm;border-top:1px solid #bdcdd2;padding-top:3mm;color:#415969;font:9pt Mono,monospace}
- .manualLink{display:grid;grid-template-columns:9mm auto 35mm 7mm;gap:2mm;align-items:center;border-bottom:1px solid #d5e0e4;color:#163042;font-size:10.4pt;text-decoration:none;height:10mm}
+ .manualLink{display:grid;grid-template-columns:9mm auto 35mm 7mm;gap:2mm;align-items:center;border-bottom:1px solid #d5e0e4;color:#163042;font-size:10.4pt;text-decoration:none;height:8.3mm}
  .manualLink small,.manualLink span{font:8pt DM;color:#526c76}.manualLink small{font:9pt Mono;color:#156f73}
  .manualLinks{margin-top:8mm;font-size:10pt}.manualLinks a{color:#10666b}
  .manualCover{background:#162e3e;color:white;--accent:#f6b366;--sub:#1d3b4e}
@@ -70,3 +70,26 @@
  .manualCover .manualFoot{color:#e1e9ed;border-color:#567182}
  .coverBottom{font-size:12pt}
 }
+.formBrowser .dialog-body{padding-top:0}
+.formBrowser .shapeFilters{position:sticky;top:60px;background:var(--panel);padding:14px 0 9px;z-index:1;border-bottom:1px solid var(--line);margin-bottom:10px}
+.shapeTools,.shapeTabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.shapeTabs{gap:4px;margin-top:8px}
+.shapeTools input{flex:1;min-width:200px}
+.formSet{margin:22px 0 12px}
+.formSet h3{font-size:15px;letter-spacing:.1px}
+.formSet .shapeGrid{margin-top:9px}
+.formSet .shapeTile{padding:10px 12px}
+.formSet .shapeTile>button:first-child{flex-direction:row;align-items:center;justify-content:start;line-height:1.3;gap:14px}
+.formSet .shapeTile>button:first-child svg{width:64px;height:64px;color:var(--accent);flex-shrink:0;background:var(--desk);padding:6px;border-radius:8px}
+.formSet .shapeTile b,.formSet .shapeTile small,.formSet .shapeTile em{display:block}
+.formSet .shapeTile b{font-size:15px}
+.formSet .shapeTile small{margin:3px 0}
+.formSet .shapeTile em{font:11.5px Mono,monospace;color:var(--green)}
+.formSet .shapeTile button.link{margin:4px 0 0 76px}
+.formSet[hidden],.formSet .shapeTile[hidden]{display:none}
+.paData{overflow:auto}
+.paData td,.paData th{padding:8px;white-space:nowrap}
+@media(max-width:700px){.formBrowser .shapeFilters{position:static}.formSet .shapeTile button.link{margin-left:0}}
+.guideFigure{background:#fff;margin:14px 0;border-radius:8px;overflow:hidden}
+.guideFigure svg{display:block;width:100%;height:auto;max-height:300px}
+@media print{.manualPage .guideFigure svg{width:100%;height:68mm;max-height:68mm}}

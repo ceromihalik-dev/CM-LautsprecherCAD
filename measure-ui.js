@@ -1,7 +1,7 @@
 'use strict';
 const seriesTypes=[['lf','Tiefton','frd'],['lt','Tiefton','zma'],['hf','Hochton','frd'],['ht','Hochton','zma']];
 let lab={},labFingerprint='',labRows=[],labReverse=null;
-const measureKey=()=>JSON.stringify([p.extra,p.bass,p.tweet,p.type,p.w,p.h,p.d,p.t,p.loss,p.port,p.portShape,p.portW,p.portH,p.portR,p.wall,p.fb,p.count,p.wire,p.tweetCount,p.tweetWire,p.accessories,p.pos,p.fill]);
+const measureKey=()=>JSON.stringify([p.form,p.extra,p.bass,p.tweet,p.type,p.w,p.h,p.d,p.t,p.loss,p.port,p.portShape,p.portW,p.portH,p.portR,p.wall,p.fb,p.count,p.wire,p.tweetCount,p.tweetWire,p.accessories,p.pos,p.fill]);
 function clearLab(){lab={};labFingerprint='';labRows=[];labReverse=null;}
 function labPanel(){
  if(!x)return '';

@@ -105,7 +105,7 @@ function dataSheet(d,idx=null,group=null){
  button('cadDetail','box','CAD & 3D','normal btns')+
  button('supplierDriver','external','Bezugsquellen','normal btns')+
  (known?button('source','external','Originalquelle öffnen','link btns'):'')+
- (!cadReady(d)?callout('Für die Fertigung alle drei Montageabmessungen ergänzen. Fehlende Maße werden nicht geschätzt.'):'')+
+ (d.model==='CD-11Fe'&&d.brand==='Beyma'?note('Für den Plattenausschnitt gilt das Maß des gewählten Horns. Das Topteil nutzt den quadratischen Durchbruch des TD-194.'):!cadReady(d)?callout('Für die Fertigung alle drei Montageabmessungen ergänzen. Fehlende Maße werden nicht geschätzt.'):'')+
  (other.length?'<div class="divider"></div><h3>Quellenvergleich</h3>'+table(['Quelle','Ω','Fs · Hz','Qts','Vas · l','Ø Loch'],
  [{q:d,i:-1},...other].map(({q,i})=>[i<0?esc(q.kind||'Auswahl'):button('info:'+i,'',q.kind||'Eigene','link',q.publication||q.model),num(q.ohm,2),num(q.fs,2),num(q.qts,3),num(q.vas,3),num(q.cut,2)]))+
  note('Erste Zeile ausgewählt. Quelle zum Wechseln anklicken. Bei abweichenden Maßen vor dem Fräsen am Chassis nachmessen.'):'')+

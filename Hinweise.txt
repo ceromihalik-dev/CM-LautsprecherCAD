@@ -1,4 +1,4 @@
-# CM LautsprecherCAD 0.2.4
+# CM LautsprecherCAD 0.2.5
 
 Deutschsprachige Planung von HiFi-, Kfz- und PA-Lautsprechern und Subwoofern. Die Anwendung läuft lokal und speichert das Projekt mit seinen Chassisdaten als `.cmls`.
 
@@ -8,7 +8,21 @@ Deutschsprachige Planung von HiFi-, Kfz- und PA-Lautsprechern und Subwoofern. Di
 
 ## Neuerungen
 
-* **Hilfe und Handbuch** öffnet sich mit F1. Die Suche kombiniert Begriffe und markiert Treffer in 18 Kapiteln. Die PDF-Ausgabe enthält alle Kapitel und ein anklickbares Inhaltsverzeichnis.
+* **Bauformen** bietet jetzt 21 Sonderformen mit Vorschauskizzen und Suche nach Bauart oder Chassis. „Mit Hauptchassis“ übernimmt den eigenen Tieftöner. Die übrigen Werte kommen aus der Vorlage.
+* **Drei Bodenport-Subwoofer** für 15 Zoll, wahlweise mit gerader oder geneigter Front sowie als Doppelbox. Die Simulation berücksichtigt den Rücksprung der Schallwand, die Kanalteilung und die Verdrängung.
+* **Gefaltetes 18-Zoll-Horn** mit RCF L18P300 nach den veröffentlichten Achenbach-Skizzen. Rückkammer, Hornweg und 16 Bretter mit Eckpunkten und Gehrungen sind im Entwurf enthalten.
+* **Vier PA-Bandpässe** für 1 × 12, 1 × 21, 2 × 18 und 2 × 21 Zoll. Die Rückkammern lassen sich durch den Wert 0 beim B-Innendurchmesser schließen.
+* **Drei trapezförmige PA-Topteile** für 10, 12 und 15 Zoll mit Beyma CD-11Fe am TD-194, zwei Reflexrohren, Weichenentwurf und Platine.
+* **Katalog und Fertigung** mit elf weiteren Herstellerprofilen, Kollisionsprüfung für Zubehör und STEP-Konturen, Montagezeichnungen, CSV-Tabellen, OpenSCAD und CM Nesting.
+* **F1 und PDF-Handbuch** mit vier neuen Kapiteln zu den PA-Entwürfen.
+
+Die PA-Vorlagen sind eigene, veränderbare Entwürfe. Der kostenpflichtige Jobst-Bauplan und seine DSP-Daten sind nicht enthalten. Beim Doppel-21-Zoll-Bandpass kommt der 21NLW9601 zum Einsatz. Die Simulationen sind Modellrechnungen. Gehrungen am Probestück kontrollieren und den Prototyp vor dem endgültigen Bau messen.
+
+[Beispielprojekte](examples) · [Bodenport](forms-floor.md) · [Gefaltetes Horn](forms-fold.md) · [PA-Bandpässe](forms-pabp.md) · [Trapez-Topteile](forms-top.md)
+
+## Bedienung
+
+* **Hilfe und Handbuch** öffnet sich mit F1. Die Suche kombiniert Begriffe und markiert Treffer in 22 Kapiteln. Die PDF-Ausgabe enthält alle Kapitel und ein anklickbares Inhaltsverzeichnis.
 * **Windows-Dialoge** für Updates und Beenden folgen dem hellen oder dunklen Design. Speichern und schließen, Verwerfen oder Abbrechen sind direkt wählbar. Bei einem Speicherfehler bleibt der Entwurf offen.
 * **Über CM LautsprecherCAD** ist über das Herzsymbol erreichbar. Dort findest du C. Mihaliks Entwicklerprofil, das GitHub-Projekt und den PayPal-Spendenlink.
 * **CAD innen → STEP im Projekt prüfen** ermittelt Einbautiefe, Flansch, Durchbruch und Befestigungslöcher aus den lokal verfügbaren STEP-Modellen. Nach deiner Prüfung gelten die übernommenen Maße für die Kollisionsprüfung, die Baupläne und die Fertigungsdaten. Du kannst einzelne Bohrungen abwählen und den Vorbohrdurchmesser einstellen.
@@ -38,7 +52,7 @@ Das Grundmodell berechnet geschlossene und Bassreflexgehäuse mit Thiele/Small-P
 
 Eine Weiche versorgt zwei bis vier Frequenzwege mit bis zu zehn identischen Chassis pro Gruppe und insgesamt höchstens zwölf Chassis je Box. Die Vorlage **Neu → 10 Chassis** enthält vier Bässe in 2 × 2, zwei Grundtöner, zwei Mitteltöner und zwei Hochtöner. Die erste Zahl steht für parallele Stränge, die zweite für die Chassis in Reihe pro Strang. Die Weiche wird für die daraus berechneten Gruppenlasten ausgelegt. Bei Doppelschwingspulen zuerst die wirksame Impedanz je Treiber bestimmen. Die [Platinendaten](crossover.md) beschreiben einen Prototyp. Jedes Chassis hat ein eigenes Lötaugenpaar. Die Platine verschaltet die Gruppen. Prüfe insbesondere Spulenmaße, Widerstand und Belastbarkeit.
 
-Die zehn Sonderformen sind eigenständige Entwürfe mit fester Bestückung. [Bandpässe](forms-bp.md) besitzen relative Pegelkurven. [Vier Hornvarianten und Transmissionline](forms-line.md) zeigen den Volumenstrom am Mund. [Offene Schallwand und H-Dipol](forms-open.md) modellieren die Auslöschung. Der asymmetrische W-Dipol hat einen Geometrieplan ohne Pegelprognose. Als Orientierung für die Auswahl diente [Lautsprechershop](https://www.lautsprechershop.de/hifi/aka_geh.htm).
+Die 21 Sonderformen haben eine vorgegebene Anzahl und Anordnung der Treiber. [Bandpässe](forms-bp.md) besitzen relative Pegelkurven. [Vier Hornvarianten und Transmissionline](forms-line.md) zeigen den Volumenstrom am Mund. [Offene Schallwand und H-Dipol](forms-open.md) modellieren die Auslöschung. Der asymmetrische W-Dipol hat einen Geometrieplan ohne Pegelprognose. Als Orientierung für die Auswahl diente [Lautsprechershop](https://www.lautsprechershop.de/hifi/aka_geh.htm).
 
 ## Einkauf und Fertigung
 
@@ -57,7 +71,7 @@ for file in test-*.cjs tests/update_test.cjs; do node "$file" || exit 1; done
 
 Die Browserprüfungen in `tests` verwenden Python Playwright mit Chromium. Optional lassen sich CHROME_BIN, CM_OUTPUT und CM_NESTING setzen. Für die zusätzliche Platinenprüfung dienen `node test-crossover.cjs --drc`, `node test-multi-filter.cjs --drc` und `node test-pcb-drivers.cjs --drc` mit KiCad CLI 10.
 
-Der [Buildablauf](.github/workflows/windows.yml) erstellt ein Windows-x64-Setup und prüft die Aktualisierung von 0.2.3 mit automatischem Neustart sowie Installation, Fensterstart und Deinstallation auf einem Windows-Runner. Bei einer Änderung von `release/version.txt` auf main veröffentlicht der Ablauf nach erfolgreichen Tests die stabile Version samt Prüfsummen. Ein manuell gestarteter Testlauf veröffentlicht nichts. Der Windows-Updater prüft Repository, Dateigröße und SHA-256 des GitHub-Artefakts. Die HTML-Datei hat keine Selbstaktualisierung.
+Der [Buildablauf](.github/workflows/windows.yml) erstellt ein Windows-x64-Setup und prüft die Aktualisierung von 0.2.4 mit automatischem Neustart sowie Installation, Fensterstart und Deinstallation auf einem Windows-Runner. Bei einer Änderung von `release/version.txt` auf main veröffentlicht der Ablauf nach erfolgreichen Tests die stabile Version samt Prüfsummen. Ein manuell gestarteter Testlauf veröffentlicht nichts. Der Windows-Updater prüft Repository, Dateigröße und SHA-256 des GitHub-Artefakts. Die HTML-Datei hat keine Selbstaktualisierung.
 
 ## Hilfe und Kontakt
 
@@ -74,17 +88,17 @@ F1 öffnet die Hilfe auch über einem laufenden Bearbeitungsdialog. Probiere etw
 
 # Chassiskatalog
 
-Version 0.2.3 enthält 1.304 Profile von 66 Marken. Neu sind Davis Acoustics und Vifa. Gegenüber 0.2.0 kamen 357 Profile hinzu, davon 96 aus Herstellerunterlagen und 261 aus Archiven.
+Version 0.2.5 enthält 1.315 Profile von 66 Marken. Neu sind RCF L18P300, beide Impedanzen des B&C 15SW100, vier 18Sound-Modelle und vier Beyma-Treiber. Die drei PA-Topteile verwenden zusätzlich das TD-194 als Hornvorsatz. Links zu den Maßblättern stehen in den Chassisdetails und den Kapiteln zu den Bauformen.
 
-| Bestand | 0.2.0 | 0.2.3 | Zuwachs |
+| Bestand | 0.2.0 | 0.2.5 | Zuwachs |
 | --- | ---: | ---: | ---: |
-| Profile | 947 | 1.304 | 357 |
+| Profile | 947 | 1.315 | 368 |
 | Marken | 64 | 66 | 2 |
-| Verschiedene Kombinationen aus Marke und Modell | 915 | 1.272 | 357 |
-| Mit Fs, Qts und Vas | 832 | 1.060 | 228 |
-| Davon als Hauptweg wählbar | 831 | 1.001 | 170 |
-| Mit Außenmaß, Ausschnitt und Tiefe | 828 | 1.182 | 354 |
-| Mit beiden Feldgruppen | 726 | 951 | 225 |
+| Verschiedene Kombinationen aus Marke und Modell | 915 | 1.282 | 367 |
+| Mit Fs, Qts und Vas | 832 | 1.070 | 238 |
+| Davon als Hauptweg wählbar | 831 | 1.011 | 180 |
+| Mit Außenmaß, Ausschnitt und Tiefe | 828 | 1.192 | 364 |
+| Mit beiden Feldgruppen | 726 | 961 | 235 |
 
 Quellen zu einer Modellbezeichnung können sich bei der Impedanz oder Revision unterscheiden. Der Katalog umfasst auch ältere Philips-Chassis und einzelne neuere Messungen daran. Eine lückenlose Historie seit 1990 und die Lieferbarkeit sind offen.
 
@@ -92,7 +106,7 @@ Quellen zu einer Modellbezeichnung können sich bei der Impedanz oder Revision u
 
 Die linke Liste ist nach Marke sortiert, die Modelle innerhalb einer Marke in natürlicher Zahlenfolge. Das Suchfeld durchsucht Hersteller, Modell, Typ und Publikation. Bindestriche und Leerzeichen sind unerheblich. Aktive Filter werden kombiniert. Der runde Pfeil setzt die Suche zurück. Beim Ersetzen des Hochtöners werden nur Hochtöner angeboten.
 
-* 609 Herstellerprofile stammen aus Produktdaten, Katalogen und Datenblättern. Manche Originaldatenblätter liegen auf Archivseiten.
+* 620 Herstellerprofile stammen aus Produktdaten, Katalogen und Datenblättern. Manche Originaldatenblätter liegen auf Archivseiten.
 * 400 Testprofile umfassen 96 KLANG+TON-Datensätze, 40 ausdrücklich CAR & HIFI zugeordnete Profile, 259 weitere HiFiTest-Einträge aus dem Car-HiFi-Bereich und fünf private Einzelmessungen. Die Monatsangaben bei HiFiTest können das Datum der Online-Veröffentlichung bezeichnen. Es wurden öffentlich verfügbare Auszüge und Testseiten ausgewertet. Das ist kein vollständiges Heftarchiv.
 * 295 Archivprofile stammen aus Händlerkatalogen, Fremddatenbanken oder wiedergegebenen Messungen. Für den Bau die konkrete Variante prüfen.
 * Für den Hauptweg schließt die Auswahl Hochtöner aus. Die Filter prüfen die Anwesenheit der Daten, keine akustische Eignung oder Fertigungstoleranz.
@@ -153,7 +167,7 @@ Türkis steht für Chassis und ihren Einbauraum, Orange für bemaßte Magnetkont
 
 ## Geometriequellen
 
-1. **Maßdaten** liefern Platzhalter mit der bekannten Öffnung, dem Korbaußenmaß und der angegebenen Tiefe. 1.182 Datensätze enthalten alle drei Angaben. Für unvollständige Modelle werden nur die bekannten Maße verwendet. Bei einzelnen Katalogeinträgen ist nur die Gesamttiefe als konservativer Näherungswert bekannt.
+1. **Maßdaten** liefern Platzhalter mit der bekannten Öffnung, dem Korbaußenmaß und der angegebenen Tiefe. 1.192 Datensätze enthalten alle drei Angaben. Für unvollständige Modelle werden nur die bekannten Maße verwendet. Bei einzelnen Katalogeinträgen ist nur die Gesamttiefe als konservativer Näherungswert bekannt.
 2. **Profile aus Zeichnungen** verfeinern die Hülle, falls Magnetdurchmesser, Magnetdicke oder Flanschdicke nachgewiesen sind. Eine einzelne Magnetkontur definiert noch keine Magnetdicke. Der Korbübergang ist angenähert. Für Audison und Hertz beschreibt die angegebene Magnetdicke den Ferritring ohne Polplatten.
 3. **Hersteller-STEP** filtert die Chassis mit zugeordneter 3D-Datei. Dazu kommen zehn Herstellerteile unter **Zubehör**. Die acht freien Vorlagen haben Beispielmaße. Die generische Speakon-Buchse hat keine feste Herstellerzuordnung.
 4. **Lokales 3D-Modell** filtert Chassis mit bereits eingelesenen Oberflächen. Herstellerdateien und eigene Dateien sind am Status unterscheidbar.
@@ -223,6 +237,214 @@ Zur [Endkorrektur an Reflexöffnungen](https://jahonen.kapsi.fi/Audio/Papers/Por
 Die Schallwand zeigt den äußeren Fräsausschnitt. Das 3D-Modell zeigt auch den Luftweg. Die eingegebenen Wandstärken enthalten keine zusätzliche Montagezugabe. Kontrolliere die Passung am echten Bauteil. Bei ovalen und abgerundeten Öffnungen nähern sich kurze Geraden der Kontur an.
 
 Projekte mit neuen Kanalformen verwenden das Dateiformat CM-LautsprecherCAD-4. Ältere Projekte mit rundem Reflexrohr bleiben lesbar. Die Rechen- und Geometrietests laufen mit `node test-ports.cjs`.
+
+
+# PA-Subwoofer mit Bodenport
+
+**Bauformen** bietet drei eigene Bassreflexentwürfe mit einem Kanal direkt über dem Gehäuseboden. Die waagerechte Platte über dem Kanal trägt die Schallwand. Der Port entsteht aus den zugeschnittenen Brettern. Ein zusätzlicher Ausschnitt für ein Rohr entfällt.
+
+Die erste Vorlage orientiert sich an den öffentlichen Außenmaßen, der Bestückung und der Nennabstimmung des [JM-Sub15K v2](https://www.jobst-audioshop.de/media/products/bausaetze/m/JM-Sub15K_V2_Datenblatt_2025-10.pdf). [Jobst-Audio](https://www.jobst-audioshop.de/de/jm-sub15k-v2-subwoofer-bauplan.html) nennt Bodenport und schräge Schallwand als mögliche Varianten. Die hier verwendeten Innenmaße, Winkel, Platten und Kanallängen gehören zu eigenständigen Konstruktionen. Den Originalbauplan und die dazugehörigen DSP-Einstellungen erhältst du beim Anbieter. Seine Messkurven und Leistungsangaben gelten nur für das Original.
+
+## Die drei Ausgangspunkte
+
+Die Vorlagen verwenden 15 mm starke Platten und den B&C Speakers 15SW100. Die einzelne Box ist mit einem [4-Ω-Treiber](https://www.bcspeakers.com/en/products/lf-driver/15/4/15SW100) bestückt. Die Doppelbox nutzt zwei [8-Ω-Treiber](https://www.bcspeakers.com/en/products/lf-driver/15/8/15SW100) parallel an einem gemeinsamen Anschluss mit 4 Ω Nennimpedanz.
+
+| Maß oder Modellwert | Gerade Front | Geneigte Front | Doppelbox |
+| --- | ---: | ---: | ---: |
+| Außen B × H × T in mm | 450 × 560 × 500 | 450 × 560 × 550 | 885 × 560 × 500 |
+| Neigung ab Senkrechter | 0° | 10° | 0° |
+| Rücksprung unten in mm | 35 | 35 | 35 |
+| Lichter Kanal B × H in mm | 420 × 65 | 420 × 65 | 2 × (420 × 65) |
+| Kanalbrett ab Vorderkante in mm | 254 | 235 | 246 |
+| Freie Fläche in cm² | 273 | 273 | 546 |
+| Einbauten einschließlich Treiber in Litern | 6,5 | 6,5 | 13 |
+| Nettovolumen je Box in Litern | 83,48 | 87,70 | 170,24 |
+| Modellabstimmung in Hz | 50,0 | 50,0 | 50,0 |
+
+**Einbauten inkl. Treiber** enthält als Startwert 6 Liter je Treiber und beispielhaft 0,5 Liter je Treiber für weitere Bauteile. Passe den Wert an das tatsächliche Volumen von Griffen, Buchsen, zusätzlichen Verstrebungen und anderen Einbauten an. Die gezeichneten Platten, die Kanäle und die mittlere Frontstrebe der Doppelbox sind bereits abgezogen.
+
+## Zuschnitt und Aufbau
+
+1. Schneide beide Seiten in voller Gehäusehöhe und Tiefe zu. Boden und Deckel liegen dazwischen. Die Rückwand schließt hinten bündig zwischen den vier Außenplatten ab.
+2. Richte das Kanalbrett an der unteren vorderen Gehäusekante aus. Seine Unterseite liegt genau eine Schlitzhöhe über der Oberseite des Bodens. Hinter dem Brett bleibt mindestens eine Schlitzhöhe für den Lufteintritt frei.
+3. Bei der Doppelbox teilt ein mittiger, senkrechter Steg den Port über seine gesamte Länge in zwei gleich breite Luftwege. Eine zweite, 70 mm tiefe Strebe sitzt hochkant hinter der Schallwand zwischen beiden Treibern und verbindet Kanalbrett und Deckel. Die Luft hinter dieser Strebe gehört zu einer gemeinsamen Kammer.
+4. Übertrage die Mittelpunkte aus dem Bohrplan auf den rechteckigen Schallwandrohling. Miss ab links oben, Blick auf die spätere Vorderseite. Fräse senkrecht zur Platte. Prüfe den Sitz am Originalteil. Für die Neigung werden anschließend zwei parallele Gehrungen benötigt.
+5. Leime die Schallwand mit dem eingestellten Rücksprung auf das Kanalbrett. Dichte die Fugen ab und prüfe vor dem Schließen der Box die Erreichbarkeit von Schrauben und Anschlüssen. Bei eingebautem Gitter Platz für Flansch und vollen Membranhub einplanen.
+
+## Was ändert die Schräge?
+
+Bei der geneigten Front rückt die Oberkante nach hinten. Ist die lichte vertikale Höhe über dem Kanalbrett R, die Plattenstärke t und die Neigung α, ergeben sich
+
+* zusätzlicher Rücksprung oben um R × tan(α)
+* Länge der Vorderfläche gleich R / cos(α)
+* Anschnitt je Ende gleich t × tan(α)
+* Rohlinglänge gleich Vorderlänge plus einmal Anschnitt
+
+Im Beispiel sind das 450 mm vertikale Höhe, 456,942 mm Vorderlänge und 459,587 mm Rohlinglänge. Die Achse liegt 231,116 mm unter der oberen Kante des **Rohlings**. Oben trägt man auf der Vorderseite 2,645 mm ab, unten auf der Rückseite ebenso viel. Die lange Vorderkante unten und die lange Hinterkante oben bleiben erhalten. Im fertigen Bauteil liegt der Mittelpunkt auf halber Höhe der sichtbaren Vorderfläche. Das DXF für CM Nesting enthält den Rohling und die Durchbrüche. Gehrungen nach dem Konturzuschnitt sägen.
+
+## Abstimmung und Kontrolle
+
+Für die Luftfeder berechnet die Software das tatsächliche Luftvolumen aus dem Trapez hinter der Front und dem Raum hinter dem Ende des Kanalbretts. Bei gleicher Tiefe verkleinert eine stärkere Neigung die Kammer. Das Programm berücksichtigt die Neigung beim Zuschnitt, in der Volumenbilanz und beim Prüfen des Einbauraums.
+
+Die Helmholtz-Näherung verwendet die gesamte freie Fläche aller Kanäle und eine effektive Länge je Kanal. Zu dessen geometrischer Länge kommt als Näherung die in [Bassreflexkanäle](ports.md) beschriebene Endkorrektur für einen Kreis gleicher Fläche. Bei der Doppelbox zählt dafür die Fläche **eines** Schlitzes. Boden, Randlage, Mündungsrundung und Kopplung benachbarter Öffnungen können die reale Abstimmung verschieben.
+
+Die Kurve zeigt den relativen Kleinsignalpegel mit den Thiele-Small-Daten des ausgewählten Chassis. Sie endet spätestens bei der geschätzten ersten halben Wellenlänge über der größten inneren Abmessung. Prüfe die Abstimmung mit einer Impedanzmessung, danach Hub, Luftgeräusche und Übergang zum Topteil am fertigen Aufbau. Prüfe zusätzliche Aussteifungen bei großen Spannweiten. Die Entwürfe enthalten keine Freigabe zum Aufhängen.
+
+## Prüfungen
+
+`node test-floor.cjs` vergleicht die Geometrie, das Volumen, die Abstimmung und 792 Pegelwerte in drei Grundentwürfen und 96 Varianten. `node test-floor.cjs --scad` rendert zusätzlich alle drei Grundentwürfe mit OpenSCAD und kontrolliert die geschlossenen Kanten sowie das Materialvolumen nach Bohrungen und Anschnitten.
+
+
+# Gefaltetes 18″-Basshorn
+
+Öffne **Bauformen → Gefaltetes 18″-Basshorn**. Die Vorlage enthält einen RCF L18P300 mit 8 Ω, eine geneigte Treiberplatte, eine geschlossene Rückkammer und drei Umlenkbretter. Der Schall läuft unter dem Treiber nach hinten, steigt entlang der Rückwand auf und tritt nach vorn aus. Als Erstes die Seitenskizze mit **Hornschnitt.svg** vergleichen. Die gestrichelte Linie beschreibt den angenäherten Schallweg.
+
+## Was an der Referenz überprüfbar ist
+
+Grundlage sind Dieter Achenbachs [Horn-Subwoofer mit RCF L18P300](https://lsv-achenbach.de/plaene/plan_subhorn18.htm) und die beiden Zeichnungen [A](https://lsv-achenbach.de/images/lautsprecher/plaene/pdf/h18p300_3a.pdf) und [B](https://lsv-achenbach.de/images/lautsprecher/plaene/pdf/h18p300_3b.pdf). Die Maßketten liefern Bezugspunkte für die Kammer und die Faltung. Bei Führung 1 stehen in Zeichnung und Liste 443 beziehungsweise 444 mm. Bohrbild, Ausschnittlage und Gehrungen sind nicht vollständig bemaßt.
+
+CM LautsprecherCAD berechnet dafür einen eigenen, abänderbaren Entwurf. Die Plattenstärke gilt senkrecht zur Brettfläche. Stoßflächen ergeben sich aus Schnittpunkten, die Maschinenrohlinge aus den äußersten Projektionen beider Brettseiten. So ergibt sich für F1 ein Rohling von 443,56 mm. Bei V3 beträgt die Länge einer fertigen Kante 273,84 mm und das Rohmaß wegen der Endschrägen 277,21 mm. Der Quersteg besteht aus zwei Teilen mit je 241 mm Breite und stößt beidseits an den Mittelsteg. Dadurch brauchen die Streben keine Überblattung.
+
+| Maß im Startprojekt | Wert |
+| --- | ---: |
+| Breite × Höhe × Tiefe außen | 536 × 1.000 × 1.000 mm |
+| Plattenstärke / Breite innen | 18 / 500 mm |
+| Gehäuse / Teile je Gehäuse | 1 / 16 |
+| Treiberplatte V4 vor dem Anschrägen | 500 × 540 mm |
+| Durchbruch V4, Montage von hinten | Ø 418 mm |
+| Mittelpunkt auf dem Rohling, X / Y | 250 / 251,95 mm |
+| Rückkammer brutto / netto | 56,09 / 49,59 l |
+| Vorkammer vor Zuschlag für Konusluft | 5,84 l |
+| Kleinster Abstand Magnetrückseite zu V2 entlang der Achse | 12,04 mm |
+| Freie Strecke zwischen V5 und V3 | 467,27 mm |
+| Hornweg im Rechenmodell | 1,69 m |
+
+Prüfe die tatsächliche Treiberversion anhand des [RCF-Datenblatts](https://www.rcf.it/en/products/product-detail/l18p300). Die Vorlage berücksichtigt 460 mm Flanschdurchmesser, 202 mm Gesamthöhe und einen Magneten mit 220 mm Durchmesser. In der Längsrichtung der Platte bleiben am Flansch pro Seite nur rund 3,63 mm frei. Den gebohrten Treiber zuerst ohne Leim zwischen die Kammerwände setzen und die Belüftung prüfen. Nach einem Chassiswechsel den Ausschnitt für rückseitige Montage, Bauhöhe und Verdrängung neu prüfen. Für andere Treiber rechnet die Einbauprüfung mit einer zylindrischen Hülle.
+
+## Koordinaten und Zuschnitt
+
+Die Außenmaße, die Plattenstärke und die Prozentwerte für die Kammerspitze und den Beginn von F1 bestimmen die Geometrie. Ein positiver Treiberversatz verschiebt das Chassis auf V4 zum Heck. In der kompakten Ausgangskammer ist der zulässige Versatz sehr klein. Bei einem Konflikt zuerst die Gehäusetiefe vergrößern. Der Wert **Verdrängung hinten** startet bei 6,5 l. Zusätzliche Einbauten und die Luft im Konus nach dem Ausmessen ergänzen.
+
+* **Brettecken.csv** bezieht sich auf den Zusammenbau. Der Nullpunkt liegt außen vorn links unten. X zeigt nach rechts, Y nach hinten, Z nach oben. Übertrage die Punkte 1 bis 4 im Seitenschnitt. Die zwei X-Werte zeigen den Bereich jedes Brettes quer durch die Box.
+* **Faltbretter.csv** enthält die Bezugskante von Punkt 1 nach 2 und die maximale Rohlinglänge. Die gegenüberliegende Kante verläuft von Punkt 4 nach 3. Winkelangaben beziehen sich auf einen rechtwinkligen Schnitt. Bei positivem Anfangswinkel liegt Punkt 4 gegenüber Punkt 1 in Richtung Punkt 2 versetzt. Am Ende gilt dieselbe Richtung für Punkt 3 gegenüber Punkt 2. Einen negativen Wert jeweils in Gegenrichtung übertragen. Die Einstellung der konkreten Maschine anhand eines Probestücks überprüfen. Einzelne Schrägen überschreiten 45°.
+* **DXF**, **SVG** und **CM Nesting** verwenden die flachen Rohlinge. M1 ist mit seiner unteren Schrägkontur enthalten. Die Gehrungen in der Plattendicke entstehen beim zweiten Arbeitsgang. V4 mit der Kammerseite nach oben auslegen, Heckende oben. X des Ausschnitts ab linker und Y ab oberer Kante des Rohlings messen.
+* Für Zubehör gilt der Nullpunkt oben links auf der ausgewählten Platte. Auf der linken Seite liegt die Front rechts, auf der rechten Seite links. Die Rückwand von außen betrachten. Bei Boden und Deckel liegt die Front oben, der Boden wird von innen betrachtet.
+* **Gehaeuse.scad** zeigt die montierten Platten einschließlich Gehrungen und Durchbruch. Bei übernommenen STEP-Konturen oder Zubehör nutzt der Werkstattexport die abgewickelten Rohlinge in **Plattensatz.scad**.
+
+Eine Seitenwand als abgedichteten Servicezugang planen. Beim Trockenaufbau prüfen, ob der Treiber seitlich montiert werden kann. Befestigung, Kabeldurchführung, Dichtungen und Verschluss vor dem Zusammenbau festlegen. Kein Einbauteil darf ungewollt die Rückkammer mit dem Hornkanal verbinden.
+
+## Akustisches Modell
+
+Neun Querschnitte führen vom Hals am Anfang von F1 bis zum versteiften Mund. Die Mittelpunkte bestimmen die Weglängen. Die Flächen zwischen den Stationen ändern sich linear. Je Abschnitt höchstens 16 mm lange Leitungsstücke mit konstantem Querschnitt verwenden eine komplexe Übertragungsmatrix für Druck und Volumenstrom. Der Wert **Leitungsdämpfung** ist die angenommene Pegelabnahme je Meter.
+
+Am Mund dient ein flächengleicher Kreisstrahler in unendlicher Schallwand als Ersatzlast. Die Vorkammer liegt akustisch parallel zum Halseingang. Ihr Volumen umfasst den Keil vor F1, den Durchbruch in V4 und den einstellbaren Zuschlag für den Konus. Die Rückkammer wirkt als zusätzliche Luftfeder. Fs, Qts und Vas bestimmen die Anregung des Treibers. Fehlen diese Daten, bleiben Geometrie und Platten berechenbar.
+
+Die Kurve bezieht sich auf den freien Treiber bei seiner Resonanzfrequenz mit derselben Anregung. Der Nullpunkt ist kein absoluter Schalldruck. Der rechteckige Mund, die verteilt einspeisende Membran, Reflexionen an den Umlenkungen, Gehäuseleckagen, Boden und weitere Hörner wirken in der Praxis anders als im eindimensionalen Modell. Im Startprojekt endet die Darstellung bei rund 178 Hz als vorsichtiger Abschätzung der ersten Querresonanz. Die Kurve ist eine Entwurfshilfe. Vor einer DSP-Abstimmung das aufgebaute System messen.
+
+Zum Rechenansatz siehe [Martin J. King zur Mundimpedanz](https://www.quarter-wave.com/Horns/Mouth_Impedance.pdf) und [Bjørn Kolbrek zum Ersatzschaltbild von Treiber und Kammern](https://kolbrek.hornspeakersystems.info/index.php/horns/horn-loudspeaker-simulation-part-2-adding-a-driver).
+
+## Prüfung
+
+`node test-fold.cjs` prüft die Lage der Kammer, die tatsächlichen Dicken und Endwinkel der Schrägbretter, Pegelwerte, Maßänderungen, Kollisionsmeldungen, Projektdatei und Fertigungsexport. Mit einem Ordner als Argument schreibt der Test die Beispieldaten zur weiteren Kontrolle. Die Prüfung umfasst keine mechanische Passprobe oder akustische Messung.
+
+
+# PA-Bandpässe mit einem oder zwei Tieftönern
+
+Die vier Vorlagen sind eigene, veränderbare Entwürfe. Der [PA-Katalog](https://www.lautsprecher-technik.de/lautsprecher/lautsprecherbausaetze/pa-lautsprecher-104/) gab die Größenklassen vor. Die Gehäusemaße, Rohrgruppen und die berechneten Kurven gehören zu den CAD-Vorlagen. Aus ihnen lassen sich keine Messwerte oder DSP-Einstellungen der Bausätze ableiten.
+
+## Startwerte je Gehäuse
+
+| Vorlage | Chassis von 18Sound | B × H × T in mm | Kammer A netto / Abstimmung | Je Kammer B netto / Abstimmung | Berechneter Bereich bis −3 dB |
+|---|---|---|---|---|---|
+| 1 × 12″ | 12LW1400 | 536 × 398 × 448 | 18,53 l / 88,0 Hz | 41,75 l / 42,0 Hz | 47,8 bis 118,7 Hz |
+| 1 × 21″ | 21LW1400 | 800 × 650 × 732 | 74,92 l / 78,0 Hz | 206,86 l / 33,3 Hz | 40,6 bis 105,9 Hz |
+| 2 × 18″ | 18NLW9601 | 1.120 × 560 × 680 | 66,90 l / 80,3 Hz | 116,94 l / 36,5 Hz | 37,9 bis 111,6 Hz |
+| 2 × 21″ | 21NLW9601 | 1.260 × 660 × 745 | 98,26 l / 75,5 Hz | 180,43 l / 34,1 Hz | 35,2 bis 105,9 Hz |
+
+Die Chassis haben je 8 Ω Nennimpedanz. Beim Doppelbandpass ergeben zwei parallel angeschlossene Chassis nominell 4 Ω. Beide Membranen zeigen zur Mitte und bewegen sich bei gleicher Polarität gleichzeitig in die gemeinsame Kammer A. Jede Magnetseite hat ihre eigene Kammer B. Beim Einzelbandpass liegt A links und B rechts. Alle Rohre münden in der Front.
+
+Die Konstruktion startet mit 18 mm Plattenstärke und 3 mm Rohrwand. Die Rohrmaße in der Tabelle sind Anzahl × Innendurchmesser × Gesamtlänge. Für den Ausschnitt in der Front zählt der Außendurchmesser. Vor der Fertigung die tatsächlich lieferbaren Rohrmaße und die Passung am Probestück prüfen.
+
+| Vorlage | Lichte Breite A / je B in mm | Rohre A in mm | Rohre je B in mm | Verdrängung ohne Rohre A / je B |
+|---|---|---|---|---|
+| 1 × 12″ | 164 / 318 | 2 × 105 × 283 | 1 × 107 × 285 | 0,8 / 3 l |
+| 1 × 21″ | 208 / 538 | 3 × 149 × 233 | 2 × 151 × 355 | 1,8 / 10 l |
+| 2 × 18″ | 240 / 404 | 3 × 141 × 220 | 2 × 127 × 392 | 3,8 / 9 l |
+| 2 × 21″ | 260 / 464 | 3 × 162 × 210 | 2 × 149 × 385 | 4 / 11 l |
+
+## Entwurf anpassen
+
+1. Die passende Vorlage wählen. Beim Wechsel auf einen anderen Treiber zuerst Ausschnitt, Flansch, Einbautiefe, Hub und Thiele-Small-Parameter prüfen. In die Ausgangsgeometrie passen rechnerisch auch der 18Sound 12NLW9300 für 1 × 12″, der B&C 18SW100 für 2 × 18″ und der B&C 21SW115 für die beiden 21″-Varianten, jeweils in 8 Ω. Für diese Kombinationen die Abstimmung neu auslegen.
+2. Außenmaße und lichte Breite von A einstellen. Der verbleibende Innenraum abzüglich der Treiberwände verteilt sich gleichmäßig auf die Kammern B. Eine breitere Kammer A verkleinert bei gleicher Außenbreite jede Kammer B.
+3. Das verdrängte Volumen von Magnet, Korb, Streben und Zubehör nach Kammern getrennt schätzen oder messen. Die Vorgaben sind Schätzwerte. Rohre zieht das Programm selbst ab.
+4. Über Länge und Durchmesser der Rohre die Abstimmungen ändern. Für einen Bandpass 4. Ordnung den Innen-Ø von B auf 0 setzen. Damit entfallen alle B-Rohre und ihre Ausschnitte. Mit Rohren auf beiden Seiten entsteht ein parallel abgestimmter Bandpass 6. Ordnung.
+5. Bei sehr ähnlichen Abstimmungen können sich die beiden Schallanteile stark auslöschen. Die Rohrgruppen am Prototyp getrennt im Nahfeld messen, dann ihre Summe und den Impedanzverlauf prüfen. Die Längen erst danach endgültig festlegen.
+
+## Montage und Zugang
+
+Front und Rückwand decken die gesamte Gehäusefläche ab. Boden und abnehmbarer Deckel liegen zwischen den Seiten. Die Innenwände reichen vom Boden bis zum Deckel und von der Front bis zur Rückwand. Die Zeichnung markiert die Lage jeder Treiberwand. Das angegebene Maß läuft von der linken Außenkante bis zur linken Plattenkante.
+
+1. Boden, Seiten und Rückwand verbinden. Befestigungspunkte für lösbare Treiberwände, Front und Deckel vorsehen. Besonders bei großen Platten die Versteifung und Verschraubung separat auslegen. Schrauben, Gewindeeinsätze, Dichtungen, Streben und Kabeldurchführungen anhand der gewählten Teile ergänzen.
+2. Chassis außerhalb des Gehäuses mittig auf den Treiberwänden montieren. Die kompletten Baugruppen bei offener Front von oben einsetzen. Steckbare Leitungen mit ausreichend Spiel für die Demontage vorsehen. Alle Fugen und Durchführungen zwischen den Kammern luftdicht ausführen.
+3. Die Rohre außen bündig in der Front befestigen. Deckel und Front umlaufend sowie an den Treiberwänden abdichten und verschrauben. Dämpfung an den Wänden fixieren und die Polkernbohrungen und Rohre freihalten.
+4. Zur Wartung zuerst die Front samt Rohren und den Deckel abnehmen. Leitungen lösen und die jeweilige Treiberwand samt Chassis nach oben herausheben. Die Zugangswege beim Platzieren zusätzlicher Einbauten freihalten.
+
+Die Zuschnittliste umfasst sieben Holzplatten beim Einzelbandpass und acht beim Doppelbandpass. Die mittigen Chassisausschnitte sitzen in den Treiberwänden. Die Front erhält die Ausschnitte für die Rohrgruppen. Bei einem ausgewerteten STEP-Bohrbild kommen die Befestigungsbohrungen auf die Treiberwände. Für das zweite Chassis die gegenüberliegende Treiberwand mit der Montagefläche nach innen wenden.
+
+In OpenSCAD zeigt F5 bei `Gehaeuse.scad` zusätzlich schematische Treiber und Rohre. F6 erzeugt den bearbeiteten Holzkorpus. Bei Zubehör oder STEP-Konturen liefert der Export `Plattensatz.scad` mit einzeln angeordneten Platten. Die Geometrieprüfung verwendet umhüllende Quader für Treiber und Rohre. Reale Schraubpunkte, Werkzeugzugang, Belastbarkeit der Platten und Freiräume für die Montage am Muster prüfen.
+
+## Rechenverfahren und Grenzen
+
+Für jede Kammer gilt das lichte Quadermaß abzüglich der eingegebenen Verdrängung und des Rohrvolumens innerhalb des Gehäuses. Bei K Rohren mit Innendurchmesser d, Länge L und Nettovolumen V gilt in SI-Einheiten näherungsweise
+
+`Fb = 343 / (2π) · √(K · πd² / (4 · V · (L + 0,732d)))`.
+
+Die Korrektur der wirksamen Länge gilt näherungsweise für jedes einzelne gerade Rohr. Nahe Wände, benachbarte Rohre und Verrundungen können die tatsächliche Abstimmung verschieben.
+
+Die Simulation setzt identische, gleichphasig angesteuerte Chassis und symmetrische Kammern B voraus. Sie summiert die Schallanteile der beiden Rohrgruppen mit ihrer Phase. Für `x = j f/Fs` und `h = Fb/Fs` verwendet jede belüftete Kammer die Funktionen `P = x² + x h/Ql + h²`, `H = x²/P` und `G = h²/P`. Für eine geschlossene Kammer gelten `H = 1` und `G = 0`. Bei N Chassis ergibt sich der relative Schalldruck aus dem Betrag von
+
+`x² (G_A − G_B) / (1 + x/Qts + x² + N Vas H_A/V_A + Vas H_B/V_B)`.
+
+Nur A wird von allen Membranen gemeinsam angeregt. Das Volumen V_B bezieht sich auf ein Chassis. Die Kurve ist auf das Maximum von 1.201 logarithmischen Stützstellen zwischen 10 und 500 Hz bezogen. Der jeweilige Bereich bis −3 dB ergibt sich aus diesem Raster bei Ql = 7 für die Startwerte. Das Kleinsignalmodell liefert keine Aussage zu absolutem Schalldruck, Luftgeschwindigkeit, thermischer Belastung oder maximalem Membranhub. Vor dem PA-Einsatz Messungen und Belastungstests durchführen.
+
+## Quellen zur Einordnung
+
+- Die Produktseiten für [1 × 12″](https://www.lautsprecher-technik.de/18Sound-12--Bandpass-Subwoofer.html), [1 × 21″](https://www.lautsprecher-technik.de/18Sound-21--Bandpass-Subwoofer-Kit.html) und [2 × 18″](https://www.lautsprecher-technik.de/18Sound-Doppel-18--Bandpass-Subwoofer.html) geben die Chassis der jeweiligen Bausätze an.
+- Beim [2 × 21″-Bausatz](https://www.lautsprecher-technik.de/18Sound-Doppel-21--Bandpass-Subwoofer.html) nennt der Händler den 21NLW9600. Die CAD-Vorlage verwendet bewusst den 21NLW9601 mit dessen eigenen Daten.
+- [Eighteen Sound, Application Note 6](https://www.lautsprecher-technik.de/images/18Sound_kit21.pdf) erläutert das Prinzip eines 21″-Doppelreflexbandpasses.
+
+
+# Trapez-Topteile mit 10, 12 oder 15 Zoll
+
+Unter **Bauformen → PA-Topteile** stehen drei eigene Bassreflexentwürfe mit zwei Wegen. Das [PA-Angebot](https://www.lautsprecher-technik.de/lautsprecher/lautsprecherbausaetze/pa-lautsprecher-104/) dient als Orientierung für die Größenklassen. Die Maße und die elektrischen Filter sind eigene Berechnungen. Wer einen konkreten Bausatz nachbauen will, braucht dessen Bauplan und Weichendaten.
+
+## Beispielwerte je Box
+
+Die Vorlagen starten mit einem Paar aus 15 mm Birke Multiplex. Jede Box erhält zwei Rohre mit 2 mm Wandstärke. Die letzte Spalte enthält die rechnerische Abstimmung.
+
+| Tiefmitteltöner | B × H × T außen in mm | Hinten in mm | Innen-Ø × Länge je Rohr in mm | Einbauten ohne Rohre | Netto | Fb |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Beyma 10CMV2](https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-low-mid-frequency-10CMV2.pdf) | 325 × 600 × 273 | 240 | 54 × 112 | 3,8 l | 30,61 l | 54,2 Hz |
+| [Beyma 12CMV2](https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-low-mid-frequency-12CMV2.pdf) | 385 × 660 × 327 | 274 | 64 × 85 | 5,3 l | 50,15 l | 53,8 Hz |
+| [Beyma 15CMV2](https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-low-mid-frequency-15CMV2.pdf) | 460 × 740 × 357 | 315 | 75 × 85 | 7 l | 75,17 l | 50,0 Hz |
+
+Der [Beyma CD-11Fe](https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-compression-driver-CD-11Fe.pdf) bleibt mit dem [TD-194](https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-horn-TD194.pdf) kombiniert. Pro Box werden ein Treiber und ein separates Horn benötigt. Der größere Abstrahlwinkel von 90° liegt horizontal. Die quadratische Öffnung im flachen Rohling misst 177 × 177 mm. Den Flansch mit 202 × 202 mm, Befestigungspunkte und Verrundungen am realen Horn kontrollieren. Für den Anschluss hinter der Kombination aus Horn und Treiber sind mindestens 35 mm Reserve eingeplant.
+
+## Vom Schnitt zur fertigen Box
+
+1. Maße und Materialstärke festlegen. Je schmaler der Rücken, desto stärker laufen die Seiten aufeinander zu. Vergrößere die hintere Breite, wenn der Korb in die Seitenwände ragt. Mit gleicher Breite vorn und hinten entsteht ein rechteckiges Gehäuse.
+2. Deckel und Boden an der tatsächlichen Außenkontur schneiden. Die vier Wandplatten dazwischen sind um zwei Plattendicken kürzer als das Gehäuse hoch ist.
+3. Verwende die Rohmaße aus dem Zuschnitt. In **Gehrungen.csv** stehen die fertigen Kantenlängen und der Winkel aus dem rechten Schnitt. Die Schallwand ist außen breiter, die Rückwand innen. Beide Enden der einzelnen Seitenwand verlaufen parallel. Der Rohling ist um den Versatz länger als die fertige Seitenfläche. Linke und rechte Wand spiegelbildlich auslegen.
+4. Übertrage die Öffnungen ab der linken oberen Ecke der Frontplatte. Die Rohre sitzen außen bündig, der Ausschnitt entspricht dem Rohraußendurchmesser. Probestücke für den Sitz anfertigen. Die Gehäusedatei zeigt den Holzkorpus und die Öffnungen. Mit übernommenen STEP-Konturen oder Zubehör liegen die bearbeiteten Rohlinge in **Plattensatz.scad**.
+5. Baue die Chassis probeweise ein, ermittle die tatsächliche Verdrängung einschließlich der Weiche und korrigiere den Schätzwert. Das Programm zieht den hineinragenden Teil beider Rohre bereits separat ab.
+
+## Rechenweg und Grenzen
+
+Die Seitenneigung folgt aus dem Arkustangens der halben Breitenänderung geteilt durch die Gehäusetiefe. Die Wandstärke t verkleinert die lichte Breite auf jeder Seite um t geteilt durch den Kosinus dieses Winkels. Die mittlere lichte Breite mal lichte Höhe mal lichte Tiefe ergibt das Bruttovolumen. Die Abstimmung basiert auf der gemeinsamen Fläche beider Rohre und der Rohrlänge plus 0,732 Innendurchmessern als Endkorrektur. Die Nähe zu den Wänden und gegenseitige Beeinflussung können die reale Abstimmung verschieben.
+
+Die Basskurve zeigt das Kleinsignalmodell. Die passive Weiche zweiter Ordnung startet mit 2 kHz und arbeitet mit Nennimpedanzen. Der CD-11Fe erfordert laut Hersteller mindestens 1,5 kHz bei 12 dB pro Oktave. Vor dem Platinenbau Pegel, Impedanz und akustische Flanken in der realen Schallwand messen. Ein nötiger Pegelabgleich des Hochtonzweigs gehört zur praktischen Abstimmung. Leistungsgrenzen und Richtwirkung lassen sich aus dieser Rechnung allein nicht bestimmen.
+
+**Prüfung** mit node test-top.cjs und optional --scad. Der zweite Aufruf vergleicht auch die mit OpenSCAD erzeugten Körper mit dem berechneten Holzvolumen.
 
 
 # Gehäuse mit getrennten Kammern
@@ -676,6 +898,19 @@ Die sechs Projekte ließen sich in CM Nesting 0.9.10 ohne Importwarnungen öffne
 
 Für einen weiteren Importtest wurde jedes der 51 zugeordneten Herstellermodelle als Einzelteil an einer 18 mm starken Prüfplatte ausgewertet. Daraus entstanden 27 runde und 24 polygonale Öffnungen sowie 234 erkannte Befestigungsbohrungen. Bei runden Durchbrüchen hatte ein größeres Ausschnittmaß aus dem Katalog Vorrang. CM Nesting las alle 51 Prüfprojekte mit den erwarteten Kontur- und Bohrungszahlen ein. Insgesamt prüfte ezdxf in beiden Testreihen 230 DXF-Quellen ohne Fehler oder Reparatur. Die Übereinstimmung der Dateiinhalte sagt noch nichts über die Passung am echten Bauteil aus.
 
+## Zusätzliche Werkstattdaten für die PA-Entwürfe
+
+Jede PA-Vorlage liefert eine bemaßte Ansicht in **Gehäuseschnitt.svg**. CM Nesting erhält die Rohlinge und Durchbrüche. Gehrungen in der Plattendicke bleiben ein zweiter Arbeitsgang.
+
+| Bauform | Dateien im Ordner Gehaeuse | Verwendung |
+| --- | --- | --- |
+| Bodenport | Bodenport.csv | Schlitzmaße, Neigung und Position auf dem flachen Schallwandrohling |
+| Falthorn | Faltbretter.csv, Brettecken.csv, Hornschnitt.svg | Bezugskanten, Endwinkel und Einbaulage |
+| PA-Bandpass | Reflexrohre.csv | Innen- und Außendurchmesser sowie Rohrlänge |
+| PA-Topteil | Gehrungen.csv, Reflexrohre.csv | Außen- und Innenkanten, Versatz und Rohre |
+
+Bei einer Doppelbox bezeichnet die Stückzahl im Projekt die Zahl der ganzen Gehäuse. Beim Topteil enthält die Vorlage zwei Gehäuse. Flache Platten, DXF und Mengen für das Paar sind im Nesting-Projekt bereits berücksichtigt. Der Ordner **Weiche** enthält die elektrischen Entwürfe. Die Stückliste schließt die Hochtonhörner separat ein.
+
 
 # Zubehöröffnungen in CAD und Zuschnitt
 
@@ -719,6 +954,18 @@ Vor der Fertigung die Öffnungen am Originalteil prüfen und an Restmaterial tes
 
 
 # CM LautsprecherCAD
+
+## 0.2.5 · 27.12.2026
+
+* **Bauformen** bietet jetzt 21 Sonderformen mit Vorschauskizzen und Suche nach Bauart oder Chassis. „Mit Hauptchassis“ übernimmt den eigenen Tieftöner. Die übrigen Werte kommen aus der Vorlage.
+* **Drei Bodenport-Subwoofer** für 15 Zoll, wahlweise mit gerader oder geneigter Front sowie als Doppelbox. Die Simulation berücksichtigt den Rücksprung der Schallwand, die Kanalteilung und die Verdrängung.
+* **Gefaltetes 18-Zoll-Horn** mit RCF L18P300 nach den veröffentlichten Achenbach-Skizzen. Rückkammer, Hornweg und 16 Bretter mit Eckpunkten und Gehrungen sind im Entwurf enthalten.
+* **Vier PA-Bandpässe** für 1 × 12, 1 × 21, 2 × 18 und 2 × 21 Zoll. Die Rückkammern lassen sich durch den Wert 0 beim B-Innendurchmesser schließen.
+* **Drei trapezförmige PA-Topteile** für 10, 12 und 15 Zoll mit Beyma CD-11Fe am TD-194, zwei Reflexrohren, Weichenentwurf und Platine.
+* **Katalog und Fertigung** mit elf weiteren Herstellerprofilen, Kollisionsprüfung für Zubehör und STEP-Konturen, Montagezeichnungen, CSV-Tabellen, OpenSCAD und CM Nesting.
+* **F1 und PDF-Handbuch** mit vier neuen Kapiteln zu den PA-Entwürfen.
+
+Die PA-Vorlagen sind eigene, veränderbare Entwürfe. Der kostenpflichtige Jobst-Bauplan und seine DSP-Daten sind nicht enthalten. Beim Doppel-21-Zoll-Bandpass kommt der 21NLW9601 zum Einsatz. Die Simulationen sind Modellrechnungen. Gehrungen am Probestück kontrollieren und den Prototyp vor dem endgültigen Bau messen.
 
 ## 0.2.4 · 27.12.2026
 

@@ -10,9 +10,9 @@ const run=async()=>{
   const source=path.join(__dirname,'../desktop');
   for(const name of ['updates.cjs','native.json','language.cjs','channel.json'])await fs.copyFile(path.join(source,name),path.join(folder,name));
   const pkg=JSON.parse(await fs.readFile(path.join(source,'package.json'),'utf8'));
-  pkg.version='0.2.3';
+  pkg.version='0.2.4';
   await fs.writeFile(path.join(folder,'package.json'),JSON.stringify(pkg));
-  // Use the pinned update channel of version 0.2.3.
+  // Use the pinned update channel of version 0.2.4.
   const u=require(path.join(folder,'updates.cjs'));
   let err;
   for(let i=0;i<6;i++)try{

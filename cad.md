@@ -6,7 +6,7 @@ Türkis steht für Chassis und ihren Einbauraum, Orange für bemaßte Magnetkont
 
 ## Geometriequellen
 
-1. **Maßdaten** liefern Platzhalter mit der bekannten Öffnung, dem Korbaußenmaß und der angegebenen Tiefe. 1.182 Datensätze enthalten alle drei Angaben. Für unvollständige Modelle werden nur die bekannten Maße verwendet. Bei einzelnen Katalogeinträgen ist nur die Gesamttiefe als konservativer Näherungswert bekannt.
+1. **Maßdaten** liefern Platzhalter mit der bekannten Öffnung, dem Korbaußenmaß und der angegebenen Tiefe. 1.192 Datensätze enthalten alle drei Angaben. Für unvollständige Modelle werden nur die bekannten Maße verwendet. Bei einzelnen Katalogeinträgen ist nur die Gesamttiefe als konservativer Näherungswert bekannt.
 2. **Profile aus Zeichnungen** verfeinern die Hülle, falls Magnetdurchmesser, Magnetdicke oder Flanschdicke nachgewiesen sind. Eine einzelne Magnetkontur definiert noch keine Magnetdicke. Der Korbübergang ist angenähert. Für Audison und Hertz beschreibt die angegebene Magnetdicke den Ferritring ohne Polplatten.
 3. **Hersteller-STEP** filtert die Chassis mit zugeordneter 3D-Datei. Dazu kommen zehn Herstellerteile unter **Zubehör**. Die acht freien Vorlagen haben Beispielmaße. Die generische Speakon-Buchse hat keine feste Herstellerzuordnung.
 4. **Lokales 3D-Modell** filtert Chassis mit bereits eingelesenen Oberflächen. Herstellerdateien und eigene Dateien sind am Status unterscheidbar.

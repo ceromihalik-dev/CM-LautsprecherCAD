@@ -1,4 +1,4 @@
-# CM LautsprecherCAD 0.2.4
+# CM LautsprecherCAD 0.2.5
 
 Deutschsprachige Planung von HiFi-, Kfz- und PA-Lautsprechern und Subwoofern. Die Anwendung läuft lokal und speichert das Projekt mit seinen Chassisdaten als `.cmls`.
 
@@ -8,7 +8,21 @@ Deutschsprachige Planung von HiFi-, Kfz- und PA-Lautsprechern und Subwoofern. Di
 
 ## Neuerungen
 
-* **Hilfe und Handbuch** öffnet sich mit F1. Die Suche kombiniert Begriffe und markiert Treffer in 18 Kapiteln. Die PDF-Ausgabe enthält alle Kapitel und ein anklickbares Inhaltsverzeichnis.
+* **Bauformen** bietet jetzt 21 Sonderformen mit Vorschauskizzen und Suche nach Bauart oder Chassis. „Mit Hauptchassis“ übernimmt den eigenen Tieftöner. Die übrigen Werte kommen aus der Vorlage.
+* **Drei Bodenport-Subwoofer** für 15 Zoll, wahlweise mit gerader oder geneigter Front sowie als Doppelbox. Die Simulation berücksichtigt den Rücksprung der Schallwand, die Kanalteilung und die Verdrängung.
+* **Gefaltetes 18-Zoll-Horn** mit RCF L18P300 nach den veröffentlichten Achenbach-Skizzen. Rückkammer, Hornweg und 16 Bretter mit Eckpunkten und Gehrungen sind im Entwurf enthalten.
+* **Vier PA-Bandpässe** für 1 × 12, 1 × 21, 2 × 18 und 2 × 21 Zoll. Die Rückkammern lassen sich durch den Wert 0 beim B-Innendurchmesser schließen.
+* **Drei trapezförmige PA-Topteile** für 10, 12 und 15 Zoll mit Beyma CD-11Fe am TD-194, zwei Reflexrohren, Weichenentwurf und Platine.
+* **Katalog und Fertigung** mit elf weiteren Herstellerprofilen, Kollisionsprüfung für Zubehör und STEP-Konturen, Montagezeichnungen, CSV-Tabellen, OpenSCAD und CM Nesting.
+* **F1 und PDF-Handbuch** mit vier neuen Kapiteln zu den PA-Entwürfen.
+
+Die PA-Vorlagen sind eigene, veränderbare Entwürfe. Der kostenpflichtige Jobst-Bauplan und seine DSP-Daten sind nicht enthalten. Beim Doppel-21-Zoll-Bandpass kommt der 21NLW9601 zum Einsatz. Die Simulationen sind Modellrechnungen. Gehrungen am Probestück kontrollieren und den Prototyp vor dem endgültigen Bau messen.
+
+[Beispielprojekte](examples) · [Bodenport](forms-floor.md) · [Gefaltetes Horn](forms-fold.md) · [PA-Bandpässe](forms-pabp.md) · [Trapez-Topteile](forms-top.md)
+
+## Bedienung
+
+* **Hilfe und Handbuch** öffnet sich mit F1. Die Suche kombiniert Begriffe und markiert Treffer in 22 Kapiteln. Die PDF-Ausgabe enthält alle Kapitel und ein anklickbares Inhaltsverzeichnis.
 * **Windows-Dialoge** für Updates und Beenden folgen dem hellen oder dunklen Design. Speichern und schließen, Verwerfen oder Abbrechen sind direkt wählbar. Bei einem Speicherfehler bleibt der Entwurf offen.
 * **Über CM LautsprecherCAD** ist über das Herzsymbol erreichbar. Dort findest du C. Mihaliks Entwicklerprofil, das GitHub-Projekt und den PayPal-Spendenlink.
 * **CAD innen → STEP im Projekt prüfen** ermittelt Einbautiefe, Flansch, Durchbruch und Befestigungslöcher aus den lokal verfügbaren STEP-Modellen. Nach deiner Prüfung gelten die übernommenen Maße für die Kollisionsprüfung, die Baupläne und die Fertigungsdaten. Du kannst einzelne Bohrungen abwählen und den Vorbohrdurchmesser einstellen.
@@ -38,7 +52,7 @@ Das Grundmodell berechnet geschlossene und Bassreflexgehäuse mit Thiele/Small-P
 
 Eine Weiche versorgt zwei bis vier Frequenzwege mit bis zu zehn identischen Chassis pro Gruppe und insgesamt höchstens zwölf Chassis je Box. Die Vorlage **Neu → 10 Chassis** enthält vier Bässe in 2 × 2, zwei Grundtöner, zwei Mitteltöner und zwei Hochtöner. Die erste Zahl steht für parallele Stränge, die zweite für die Chassis in Reihe pro Strang. Die Weiche wird für die daraus berechneten Gruppenlasten ausgelegt. Bei Doppelschwingspulen zuerst die wirksame Impedanz je Treiber bestimmen. Die [Platinendaten](crossover.md) beschreiben einen Prototyp. Jedes Chassis hat ein eigenes Lötaugenpaar. Die Platine verschaltet die Gruppen. Prüfe insbesondere Spulenmaße, Widerstand und Belastbarkeit.
 
-Die zehn Sonderformen sind eigenständige Entwürfe mit fester Bestückung. [Bandpässe](forms-bp.md) besitzen relative Pegelkurven. [Vier Hornvarianten und Transmissionline](forms-line.md) zeigen den Volumenstrom am Mund. [Offene Schallwand und H-Dipol](forms-open.md) modellieren die Auslöschung. Der asymmetrische W-Dipol hat einen Geometrieplan ohne Pegelprognose. Als Orientierung für die Auswahl diente [Lautsprechershop](https://www.lautsprechershop.de/hifi/aka_geh.htm).
+Die 21 Sonderformen haben eine vorgegebene Anzahl und Anordnung der Treiber. [Bandpässe](forms-bp.md) besitzen relative Pegelkurven. [Vier Hornvarianten und Transmissionline](forms-line.md) zeigen den Volumenstrom am Mund. [Offene Schallwand und H-Dipol](forms-open.md) modellieren die Auslöschung. Der asymmetrische W-Dipol hat einen Geometrieplan ohne Pegelprognose. Als Orientierung für die Auswahl diente [Lautsprechershop](https://www.lautsprechershop.de/hifi/aka_geh.htm).
 
 ## Einkauf und Fertigung
 
@@ -57,7 +71,7 @@ for file in test-*.cjs tests/update_test.cjs; do node "$file" || exit 1; done
 
 Die Browserprüfungen in `tests` verwenden Python Playwright mit Chromium. Optional lassen sich CHROME_BIN, CM_OUTPUT und CM_NESTING setzen. Für die zusätzliche Platinenprüfung dienen `node test-crossover.cjs --drc`, `node test-multi-filter.cjs --drc` und `node test-pcb-drivers.cjs --drc` mit KiCad CLI 10.
 
-Der [Buildablauf](.github/workflows/windows.yml) erstellt ein Windows-x64-Setup und prüft die Aktualisierung von 0.2.3 mit automatischem Neustart sowie Installation, Fensterstart und Deinstallation auf einem Windows-Runner. Bei einer Änderung von `release/version.txt` auf main veröffentlicht der Ablauf nach erfolgreichen Tests die stabile Version samt Prüfsummen. Ein manuell gestarteter Testlauf veröffentlicht nichts. Der Windows-Updater prüft Repository, Dateigröße und SHA-256 des GitHub-Artefakts. Die HTML-Datei hat keine Selbstaktualisierung.
+Der [Buildablauf](.github/workflows/windows.yml) erstellt ein Windows-x64-Setup und prüft die Aktualisierung von 0.2.4 mit automatischem Neustart sowie Installation, Fensterstart und Deinstallation auf einem Windows-Runner. Bei einer Änderung von `release/version.txt` auf main veröffentlicht der Ablauf nach erfolgreichen Tests die stabile Version samt Prüfsummen. Ein manuell gestarteter Testlauf veröffentlicht nichts. Der Windows-Updater prüft Repository, Dateigröße und SHA-256 des GitHub-Artefakts. Die HTML-Datei hat keine Selbstaktualisierung.
 
 ## Hilfe und Kontakt
 

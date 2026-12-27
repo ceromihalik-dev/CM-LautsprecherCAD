@@ -13,11 +13,12 @@ models=data('desktop/model-index.json')
 js+=const('modelData',models)
 pkg=data('desktop/package.json')
 links={'author':pkg['author']['url'],'project':pkg['homepage'],'donate':pkg['funding']['url'],'release':pkg['homepage']+'/releases/latest'}
+links.update(jobst='https://www.jobst-audioshop.de/de/jm-sub15k-v2-subwoofer-bauplan.html',fold='https://lsv-achenbach.de/plaene/plan_subhorn18.htm',pa='https://www.lautsprecher-technik.de/lautsprecher/lautsprecherbausaetze/pa-lautsprecher-104/',waveguide='https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-horn-TD194.pdf#page=1')
 js+=const('infoLinks',links)
 js+=const('stepSource',adapt(ocjs.decode())+'\n'+read('step-worker.cjs'))
 js+=const('stepWasm',base64.b64encode(gzip.compress(wasm,mtime=0)).decode())
 js+=const('stepLegal',read('STEP.txt')+'\n'+read('OCCT_LGPL_EXCEPTION.txt')+'\n'+lgpl.decode()+'\n'+oclgpl.decode())
-js+='\n'.join(read(f+'.js') for f in ('icons','wiring','ports','machining','acoustic','accessories','fittings-art','fitting-snap','accessory-ui','layout','buy','cad-mesh','step-fit','model-import','model-manager','driver-cad','cad-ui','forms-bp','forms-line','forms-open','forms','forms-ui','chambers','assembly','library-ui','drawing','crossover','measured','multi-filter','multi','multi-ui','measure-ui','exports','report','packages','interface','guide-data','handbook','mount-ui','app'))
+js+='\n'.join(read(f+'.js') for f in ('icons','wiring','ports','machining','acoustic','accessories','fittings-art','fitting-snap','accessory-ui','layout','buy','cad-mesh','step-fit','model-import','model-manager','driver-cad','cad-ui','forms-bp','forms-line','forms-open','forms-fold','forms-floor','forms-pabp','forms-top','forms','pa-mount','forms-ui','chambers','assembly','library-ui','drawing','crossover','measured','multi-filter','multi','multi-ui','measure-ui','exports','report','packages','interface','guide-data','handbook','mount-ui','app'))
 assert '</script' not in js.lower()
 fonts=''
 for family,file,weight in [('DM','DMSans_400Regular',400),('DM','DMSans_700Bold',700),('Mono','DMMono_400Regular',400)]:

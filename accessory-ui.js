@@ -8,7 +8,7 @@ function snapTools(f){
  note('Fangbereich 10 Bildpunkte. Alt hält die Position frei. Eingetippte Maße bleiben exakt.'+(p.form?' Gleiche Platten werden gemeinsam bearbeitet.':''))+'</section>';
 }
 function oppositeTools(f,a){
- const target=panelsToEdit().find(g=>g.id===FittingSnap.pair[f?.id]);if(!target||!a)return '';
+ const target=panelsToEdit().find(g=>g.id===(f?.mate||FittingSnap.pair[f?.id]));if(!target||!a)return '';
  const near=FittingSnap.candidates(f,p.accessories,partSel);
  const exists=near.some(v=>Math.abs(v.x-a.x)<.001&&Math.abs(v.y-a.y)<.001);
  return button('partCopy','','Gegenüber kopieren · '+target.name,'normal full btns','Gesondertes Gegenstück anlegen',exists)+
@@ -78,7 +78,7 @@ function partPanelSVG(f,plain=false){
  const w=f.w,h=f.h;
  if(!(w>0&&h>0))return '';
  const unit=Math.max(w,h)/420;
- return '<svg id="'+(plain?'partPrint':'partCanvas')+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" style="touch-action:none"><rect width="'+w+'" height="'+h+'" fill="'+(plain?'white':'#c89768')+'" stroke="#925f38" stroke-width="'+unit+'"/>'+
+ return '<svg id="'+(plain?'partPrint':'partCanvas')+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" style="touch-action:none">'+(f.outline?'<polygon points="'+f.outline.join(' ')+'"':'<rect width="'+w+'" height="'+h+'"')+' fill="'+(plain?'white':'#c89768')+'" stroke="#925f38" stroke-width="'+unit+'"/>'+
  (!p.form&&['front','back','left','right'].includes(f.id)?(r.partitions||[]).map(v=>'<rect width="'+w+'" height="'+p.t+'" y="'+v.y+'" fill="#694420" opacity=".38"/>').join(''):'')+
  (f.holes||[]).map(v=>v.mount?fitArt(v,plain):v.shape==='rect'||v.shape==='poly'?'<polygon points="'+Ports.outline(v).join(' ')+'" stroke="#825634" fill="'+(plain?'#e4edf0':'#242b32')+'" stroke-width="'+unit+'"/>':'<circle cx="'+v.x+'" cy="'+v.y+'" r="'+v.d/2+'" stroke="#825634" fill="'+(plain?'#e4edf0':'#242b32')+'" stroke-width="'+unit+'"/>').join('')+
  (p.accessories||[]).map((a,i)=>a.face===f.id?'<g data-placed="'+i+'">'+fittingArt(a,i===partSel&&!plain,plain)+'<rect x="'+(a.x-a.outerW/2)+'" y="'+(a.y-a.outerH/2)+'" width="'+a.outerW+'" height="'+a.outerH+'" fill="transparent"/></g>':'').join('')+
@@ -86,7 +86,7 @@ function partPanelSVG(f,plain=false){
 }
 function accessoryCenter(){
  const f=faceToEdit();if(!f)return '<div class="page">'+note('Bitte zuerst die Außenmaße korrigieren.')+'</div>';
- const orient=p.form?'Maße ab linker oberer Ecke der einzelnen Platte. Bei gleicher Stückliste werden alle Exemplare der Platte gleich bearbeitet.':
+ const orient=f.paFace?PAMount.view(f):p.form?'Maße ab linker oberer Ecke der einzelnen Platte. Bei gleicher Stückliste werden alle Exemplare der Platte gleich bearbeitet.':
  ({left:'Außenansicht · Front rechts',right:'Außenansicht · Front links',top:'Von oben · Frontkante bei Y = 0',bottom:'Von innen · Frontkante bei Y = 0',back:'Außenansicht von hinten',front:'Außenansicht von vorn'}[f.id]||'');
  return '<div class="page fittingPage"><div class="bigtitle"><h2>'+esc(f.name)+' · '+fmt(f.w,2)+' × '+fmt(f.h,2)+' mm</h2>'+button('export','download','Ausgabe','normal small')+'</div>'+
  '<div class="faceTabs">'+panelsToEdit().map(g=>button('partFace:'+g.id,'',g.name+(g.qty>1?' ×'+g.qty:''),'normal small '+(f.id===g.id?'on':''))).join('')+'</div>'+
@@ -166,7 +166,7 @@ function accessoryAction(op,key){
  if(op==='partPick')choosePart(+key);
  if(!a)return;
  if(op==='partCopy'){
-  const dst=panelsToEdit().find(g=>g.id===FittingSnap.pair[a.face]);
+  const dst=panelsToEdit().find(g=>g.id===(f?.mate||FittingSnap.pair[a.face]));
   const pos=FittingSnap.project(a,dst);if(!pos)return;
   if(p.accessories.length>=40)return notify('Maximal 40 Zubehörpositionen je Projekt.');
   if(p.accessories.some(v=>v.face===dst.id&&Math.hypot(v.x-pos.x,v.y-pos.y)<.001))return notify('An der Gegenposition ist bereits ein Teil montiert.');
@@ -191,5 +191,6 @@ function accessorySheets(){
  return html;
 }
 function shapeOrientation(f){
+ if(f.paFace)return PAMount.view(f);
  return fmt(f.w,2)+' × '+fmt(f.h,2)+' mm. X und Y ab links oben. '+(p.form?'Plattenansicht laut Einzelzeichnung.':'Bei Seiten links liegt die Front rechts, bei Seiten rechts links. Bei Boden und Deckel ist Y = 0 vorn. Front und Rückwand von außen.');
 }

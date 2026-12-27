@@ -19,7 +19,7 @@ function zipFiles(files){
 }
 const cleanName=()=>p.title.replace(/[^\p{L}\p{N}._-]+/gu,'-').replace(/^[.-]+|[.-]+$/g,'').slice(0,68)||'Lautsprecher';
 const projectDoc=()=>JSON.stringify({
- format:(p.portShape&&p.portShape!=='circle'||Box.groups(p).some(g=>g.driver.mount)||p.accessories?.some(a=>a.mount))?'CM-LautsprecherCAD-4':(p.multi||p.form||p.accessories||p.tweetCount||p.extra?.some(q=>q.wire)||(!['Parallel','Reihe','2 × 2'].includes(p.wire))||p.count>8||p.extra?.some(g=>g.qty>8))?'CM-LautsprecherCAD-3':'CM-LautsprecherCAD-2',version:VERSION,project:p},null,2);
+ format:(globalThis.Forms?.drivers?.[p.form?.id]||p.portShape&&p.portShape!=='circle'||Box.groups(p).some(g=>g.driver.mount)||p.accessories?.some(a=>a.mount))?'CM-LautsprecherCAD-4':(p.multi||p.form||p.accessories||p.tweetCount||p.extra?.some(q=>q.wire)||(!['Parallel','Reihe','2 × 2'].includes(p.wire))||p.count>8||p.extra?.some(g=>g.qty>8))?'CM-LautsprecherCAD-3':'CM-LautsprecherCAD-2',version:VERSION,project:p},null,2);
 async function saveData(name,data){
  const bytes=typeof data==='string'?utf8.encode(data):data;
  if(appApi)return appApi.save(name,bytes);

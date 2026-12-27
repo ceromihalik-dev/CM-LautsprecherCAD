@@ -13,7 +13,19 @@ with sync_playwright() as pw:
  def save(a,f):
   with p.expect_download() as dl:click(a)
   dl.value.save_as(out/f)
- for k in ['bp4','bp6','tl','horn','hornexp','horncone','horn2','open','dipole','wdipole']:
+ click('shapes')
+ for query,n in [('Jobst',2),('JM-Sub15K',2),('Achenbach',1),('TD-194',3)]:
+  p.fill('#shapeSearch',query)
+  assert p.locator('.shapeTile:visible').count()==n
+ p.fill('#shapeSearch','L18P300')
+ assert p.locator('.shapeTile:visible').count()==1
+ p.fill('#shapeSearch','keinSuchtreffer')
+ assert p.locator('#noShape').is_visible()
+ p.fill('#shapeSearch','')
+ assert p.locator('.shapeTile:visible').count()==21
+ p.screenshot(path=out/'Bauformen.png')
+ click('close')
+ for k in ['bp4','bp6','tl','horn','hornexp','horncone','horn2','open','dipole','wdipole','floor15','floor215','slant15','fold18','pa12','pa21','pa218','pa221','top10','top12','top15']:
   click('shapes');click('shape:'+k)
   if p.locator('dialog[open]').count():click('discard')
   assert not errors,errors[:3]
@@ -38,13 +50,27 @@ with sync_playwright() as pw:
    if segments:
     assert 'Gehaeuse/Hornschnitt.svg' in z.namelist()
     assert len(z.read('Gehaeuse/Hornwangen.csv').splitlines())==p.evaluate('r.hornTable.length')
+  if k.startswith('top'):
+   assert 'Gehaeuse/Gehrungen.csv' in z.namelist()
+   click('weiche')
+   assert p.locator('h2:visible').filter(has_text='Passive Zweiwegeweiche').count()
+   freq=p.locator('[data-key=freq]')
+   for hz in [1250,1800,2000]:
+    freq.fill(str(hz));freq.press('Enter')
+    assert p.evaluate('p.freq')==(2000 if hz<1500 else hz)
+    assert not p.evaluate('r.errors')
+   click('pcb')
+   assert p.locator('h2:visible').filter(has_text='Leiterplatte').count()
+   assert p.evaluate('x.board.includes("<svg")')
+  if k=='fold18':assert all('Gehaeuse/'+a+'.csv' in z.namelist() for a in ('Faltbretter','Brettecken'))
   click('sim')
   if k!='wdipole':assert p.locator('svg.mwgraph').count()
   click('plans')
   p.evaluate("()=>{document.getElementById('paper').innerHTML=paperReport(p,r,x)}")
   p.emulate_media(media='print')
   heights=p.evaluate("""[...document.querySelectorAll('.sh-pg')].map(e=>e.getBoundingClientRect().height/3.77953)""")
-  if segments:assert len(heights)==4 and max(heights)<297
+  if segments:assert len(heights)==4
+  assert heights and max(heights)<297
   print(k,len(nest['files']),[round(v) for v in heights],p.evaluate('r.curveLabel'),errors[:1])
   p.pdf(path=out/(k+'.pdf'),format='A4',print_background=True,prefer_css_page_size=True)
   p.emulate_media(media='screen')
@@ -62,4 +88,4 @@ with sync_playwright() as pw:
    assert check==[len(nest['files']),p.evaluate('r.panels.reduce((s,q)=>s+q.qty,0)*p.boxes'),[]]
    n.close()
  assert not errors,errors[:2]
- print('PASS 10 Sonderbauformen')
+ print('PASS 21 Sonderbauformen')

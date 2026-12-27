@@ -472,6 +472,18 @@ for (kante = trennboeden)
       else accessoryLists(p,solved.panels,result);
       result['Plattensatz.scad']=flatScad(p,solved.panels);
     }else result['Gehaeuse.scad']=solved.scad;
+    if(solved.foldTable){
+      result['Faltbretter.csv']=csv(solved.foldTable);
+      if(solved.foldCorners)result['Brettecken.csv']=csv(solved.foldCorners);
+      result['Hornschnitt.svg']=solved.svg;
+    }
+    if(solved.floorTable)result['Bodenport.csv']=csv(solved.floorTable);
+    if(solved.topTable)result['Gehrungen.csv']=csv(solved.topTable);
+    if(solved.ports)result['Reflexrohre.csv']=csv([['Bezeichnung','Innen mm','Außen mm','Länge mm','Boxen'],...solved.ports.map(c=>[c.label,c.d,c.outer,c.L,p.boxes])]);
+    if(globalThis.Forms.drivers?.[p.form.id]){
+      result['Gehäuseschnitt.svg']=solved.svg;
+      if(solved.top&&!p.accessories?.length&&!p.bass.mount)result['Gehaeuse.scad']=solved.scad;
+    }
     if(solved.hornTable){
       result['Hornwangen.csv']=csv(solved.hornTable);
       result['Hornschnitt.svg']=solved.svg;

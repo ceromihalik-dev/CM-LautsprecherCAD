@@ -1,15 +1,15 @@
-# CM LautsprecherCAD 0.2.4 · Prüfung vom 27.12.2026
+# CM LautsprecherCAD 0.2.5 · Prüfung vom 27.12.2026
 
 Die automatisierten Tests prüfen Rechenwege und Dateiformate. Die Beispiele sind ungemessene Entwürfe. Der jeweilige Windows-Lauf und die Veröffentlichung sind im [Buildprotokoll](https://github.com/ceromihalik-dev/CM-LautsprecherCAD/actions) getrennt ausgewiesen.
 
 | Bereich | Lokale Prüfung |
 | --- | --- |
-| Chassis | 1.304 Profile, 66 Marken. CSV-Rückimport und Unterscheidung von Datenblatt, Test, Archiv und eigener Eingabe. |
-| Gehäuse | 6.006 Läufe mit 1.001 geeigneten Bassprofilen. 48.048 Vergleiche von Pegel und Gruppenlaufzeit. Größenautomatik, Grenzen, leere Projekte, Altdaten, gemischte Bestückung. |
+| Chassis | 1.315 Profile, 66 Marken. CSV-Rückimport und Unterscheidung von Datenblatt, Test, Archiv und eigener Eingabe. |
+| Gehäuse | 6.066 Läufe mit 1.011 geeigneten Bassprofilen. 48.528 Vergleiche von Pegel und Gruppenlaufzeit. Größenautomatik, Grenzen, leere Projekte, Altdaten, gemischte Bestückung. |
 | Weichen | Zwei-, Drei- und Vierwegeschaltungen beider Ordnungen. 640 Zweigpegel für zwei Wege, 1.694 Filterpegel und 96 unabhängige komplexe Netzlösungen für drei und vier Wege. KiCad-DRC der sechs Layoutvarianten ohne gemeldete Regelverstöße oder offene Netze. |
 | Simulation | 23.072 Mehrwegepunkte, Polung, Last, Laufweg, Messdaten, Phasenverlauf, ungültige Messreihen und Sitzungswechsel. |
 | Reihenfolge | 30 Kammerfolgen jeweils mit und ohne Reflexrohr. Volumen, elektrische Zuordnung, Rücklesen und Schnittgeometrie. |
-| Sonderformen | Bandpässe, vier Hornvarianten, Transmissionline und drei Dipolvarianten. Alle zehn als Projekt an CM Nesting 0.9.10 übergeben. W-Dipol nur geometrisch. |
+| Sonderformen | Bandpässe, vier Hornvarianten, Transmissionline und drei Dipolvarianten. Diese zehn und elf PA-Vorlagen als Projekt an CM Nesting 0.9.10 übergeben. W-Dipol nur geometrisch. |
 | Zubehör | Acht freie Vorlagen und zehn Neutrik-Artikel, sechs Außenflächen im Grundmodell, Innenkonturen und Kollisionen. DXF, STL, SVG, OpenSCAD und echte Nesting-Importe. UI-Test mit Mausbewegung, Verschieben, Drehen, Löschen, Rückgängig und Kollision. |
 | Fang | Einrasten und Alt-Taste mit Mausbewegungen in Chromium. Kopie, Rückgängig, Neuausrichtung auf anderer Seite, Dezimalwerte und Erhalt der Neutrik-Zuordnung beim Speichern. |
 | Platinen | 448 Kombinationen mit eigenen Ausgängen. 18 KiCad-DRC-Fälle ohne Regelverletzung oder unverbundene Netze. 21 Druckvarianten kontrolliert. |
@@ -19,6 +19,16 @@ Die automatisierten Tests prüfen Rechenwege und Dateiformate. Die Beispiele sin
 | CAD innen | 32 Blickwinkel, sechs Montageflächen, Profile und Hüllkörper. Binäre und ASCII-STL, sechs Achsrichtungen, fehlerhafte Netze, Zuordnung und erneutes Laden im Browser, Entfernen und Abgrenzung zum CAD-Export geprüft. |
 | JBL GT² | Die drei verfügbaren Originaldatenblätter, alternative Schreibweisen, Bassberechnung, Eingabeprüfung und Schutz des Zuschnitts bei fehlendem Außenmaß. |
 | Desktop | Electron unter Linux mit Vorladeskript, freigegebenen und gesperrten URLs, Projekt-, Nesting-, ZIP- und PDF-Ausgabe. Lokale Updateprüfungen mit nachgebildeten GitHub-Antworten, Abbruch, falschem Hash, Datenverlustschutz und Neustartauftrag. |
+
+## Neue Prüfungen in 0.2.5
+
+* **Oberfläche** in Chromium. Suche nach Alias und Treibermodell, alle 21 Sonderformen als Projekt gespeichert, geändert und erneut geöffnet. Simulationen, A4-Seiten und Werkstattarchive geprüft. Alle 21 Projekte in CM Nesting 0.9.10 mit passender Stückzahl und ohne Importwarnungen geladen.
+* **Bodenport** mit 96 Varianten und 792 Pegelvergleichen. Rohlinge, Neigung und Freiräume geprüft.
+* **Falthorn** mit 16 Platten, Kammer und Faltung, 421 Frequenzpunkten, Ausschnitt und Koordinatenexport. F1 ergibt 443,56 mm. Der Quersteg besteht aus zwei Einzelteilen.
+* **PA-Bandpässe** mit 72 Abstimmungen und 792 Pegelvergleichen. Rohröffnungen, geschlossene B-Kammern und DXF geprüft.
+* **Topteile** mit 111 Geometrie- und Simulationsvarianten sowie 153 abgewiesenen Eingaben. Drei geschlossene OpenSCAD-Körper und Kontrolle des Holzvolumens. Trennfrequenzen unter 1.500 Hz im Editor abgefangen. Schaltplan, Platine und Werkstattdaten je Größe geprüft.
+* **Zubehör** an den elf PA-Gehäusen mit 49 freien Positionen, 106 Sperren, 15 Gegenstücken, elf Exporten mit synthetischer STEP-Flanschgeometrie und 33 ungültigen Gehäusemaßen.
+* **Handbuch** in heller und dunkler Oberfläche mit Stichwortsuche, 22 Kapiteln und 24 A4-Seiten. Alle Kapitel enden oberhalb der Fußzeile.
 
 ## Neue Prüfungen in 0.2.4
 

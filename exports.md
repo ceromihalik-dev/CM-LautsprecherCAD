@@ -64,3 +64,16 @@ Die 3D-Modelle zeigen die Gehäuseplatten samt Durchbrüchen. Die aktivierten ST
 Die sechs Projekte ließen sich in CM Nesting 0.9.10 ohne Importwarnungen öffnen. Stückzahlen, Konturen und Bohrungen stimmten. Vier Standardmodelle wurden zusätzlich in OpenSCAD gerendert. Die direkten STL-Dateien und die vier gerenderten Modelle hatten laut trimesh geschlossene Oberflächen, konsistente Orientierung und korrekte Außenmaße. Die Prüfungen umfassen keine physische Fräsprobe.
 
 Für einen weiteren Importtest wurde jedes der 51 zugeordneten Herstellermodelle als Einzelteil an einer 18 mm starken Prüfplatte ausgewertet. Daraus entstanden 27 runde und 24 polygonale Öffnungen sowie 234 erkannte Befestigungsbohrungen. Bei runden Durchbrüchen hatte ein größeres Ausschnittmaß aus dem Katalog Vorrang. CM Nesting las alle 51 Prüfprojekte mit den erwarteten Kontur- und Bohrungszahlen ein. Insgesamt prüfte ezdxf in beiden Testreihen 230 DXF-Quellen ohne Fehler oder Reparatur. Die Übereinstimmung der Dateiinhalte sagt noch nichts über die Passung am echten Bauteil aus.
+
+## Zusätzliche Werkstattdaten für die PA-Entwürfe
+
+Jede PA-Vorlage liefert eine bemaßte Ansicht in **Gehäuseschnitt.svg**. CM Nesting erhält die Rohlinge und Durchbrüche. Gehrungen in der Plattendicke bleiben ein zweiter Arbeitsgang.
+
+| Bauform | Dateien im Ordner Gehaeuse | Verwendung |
+| --- | --- | --- |
+| Bodenport | Bodenport.csv | Schlitzmaße, Neigung und Position auf dem flachen Schallwandrohling |
+| Falthorn | Faltbretter.csv, Brettecken.csv, Hornschnitt.svg | Bezugskanten, Endwinkel und Einbaulage |
+| PA-Bandpass | Reflexrohre.csv | Innen- und Außendurchmesser sowie Rohrlänge |
+| PA-Topteil | Gehrungen.csv, Reflexrohre.csv | Außen- und Innenkanten, Versatz und Rohre |
+
+Bei einer Doppelbox bezeichnet die Stückzahl im Projekt die Zahl der ganzen Gehäuse. Beim Topteil enthält die Vorlage zwei Gehäuse. Flache Platten, DXF und Mengen für das Paar sind im Nesting-Projekt bereits berücksichtigt. Der Ordner **Weiche** enthält die elektrischen Entwürfe. Die Stückliste schließt die Hochtonhörner separat ein.

@@ -1025,5 +1025,90 @@
     "ohm": 4,
     "url": "https://www.cieri.net/Documenti/JBL/Documenti%20tecnici/Cataloghi/JBL%20-%20Catalogo%20Car%20Stereo%201999-2000%20%28Italiano%29.pdf#page=23",
     "format": "JBL-Katalog · Montagewerte, S. 23"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "15SW100",
+    "ohm": 4,
+    "url": "https://www.bcspeakers.com/en/products/lf-driver/15/4/15SW100",
+    "format": "Herstellermaße",
+    "outer": 393,
+    "flange": 16
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "15SW100",
+    "ohm": 8,
+    "url": "https://www.bcspeakers.com/en/products/lf-driver/15/8/15SW100",
+    "format": "Herstellermaße",
+    "outer": 393,
+    "flange": 16
+  },
+  {
+    "brand": "18Sound",
+    "model": "12LW1400",
+    "ohm": 8,
+    "url": "https://www.eighteensound.it/en/products/lf-driver/12-0/8/12LW1400",
+    "format": "Herstellermaße",
+    "outer": 315,
+    "flange": 17
+  },
+  {
+    "brand": "18Sound",
+    "model": "18NLW9601",
+    "ohm": 8,
+    "url": "https://www.eighteensound.it/en/products/lf-driver/18-0/8/18NLW9601",
+    "format": "Herstellermaße",
+    "outer": 462,
+    "flange": 26
+  },
+  {
+    "brand": "18Sound",
+    "model": "21LW1400",
+    "ohm": 8,
+    "url": "https://www.eighteensound.it/en/products/lf-driver/21-0/8/21LW1400",
+    "format": "Herstellermaße",
+    "outer": 545,
+    "flange": 14
+  },
+  {
+    "brand": "18Sound",
+    "model": "21NLW9601",
+    "ohm": 8,
+    "url": "https://www.eighteensound.it/en/products/lf-driver/21-0/8/21NLW9601",
+    "format": "Herstellermaße",
+    "outer": 545,
+    "flange": 18
+  },
+  {
+    "brand": "Beyma",
+    "model": "10CMV2",
+    "ohm": 8,
+    "format": "Maßzeichnung",
+    "url": "https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-low-mid-frequency-10CMV2.pdf#page=2",
+    "outer": 258
+  },
+  {
+    "brand": "Beyma",
+    "model": "12CMV2",
+    "ohm": 8,
+    "format": "Maßzeichnung",
+    "url": "https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-low-mid-frequency-12CMV2.pdf#page=2",
+    "outer": 310
+  },
+  {
+    "brand": "Beyma",
+    "model": "15CMV2",
+    "ohm": 8,
+    "format": "Maßzeichnung",
+    "url": "https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-low-mid-frequency-15CMV2.pdf#page=2",
+    "outer": 385
+  },
+  {
+    "brand": "Beyma",
+    "model": "CD-11Fe",
+    "ohm": 8,
+    "url": "https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-horn-TD194.pdf#page=1",
+    "format": "Horn TD-194"
   }
 ]

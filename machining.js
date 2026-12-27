@@ -103,9 +103,9 @@ globalThis.Machining=(()=>{
   for(const [index,q] of r.panels.entries()){
    const items=(q.holes||[]).map((c,i)=>{
     const e=!p.form&&index===0?r.entries?.[i]:null;
-    const mount=e?.mount||(p.form&&!/^Reflexrohr/.test(c.label)&&c.d===p.bass?.cut?p.bass?.mount:null);
+    const mount=e?.mount||(p.form&&(!r.paObstacles||q.name==='Treiberwand')&&(!r.top||c.kind==='driver')&&!/^Reflexrohr/.test(c.label)&&c.d===p.bass?.cut?p.bass?.mount:null);
     if(mount)c.mount=mount;
-    return {...c,...e,mount,kind:e?.kind==='br'?'br':'driver'};
+    return {...c,...e,mount,kind:e?.kind==='br'||c.kind==='br'||r.paObstacles&&index===0?'br':'driver'};
    }).concat((q.accessories||[]).map(v=>({...v,kind:'part'})));
    if(!items.some(c=>c.mount||c.kind==='br'&&c.shape&&c.shape!=='circle'))continue;
    q.machining=items.flatMap((c,j)=>cuts(c,c.kind,(c.kind==='part'?'Z':'D')+(j+1)));

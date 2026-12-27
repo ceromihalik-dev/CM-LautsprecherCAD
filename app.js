@@ -64,7 +64,7 @@ function head(){
  refresh('nav',button('new','new','Neu')+button('open','folder','Öffnen')+button('save','save','Speichern','','Projekt speichern · Strg+S')+
  '<span class="sep"></span>'+button('updates','rotate',autoState?.phase==='download'?autoState.progress+' %':'Updates')+
  ib('theme',document.documentElement.classList.contains('light')?'moon':'sun','Design wechseln')+ib('help','help','Hilfe und Handbuch · F1')+ib('about','heart','Entwickler und Spenden')+button('export','download','Exportieren','export'));
- refresh('ribbon',(p.form?[['model','box','Schnittmodell'],['sim','wave','Simulation'],['plans','layers','Bauplan']]:[['model','box','3D-Modell'],['inside','box','CAD innen'],['front','ruler','Schallwand'],['sim','wave','Simulation'],['weiche','cross','Frequenzweiche'],['pcb','chip','Platine'],['plans','layers','Bauplan']]).map(([key,i,t])=>button(key,i,t,tab===key?'on':'')).join('')+
+ refresh('ribbon',(p.form?[['model','box','Schnittmodell'],['sim','wave','Simulation'],...(p.tweet?[['weiche','cross','Frequenzweiche'],['pcb','chip','Platine']]:[]),['plans','layers','Bauplan']]:[['model','box','3D-Modell'],['inside','box','CAD innen'],['front','ruler','Schallwand'],['sim','wave','Simulation'],['weiche','cross','Frequenzweiche'],['pcb','chip','Platine'],['plans','layers','Bauplan']]).map(([key,i,t])=>button(key,i,t,tab===key?'on':'')).join('')+
  '<span class="sep"></span>'+button('accessory','layers','Zubehör',tab==='accessory'?'on':'')+button('shapes','layers','Bauformen')+button('catalog','library','Chassis')+button('nest','nest','CM Nesting')+
  '<div class="spacer"></div>'+button('undo','undo','','icon','Rückgängig · Strg+Z',!historyStack.length)+button('redo','undo','','icon flip','Wiederholen · Strg+Y',!redoStack.length));
 }
@@ -129,7 +129,7 @@ function graph(mode='bass',mini=false){
 function center(){
  if(tab==='inside')return insidePage();
  if(tab==='accessory')return accessoryCenter();
- if(p.form)return shapeCenter();
+ if(p.form&&!(p.tweet&&['weiche','pcb'].includes(tab)))return shapeCenter();
  if(isMW()&&['sim','weiche','pcb'].includes(tab))return multiPage();
  if(tab==='front'||tab==='model')return '<div id="scene"><div class="band"><div class="mode">'+button('model','box','3D',!view.front?'on':'')+button('front','ruler','Front',view.front?'on':'')+button('split','layers','Zerlegt',view.explode&&!view.front?'on':'')+'</div><div class="tools">'+ib('dims','ruler','Maße einblenden',view.dims)+ib('fit','fit','Ansicht einpassen')+'</div></div>'+
  '<div id="model" class="'+(view.front?'flat':'')+'"></div><div class="scene-foot"><span>'+icon('mouse')+(view.front?'Kreise verschieben':'Ziehen zum Drehen · Mausrad zum Zoomen')+'</span><div class="zoom">'+ib('minus','minus','Verkleinern')+'<span id="zoomVal">'+fmt(100*view.zoom,0)+' %</span>'+ib('plus','add','Vergrößern')+'</div></div></div>'+
@@ -304,7 +304,7 @@ function targetDialog(){
  $('targetVol').oninput();
 }
 function newDialog(){
- show('Neues Projekt',button('shapes','layers','Weitere Bauformen · Horn, Transmissionline, Bandpass, Dipol','normal full')+note('Wähle einen bearbeitbaren Startentwurf. Die Vorlagen dienen zur Planung und sind nicht akustisch eingemessen.')+
+ show('Neues Projekt',button('shapes','layers','Bauformen · PA, Basshorn, Bandpass, Dipol und mehr','normal full')+note('Wähle einen bearbeitbaren Startentwurf. Die Vorlagen dienen zur Planung und sind nicht akustisch eingemessen.')+
  [...Box.modes,'3 Wege','4 Wege','10 Chassis'].map((k,i)=>{const a=i===6?tenPreset():i>=4?multiPreset(i-1):preset(k);return rowItem('preset:'+i,'speaker',k+' · '+a.title,a.bass.brand+' '+a.bass.model+' · '+a.type+' · '+a.w+' × '+a.h+' × '+a.d+' mm');}).join(''));
 }
 function replaceProject(v){
@@ -439,6 +439,7 @@ document.addEventListener('change',e=>{
     el.value=p[k];notify('Zulässiger Bereich '+a+' bis '+b+(['count','boxes'].includes(k)?' in ganzen Zahlen.':'.'));return;
   }
  }
+ if(p.form&&p.tweet&&k==='freq'&&v<1500){el.value=p.freq;notify('CD-11Fe ab 1.500 Hz mit mindestens 12 dB/Okt. einsetzen.');return;}
  if(k==='count'){try{manageGroup('count','lf',v);}catch(e){el.value=p.count;notify(e.message);}return;}
  if(k==='portShape'||Object.hasOwn(Ports.bounds,k)){
   try{changed(()=>k==='portShape'?Ports.setShape(p,v):Ports.setSize(p,k,v));}
