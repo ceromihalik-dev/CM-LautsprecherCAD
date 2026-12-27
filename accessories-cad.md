@@ -2,6 +2,14 @@
 
 Die Zeichnungen enthalten die tatsächlichen Durchbrüche für Griffschalen, Anschlussterminals und weitere Einbauten. Die Außenmaße der Flansche dienen der Platzkontrolle. Für die Fräskontur gelten die Ausschnittmaße. Alle Maße in mm.
 
+## Fang und gegenüberliegende Griffe
+
+Rechts unter **Zubehör → Fang** zwischen **Aus**, **Mitte**, **Gegenüber** und **Mitte, Flucht und Gegenüber** wählen. Beim Ziehen von der Palette oder beim Verschieben erscheinen Hilfslinien im Fangbereich von zehn Bildpunkten. Alt übergeht den Fang. Zahleneingaben bleiben frei. Die Einstellung gilt auf diesem Gerät auch beim nächsten Start.
+
+**Zentrieren** setzt beide Achsen exakt auf die Plattenmitte. **Gegenüber kopieren** legt ein unabhängiges Teil auf der Gegenfläche an. Für bereits vorhandene Teile über **Gegenüber ausrichten** das gewünschte Gegenstück auswählen. Bei Änderungen eines Griffs oder der Gehäusetiefe die Ausrichtung erneut prüfen.
+
+Bei einer 343 mm breiten Seitenplatte wird aus X = 121,5 mm links auf der rechten Platte X = 221,5 mm. Y bleibt gleich. Diese Spiegelung gilt auch zwischen Front und Rückwand. Boden und Deckel haben dieselbe Achsausrichtung. Bei Sonderbauformen mit identischen Platten gilt die Bearbeitung automatisch für alle Exemplare der Platte. Dort entfällt die Kopiertaste.
+
 ## Platten richtig ausrichten
 
 Markiere die Ober- und Vorderkanten, bevor du die Platten umdrehst oder zusammenbaust. Die Koordinaten beziehen sich auf die einzelne Platte vor der Montage und vor der Drehung in CM Nesting.
@@ -14,7 +22,7 @@ Markiere die Ober- und Vorderkanten, bevor du die Platten umdrehst oder zusammen
 | Rechte Seite | Vorderkante | oben |
 | Boden und Deckel | linke Gehäuseseite | Vorderkante |
 
-Bei den sieben Sonderbauformen gelten die lokalen Achsen der jeweiligen Plattenzeichnung. Eine identische Platte mit mehreren Exemplaren erhält denselben Durchbruch auf jedem Exemplar. Vor dem Fräsen die Lage an beiden Seiten prüfen.
+Bei den zehn Sonderbauformen gelten die lokalen Achsen der jeweiligen Plattenzeichnung. Eine identische Platte mit mehreren Exemplaren erhält denselben Durchbruch auf jedem Exemplar. Vor dem Fräsen die Lage an beiden Seiten prüfen.
 
 ## Ausgabedateien
 
@@ -28,4 +36,4 @@ Vor der Fertigung die Öffnungen am Originalteil prüfen und an Restmaterial tes
 
 ## Prüfung im Quellprojekt
 
-`node test-accessory-cad.cjs` prüft die Öffnungen an allen sechs Außenplatten, Gehäuse mit Trennböden und alle sieben Sonderbauformen. Der Test kontrolliert zusätzlich den geschlossenen Kantenverlauf und das Materialvolumen der beiden montierten STL-Modelle. Ein optionaler Zielordner als Argument schreibt die erzeugten Dateien zur Kontrolle.
+`node test-accessory-cad.cjs` prüft die Öffnungen an allen sechs Außenplatten, Gehäuse mit Trennböden und alle zehn Sonderbauformen. Der Test kontrolliert zusätzlich den geschlossenen Kantenverlauf und das Materialvolumen der beiden montierten STL-Modelle. Ein optionaler Zielordner als Argument schreibt die erzeugten Dateien zur Kontrolle.

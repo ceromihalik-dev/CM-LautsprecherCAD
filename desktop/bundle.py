@@ -14,7 +14,7 @@ src = Path(__file__).resolve().parent
 VERSION = json.loads((src / 'package.json').read_text(encoding='utf-8'))['version']
 ELECTRON = '45.8.2'
 ELECTRON_SHA = '995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3'
-APP_FILES = ('main.cjs', 'preload.cjs', 'updates.cjs', 'updates-ui.cjs',
+APP_FILES = ('main.cjs', 'models.cjs', 'model-index.json', 'preload.cjs', 'updates.cjs', 'updates-ui.cjs',
              'channel.json', 'sources.json', 'language.cjs', 'native.json', 'speaker.ico', 'package.json')
 
 

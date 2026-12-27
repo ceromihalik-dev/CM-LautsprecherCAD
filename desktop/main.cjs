@@ -32,6 +32,7 @@ async function save(w,name,bytes){
   finally{await fs.unlink(temp).catch(()=>{});}
 }
 handle('save',save);
+handle('model',(_,id)=>require('./models.cjs').load(id));
 const sources=new Set(require('./sources.json'));
 function shopQuery(url){
  if(typeof url!=='string'||url.length>3000||!url.startsWith('https://www.google.com/search?q='))return false;

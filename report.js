@@ -133,15 +133,20 @@ globalThis.baseReport=function baseReport(p,r,x){
        ['Pegel in dB',...[20,31.5,50,80,125].map(f=>val(sim.db(f)))],
        ['Gruppenlaufzeit in ms',...[20,31.5,50,80,125].map(f=>val(sim.delay(f)))]
      ],'r-tight'):''));
- const lead=t?'J2 der Weiche':'den Verstärkerausgang';
- const wire=p.wire.includes('×')?'Schalte '+p.wire.split(' × ')[0]+' Stränge parallel, mit je '+p.wire.split(' × ')[1]+' Chassis in Reihe.':n===1?'Verbinde Plus mit Plus und Minus mit Minus am Tieftonchassis.':p.wire==='Reihe'?'Verbinde Ausgang + mit + am ersten Chassis. Führe jeweils − zum + des nächsten Chassis und das letzte − zum Ausgang −.':p.wire==='2 × 2'?'Schalte je zwei Chassis in Reihe, jeweils − des ersten an + des zweiten. Verbinde die beiden freien Pluspole mit Ausgang + und beide freien Minuspole mit Ausgang −.':'Verbinde alle Pluspole gemeinsam mit Ausgang + und alle Minuspole gemeinsam mit Ausgang −.';
+ const wg=Box.groups(p).some(g=>g.driver.brand==='Purifi'&&g.driver.model==='PTT1.3T04-HAG-01');
+ const ways=x?Wiring.ways(p):[],ports=ways.map((g,i)=>Wiring.range(i,g.qty));
+ const wire=t?'Jedes Chassis mit eigenem Adernpaar an die Platine löten. Pin 1 an Plus, Pin 2 an Minus. Keine Brücken setzen.':
+   p.wire.includes('×')?'Schalte '+p.wire.split(' × ')[0]+' Stränge parallel, mit je '+p.wire.split(' × ')[1]+' Chassis in Reihe.':
+   n===1?'Verbinde Plus mit Plus und Minus mit Minus am Tieftonchassis.':
+   p.wire==='Reihe'?'Verbinde Ausgang + mit + am ersten Chassis. Führe jeweils − zum + des nächsten Chassis und das letzte − zum Ausgang −.':
+   'Verbinde alle Pluspole gemeinsam mit Ausgang + und alle Minuspole gemeinsam mit Ausgang −.';
  const items=[
-   ['Maße und Bauteile prüfen', 'Miss die Plattenstärke nach. Teste jeden Ausschnitt in Restmaterial. Plane Kabeldurchführung, Anschlussfeld, Befestigungslöcher und eventuelle Korbversenkungen nach den Originalteilen.'],
+   ['Maße und Bauteile prüfen', wg?'PURIFI WG104 · Zeichnung separat prüfen. Ø 81 mm Durchbruch, Ø 93 mm Stufe und bündige Frontmontage. CAD enthält nur die Durchgangsöffnung. Alte Entwürfe mit Ø 80 mm korrigieren.':'Miss die Plattenstärke nach. Teste jeden Ausschnitt in Restmaterial. Plane Kabeldurchführung, Anschlussfeld, Befestigungslöcher und eventuelle Korbversenkungen nach den Originalteilen.'],
    ['Gehäuse trocken zusammensetzen','Stelle die Seiten über die volle Höhe. Setze Boden und Deckel dazwischen. Die Front und die Rückwand überdecken alle Stirnkanten. Prüfe die Diagonalen und den Freiraum hinter den Chassis.'],
    ['Korpus verleimen','Verleime Seiten, Boden und Deckel rechtwinklig auf der Rückwand. Dichte die inneren Fugen ab. Ziehe das Volumen zusätzlicher Streben und Einbauten vor der endgültigen Abstimmung vom Innenraum ab.'],
    ['Einbauten und Dämpfung','Gewählt ist „'+p.fill+'“. '+r.damping+(t?' Befestige die Weiche isoliert und vibrationsfest mit Abstand zum Magneten.':'')],
-   ['Tieftonzweig an '+lead+' anschließen',wire+' Der Zweig enthält '+n+' Chassis mit je '+fmt(b.ohm)+' Ω. Zusammen sind das nominal '+fmt(r.low,3)+' Ω.'],
-   [t?'Hochtonzweig und Eingang verdrahten':'Anschluss prüfen',t?'Schließe den Verstärker an J1 an. Führe J3.1 an den '+(p.order===2?'Minuspol':'Pluspol')+' und J3.2 an den '+(p.order===2?'Pluspol':'Minuspol')+' der Hochton-Gruppe. Prüfe beide Polungen durch Messung.':'Sichere die Leitung gegen Zug. Halte Kabel von der Membran und den Belüftungsöffnungen fern. Kontrolliere die Polung am Anschlussfeld.'],
+   ['Tieftonzweig an '+(t?ports[0]:'den Verstärkerausgang')+' anschließen',wire+' '+n+' Chassis mit je '+fmt(b.ohm)+' Ω ergeben nominal '+fmt(r.low,3)+' Ω.'],
+   [t?'Hochtonzweig an '+ports[1]+' und Verstärker an J1':'Anschluss prüfen',t?'Jeden Hochtöner einzeln anschließen. '+(p.order===2?'Pin 1 an Minus, Pin 2 an Plus.':'Pin 1 an Plus, Pin 2 an Minus.')+' J1.1 an Verstärker-Plus, J1.2 an Minus. Beide Polungen der Hochtöner messen.':'Sichere die Leitung gegen Zug. Halte Kabel von der Membran und den Belüftungsöffnungen fern. Kontrolliere die Polung am Anschlussfeld.'],
    ['Front schließen und messen','Prüfe die Anschlüsse auf Kurzschluss. Verleime die Front, lasse den Leim aushärten und montiere die Chassis mit Dichtband. Miss die Impedanz und beginne den Hörtest bei kleinem Pegel.']
  ];
  if(extra){
@@ -152,7 +157,7 @@ globalThis.baseReport=function baseReport(p,r,x){
    items[1]=['Trocken aufbauen','Setze Seiten, Boden und Deckel auf die Rückwand. Probeweise alle Trennböden dazwischen stellen. Die Tabelle auf der Kammerseite nennt die Höhen ab Gehäuseoberkante.'];
    items[2]=['Korpus und Kammern verleimen','Alle Trennböden umlaufend luftdicht mit Seiten, Rückwand und später der Front verleimen. Verkabelung durch abgedichtete Bohrungen führen.'];
    items[4]=['Weiche montieren','Platinen- und Bauteilgrößen im Gehäuse prüfen. Die Weiche vibrationsfest anbringen, Spulenachsen unterschiedlich ausrichten. Verdrängung in der jeweiligen Kammer berücksichtigen.'];
-   items[5]=['Wege anschließen','Verstärker an J1 anschließen. Für J2 bis J'+(x.labels.length+1)+' gelten die Polungen und Gruppen der Anschlusstabelle. Impedanz prüfen und bei geringer Leistung messen.'];
+   items[5]=['Wege anschließen','Verstärker an J1 anschließen. Jedes Chassis mit zwei eigenen Adern an sein Lötpaar führen. Die Platine verschaltet die Chassis. Keine Brücken setzen. Polung laut Anschlussplan prüfen.'];
  }
  add('Montage','Aufbau und Verdrahtung',
    sub('Je Box · '+(n>1?p.wire+' · ':'')+(mw?x.labels.length+' Wege':extra?'Zusatzwege separat planen':t?'passive Zweiwegeweiche':'direkter Anschluss')+' · '+val(r.low,'Ω')+' nominal im Tieftonzweig')+
@@ -175,6 +180,25 @@ globalThis.baseReport=function baseReport(p,r,x){
      sub('Nummern wie auf der Schallwand. Die Mengen gelten für '+perBox+'.')+
      rows.slice(i,i+4).join('')+tip(mw?'Die Basskurve beschreibt die untere Kammer. Die Mehrwegesimulation zeigt alle Filter und die akustische Summe.':'Die Basskurve beschreibt nur den Hauptweg. Keine gemeinsame Weiche oder Verdrahtung für Zusatzwege berechnet.'));
  }
+ const partsTable=rows=>table(['Pos.','Wert','Gesamt','Funktion und Anschluss'],rows.map(a=>[a.ref,a.value,N,a.description]),'r-tight r-left');
+ function addParts(){
+   // Keep all individual output references together on one sheet.
+   const split=x.parts.length>14;
+   const sections=split?[
+     ['Spulen und Kondensatoren',x.parts.filter(v=>v.ref[0]!=='J')],
+     ['Anschlüsse auf der Platine',x.parts.filter(v=>v.ref[0]==='J')]
+   ]:[['Bauteile und Anschlüsse',x.parts]];
+   for(const [title,rows] of sections){
+     const connectors=rows.some(v=>v.ref[0]==='J');
+     add('Frequenzweiche',title,
+       sub('Gesamtmengen für '+perBox+' · jede Position einmal je Platine')+
+       partsTable(rows)+
+       (connectors?fine('J1 ist der Eingang. Für jedes Chassis gibt es zwei Lötaugen. Die Angaben zu Pin 1 und 2 beziehen sich auf die Pole am jeweiligen Chassis.'+(x.outputs?' Die D-Nummern entsprechen dem Verdrahtungsplan.':'')):
+         fine('Spulen und bipolare Kondensatoren haben keine Polung. Das Raster ist der Abstand der Anschlussbohrungen. Abmessungen, Einbauhöhe und Achsrichtung der Spulen vor der Fertigung prüfen.'))+
+       (split&&connectors?tip('Keine zusätzlichen Brücken setzen. Bei einer Reihenschaltung darf Pin 2 eines Chassis nicht pauschal mit Verstärker-Minus verbunden werden.'):
+         tip('Sollwerte mit den lieferbaren Bauteilen abgleichen. Verlustwiderstände und Belastbarkeit separat prüfen.')));
+   }
+ }
  if(mw&&x){
    const m=p.multi,labels=x.labels;
    add('Gehäuse','Kammern und Trennböden',
@@ -192,15 +216,12 @@ globalThis.baseReport=function baseReport(p,r,x){
     fine(x.warnings.join(' ')));
    add('Frequenzweiche','Filter und Anschlussplan',
     sub('Butterworth '+p.order+'. Ordnung je Flanke · J1 vom Verstärker · ein Kanal je Box')+
-    art(x.schematic,114)+table(['Klemme','Weg','Anzahl','Schaltung','Pin 1','Pin 2'],r.chambers.map((c,i)=>['J'+(i+2),labels[i],c.qty,c.qty===1?'einzeln':Wiring.ways(p)[i].wire,m.polarities[i]<0?'−':'+',m.polarities[i]<0?'+':'−']),'r-tight')+
-    fine('Polangaben beziehen sich auf die Anschlüsse der vollständigen Chassisgruppe. J1.1 an Verstärker Plus und J1.2 an Minus anschließen.')+tip(x.notes[0]));
+    art(x.schematic,114)+table(['Lötpaare','Weg','Anzahl','Schaltung','Pin 1','Pin 2'],r.chambers.map((c,i)=>[ports[i],labels[i],c.qty,c.qty===1?'einzeln':ways[i].wire,m.polarities[i]<0?'−':'+',m.polarities[i]<0?'+':'−']),'r-tight')+
+    fine('Die Polung gilt für jedes einzelne Chassis des Wegs. J1.1 an Verstärker-Plus und J1.2 an Minus anschließen. Bei gemischter Schaltung steht die Anzahl paralleler Stränge vor der Anzahl der Chassis in Reihe.')+tip(x.notes[0]));
    add('Frequenzweiche','Platine und Bestückung',
     sub('Prototyp · '+x.dim.join(' × ')+' mm · eine Platine je Box · '+N+' insgesamt')+
     art(x.board,163)+tip(x.notes[2])+fine('Gerber und Bohrdaten im CAM-Viewer kontrollieren. Für den Einbau auch Anschlussleitungen und Montageabstände berücksichtigen.'));
-   add('Frequenzweiche','Bauteile und Anschlüsse',
-    sub('Gesamtmengen für '+perBox+' · J bezeichnet direkte Drahtanschlüsse')+
-    table(['Pos.','Sollwert','Gesamt','Funktion'],x.parts.map(v=>[v.ref,v.value,N,v.description]),'r-tight r-left')+
-    tip('Sollwerte anhand real erhältlicher Bauteile auslegen und prüfen. Verlustwiderstände und Belastbarkeit sind separat zu berücksichtigen.'));
+   addParts();
  }
  if(t&&x){
    const filters=[0,1].map(i=>({fn:f=>x.response(f)[i],color:i?'#295da7':'#006b68',dash:!!i}));
@@ -214,22 +235,24 @@ globalThis.baseReport=function baseReport(p,r,x){
      fine('Kleinster berechneter Impedanzbetrag im Modell von 20 Hz bis 20 kHz bei 601 Stützstellen ungefähr '+val(x.minimum.ohm,'Ω',3)+'. Die tatsächliche Last hängt vom Frequenzgang der Chassisimpedanz ab.')+
      tip(x.notes[0])+
      fine('Der Kurvenverlauf zeigt die beiden elektrischen Filter getrennt. Prüfe am aufgebauten Lautsprecher die akustische Summe auf Achse und seitlich. Teste die Weiche vor der Platinenbestellung mit einem provisorischen Aufbau.'));
-   add('Frequenzweiche','Platinenentwurf und Stückliste',
-     sub('Prototyp für einen Kanal · '+N+' Platine'+(N>1?'n':'')+' insgesamt · Bestückungsansicht, keine Bohrschablone')+
-     art(x.board,109)+
-     table(['Pos.','Wert','Gesamt','Funktion und Anschluss'],x.parts.map(a=>[a.ref,a.value,N,a.description]),'r-tight r-left')+
-     fine('J1 bis J3 sind direkte Drahtanschlüsse. Je Platine vier Montagebohrungen mit Ø 3,2 mm. Spulen maximal 40 × 40 mm, Kondensatoren maximal 27 × 21 mm. Zugentlastung und Einbauhöhe prüfen.')+
+   const separate=x.parts.length>7;
+   add('Frequenzweiche',separate?'Platinenentwurf und Bestückung':'Platinenentwurf und Stückliste',
+     sub('Prototyp · '+x.dim.join(' × ')+' mm · '+N+' Platine'+(N>1?'n':'')+' insgesamt · Bestückungsansicht, keine Bohrschablone')+
+     art(x.board,separate?156:104)+
+     (separate?fine('J1 vom Verstärker · '+ports[0]+' Tiefton · '+ports[1]+' Hochton'):partsTable(x.parts))+
+     fine('J bezeichnet direkte Drahtanschlüsse. Je Platine vier Montagebohrungen mit Ø 3,2 mm. Spulen maximal 40 × 40 mm, Kondensatoren maximal 27 × 21 mm. Zugentlastung und Einbauhöhe prüfen.')+
      fine('Bauteile fixieren.'+(p.order===2?' Die Wickelachsen von L1 und L2 rechtwinklig zueinander ausrichten.':'')+' Layout bei abweichenden Abmessungen anpassen und die Fertigungsdaten neu erzeugen.')+
      tip(x.notes[2]+' Gerber und Bohrdaten vor der Bestellung gemeinsam im CAM-Viewer kontrollieren.'));
+   if(separate)addParts();
  }
  add('CAD','Einbauräume und Kammern',sub('Perspektive und rechte Seitenansicht · Maße je Box · schematische Hüllkörper')+
    '<div class="r-pair">'+art(Cad3.render(p,r,{angle:43,pitch:16,skipMesh:true},350,540),135)+art(Cad3.render(p,r,{angle:90,pitch:0,skipMesh:true},350,540),135)+'</div>'+
    fine('Türkis · Chassis   /   Orange · Magnetkontur   /   Blau · Reflexrohr   /   Violett · Zubehör   /   Ocker · Trennböden')+
-   fine('Die Zeichnung zeigt den rechnerischen Einbauraum. Maßgeblich sind die Maße des vorhandenen Chassis und die Montagezeichnung. Zusätzliche STL-Modelle bleiben lokal.')+
+   fine('Die Zeichnung zeigt den rechnerischen Einbauraum. Maßgeblich sind die Maße des vorhandenen Chassis und die Montagezeichnung. Importierte CAD-Modelle sind in dieser Maßskizze ausgeblendet.')+
    tip('Vor dem Zuschnitt Kabelanschlüsse, Freiraum für die Polkernbohrung und Schrauben prüfen. Die Kontur des Korbs ist vereinfacht. Magnetmaße erscheinen nur, wenn sie separat belegt sind.'));
  if(x&&Box.size(p)>2)add('Frequenzweiche','Verdrahtung der Chassis',
    sub(Box.size(p)+' Chassis je Box. Je Kanal die vollständige Schaltung aufbauen.')+
-   art(Wiring.files(p)['Verdrahtung.svg'],178)+tip('Kennzeichnung J1 bis J'+(Wiring.ways(p).length+1)+' mit dem Schaltplan vergleichen. Polarität jeder Gruppe, Last am Verstärker und zulässige Leistung vor dem Betrieb prüfen.'));
+   art(Wiring.files(p)['Verdrahtung.svg'],178)+tip('Die Öffnungsnummern entsprechen der Schallwandzeichnung. Jedes Lötpaar und die Polung des zugeordneten Chassis vor dem Betrieb prüfen. Keine externen Brücken setzen.'));
  const logo='<svg viewBox="0 0 34 34"><rect width="34" height="34" rx="8" fill="#ffb057"/><circle cx="17" cy="6.4" r="2.7" fill="#172e40"/><circle cx="17" cy="20" r="3.1" fill="#172e40"/><circle cx="17" cy="20" r="8" fill="none" stroke="#172e40" stroke-width="4"/></svg>';
  const num=i=>String(i).padStart(2,'0');
  return css+pageList.map(({category,title,content},i)=>`<article class="lsc-sheet"><div class="r-meta"><div class="r-brand">${logo}CM LautsprecherCAD</div><div class="r-tag">${esc(category)} · ${num(i+1)} / ${num(pageList.length)}</div></div><h1>${esc(title)}</h1>${content}<div class="r-foot"><div class="r-trim">${esc(view)}</div><span style="white-space:nowrap">${esc(dimTitle)} · Entwurf</span></div></article>`).join('');

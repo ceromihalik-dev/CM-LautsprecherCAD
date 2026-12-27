@@ -7,7 +7,7 @@ globalThis.fittingArt=(()=>{
  const kind=label=>{
   const l=String(label||'').toLowerCase();
   if(/griff|handle/.test(l))return 'handle';
-  if(/spea[kc]|speak-on|nl[248]|pa-buchse/.test(l))return 'socket';
+  if(/spea[kc]|speak-on|nl[248]|nc3[fm]|nj3|pa-buchse/.test(l))return 'socket';
   if(/terminal|anschluss|klemme|polklemme/.test(l))return 'terminal';
   if(/stativ|flansch|hochständer/.test(l))return 'mount';
   if(/lüft|lueft|ventil|gitter|ventilation/.test(l))return 'vent';

@@ -16,7 +16,7 @@ globalThis.Accessories=(()=>{
  const standard=['front','back','left','right','bottom','top'];
  const names=['Front','Rückwand','Seite links','Seite rechts','Boden','Deckel'];
  // Keep the original panel index in the id even when interior plates are skipped.
- const exterior={bp4:[0,1,2,3],bp6:[0,1,2,3],tl:[0,1,3,4],horn:[1,4,5],open:[0],dipole:[0,1,2],wdipole:[1,2,3,4]};
+ const exterior={bp4:[0,1,2,3],bp6:[0,1,2,3],tl:[0,1,3,4],horn:[1,4,5],hornexp:[1,4,5],horncone:[1,4,5],horn2:[1,4,5],open:[0],dipole:[0,1,2],wdipole:[1,2,3,4]};
  const valid=(v,min,max)=>Number.isFinite(v)&&v>=min&&v<=max;
  function read(list){
   if(list==null)return [];
@@ -31,8 +31,9 @@ globalThis.Accessories=(()=>{
     if(!valid(a[k],k==='x'||k==='y'?-10000:k==='depth'?0:.01,10000))fail('Maß oder Mittelpunkt ungültig.');
     v[k]=a[k];
    }
+   if(typeof a.modelId==='string'&&/^[a-zA-Z0-9._-]{1,120}$/.test(a.modelId))v.modelId=a.modelId;
    if(v.w>v.outerW||v.h>v.outerH)fail('Außenmaß kleiner als Ausschnitt.');
-   if(v.shape==='circle'&&(v.w!==v.h||v.outerW!==v.outerH))fail('Bei Kreisen müssen Breite und Höhe gleich sein.');
+   if(v.shape==='circle'&&(v.w!==v.h||(!v.modelId&&v.outerW!==v.outerH)))fail('Bei Kreisen müssen Breite und Höhe gleich sein.');
    return v;
   });
  }
@@ -46,7 +47,7 @@ globalThis.Accessories=(()=>{
  }
  // Minkowski distance between two disks, rectangles or disk and rectangle.
  function conflict(a,b){
-  const radius=v=>v.shape==='circle'?v.outerW/2:0;
+  const radius=v=>v.shape==='circle'&&v.outerW===v.outerH&&!v.modelId?v.outerW/2:0;
   const ra=radius(a),rb=radius(b);
   const dx=Math.abs(a.x-b.x)-(a.outerW+b.outerW)/2+ra+rb;
   const dy=Math.abs(a.y-b.y)-(a.outerH+b.outerH)/2+ra+rb;
@@ -73,7 +74,7 @@ globalThis.Accessories=(()=>{
   }else if(id==='tl'){
    stop('Leitbrett',0,0,t+f.front,w,h-t-f.gap,t);
    chassis(w/2,t+f.offset,0);
-  }else if(id==='horn'){
+  }else if(id.startsWith('horn')){
    const z=d-f.rear-2*t;
    stop('Treiberplatte',0,0,z,w,h,t);
    chassis(w/2,h/2,z);
@@ -103,7 +104,7 @@ globalThis.Accessories=(()=>{
    const i=+face.slice(1);
    if(id==='bp4'||id==='bp6')return basic(['front','back','pair','lids'][i]);
    if(id==='open')return [box(x,y,0,A,B,l)];
-   if(id==='tl'||id==='horn'){
+   if(id==='tl'||id.startsWith('horn')){
     if(i===0)return [box(t+x,t+y,0,A,B,l)];
     if(i===1)return [box(w-t-x-A,t+y+(f.slot||0),d-l,A,B,l)];
     if(i===(id==='tl'?3:4))return [box(0,y,x,l,B,A),box(w-l,y,x,l,B,A)];
@@ -150,7 +151,7 @@ globalThis.Accessories=(()=>{
     const k=face.id,i=+k.slice(1),bp=f==='bp4'||f==='bp6';
     const standardFront=!f&&['front','back'].includes(k)||bp&&i<=1;
     const standardSide=!f&&['left','right'].includes(k)||bp&&i===2;
-    const line=f==='tl'||f==='horn',lineSide=line&&i===(f==='tl'?3:4);
+    const line=f==='tl'||f?.startsWith('horn'),lineSide=line&&i===(f==='tl'?3:4);
     let marginX=0,marginY=0,maxDepth=Infinity;
     if(standardFront){marginX=marginY=t;maxDepth=p.d-t;}
     else if(standardSide||lineSide){marginY=t;maxDepth=p.w-t;if(lineSide)marginX=t;}

@@ -67,7 +67,7 @@ error(solve(three,item('back',58,130)),/Trennboden/);
 OK(solve(three,item('back',58,129)));
 error(solve(three,item('bottom',170,137,5,{depth:580})),/Trennboden/);
 error(solve(three,item('top',170,137,5,{depth:148})),/Trennboden/);
-const defs={bp4:[0,1,2,3],bp6:[0,1,2,3],tl:[0,1,3,4],horn:[1,4,5],open:[0],dipole:[0,1,2],wdipole:[1,2,3,4]};
+const defs={bp4:[0,1,2,3],bp6:[0,1,2,3],tl:[0,1,3,4],horn:[1,4,5],hornexp:[1,4,5],horncone:[1,4,5],horn2:[1,4,5],open:[0],dipole:[0,1,2],wdipole:[1,2,3,4]};
 for(const [id,indexes] of Object.entries(defs)){
  const q=Forms.init(structuredClone(template),id);
  const r=Forms.solve(q);OK(r);
@@ -89,4 +89,4 @@ for(const [id,indexes] of Object.entries(defs)){
  if(id==='tl')error(solve(q,item('s3',q.t+q.form.front+4,380)),/Leitbrett/);
  if(id==='dipole')error(solve(q,item('s1',q.form.front+5,68)),/Schallwand/);
 }
-console.log('PASS · Zubehör, 8 Vorlagen, Validierung, sechs Außenflächen, Kollisionsprüfung, Trennböden und sieben Sonderformen.');
+console.log('PASS · Zubehör, 8 Vorlagen, Validierung, sechs Außenflächen, Kollisionsprüfung, Trennböden und zehn Sonderformen.');

@@ -73,7 +73,7 @@ function multiCSV(rows){
 }
 function multiNotes(){
  return [p.title,p.multi.freqs.join(' / ')+' Hz · Butterworth '+p.order+'. Ordnung',
- ...r.chambers.map((c,i)=>x.labels[i]+' · J'+(i+2)+' · '+c.qty+' × '+c.driver.brand+' '+c.driver.model+' · '+(c.qty===1?'einzeln':Wiring.ways(p)[i].wire)+' · '+x.ohms[i]+' Ω · '+(p.multi.polarities[i]<0?'invertiert':'normal')),
+ ...r.chambers.map((c,i)=>x.labels[i]+' · '+Wiring.range(i,c.qty)+' · '+c.qty+' × '+c.driver.brand+' '+c.driver.model+' · '+(c.qty===1?'einzeln':Wiring.ways(p)[i].wire)+' · '+x.ohms[i]+' Ω · '+(p.multi.polarities[i]<0?'invertiert':'normal')),
  'Kurven in Mehrwege-Simulation.csv sind relative Modellwerte, einschließlich T/S der unteren Kammern und idealem Hochtöner. Die Messdatenüberlagerung bei Bedarf in der Simulation separat speichern.',
  ...x.notes,...x.warnings].join('\r\n');
 }
@@ -169,7 +169,7 @@ function tenPreset(){
  for(const g of q.extra){g.qty=2;g.wire='Reihe';}
  q.multi.heights=[246,160,130];q.multi.losses=[2,1,.5];
  q.accessories=[{...Accessories.catalog[1],face:'back',x:345,y:1230},
-  ...['left','right'].map(face=>({...Accessories.catalog[0],x:220,y:845,face}))];
+  ...['left','right'].map(face=>({...Accessories.catalog[0],x:(q.d-2*q.t)/2,y:845,face}))];
  q.target=+Box.solve(q).net.toFixed(2);
  return q;
 }

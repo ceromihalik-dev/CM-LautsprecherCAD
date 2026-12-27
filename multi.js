@@ -70,7 +70,7 @@ globalThis.Multi=(()=>{
  function design(p,r){
   const m=read(p,p.multi),n=r.chambers.length;
   const ohms=globalThis.Wiring?Wiring.ways(p).map(v=>v.ohm):[r.low,...p.extra.map(g=>g.driver.ohm/g.qty),p.tweet.ohm];
-  const x=MFilter.design({...m,order:p.order,ohms,boxes:p.boxes});
+  const x=MFilter.design({...m,order:p.order,ohms,boxes:p.boxes,ways:globalThis.Wiring?.ways(p)});
   x.ohms=ohms;x.labels=names(n);
   x.multiRows=sweep(p,r,x);
   x.warnings=[];

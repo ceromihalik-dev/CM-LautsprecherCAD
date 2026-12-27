@@ -1,5 +1,5 @@
 'use strict';
-// Local STL meshes are visual overlays only. Never let a project request external geometry.
+// Local STEP and STL meshes are visual overlays only. Never let a project request external geometry.
 globalThis.CadMesh=(()=>{
  const map=new Map(),limit=100000;
  const key=d=>JSON.stringify([d.brand,d.model,d.ohm]);
@@ -28,7 +28,7 @@ globalThis.CadMesh=(()=>{
   return points;
  }
  function orient(src,axis=2,offset=0){
-  if(!(src instanceof Float32Array)||!src.length||src.length%9||src.length>limit*9||!Number.isInteger(axis)||axis<0||axis>5||!Number.isFinite(offset)||Math.abs(offset)>1000)throw Error('Modell oder Ausrichtung prüfen.');
+  if(!(src instanceof Float32Array)||!src.length||src.length%9||src.length>350000*9||!Number.isInteger(axis)||axis<0||axis>5||!Number.isFinite(offset)||Math.abs(offset)>1000)throw Error('Modell oder Ausrichtung prüfen.');
   const pts=new Float32Array(src.length),min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
   const idx=axis%3,sign=axis<3?1:-1;
   for(let i=0;i<src.length;i+=3){
@@ -38,7 +38,7 @@ globalThis.CadMesh=(()=>{
    for(let j=0;j<3;j++){min[j]=Math.min(min[j],pts[i+j]);max[j]=Math.max(max[j],pts[i+j]);}
   }
   const size=max.map((q,j)=>q-min[j]);
-  if(size.some(q=>!Number.isFinite(q)||q<.01||q>5000))throw Error('STL in Millimetern mit Volumen erforderlich.');
+  if(size.some(q=>!Number.isFinite(q)||q<.01||q>5000))throw Error('Modell in Millimetern mit Volumen erforderlich.');
   for(let i=0;i<pts.length;i+=3){
    pts[i]-=(min[0]+max[0])/2;pts[i+1]-=(min[1]+max[1])/2;pts[i+2]-=min[2]+offset;
   }
@@ -47,6 +47,7 @@ globalThis.CadMesh=(()=>{
  function attach(d,entry){
   if(!entry){map.delete(key(d));return;}
   const item=orient(entry.src,entry.axis,entry.offset);
+  item.sha256=entry.sha256||'';
   item.name=String(entry.name||'Chassis.stl').slice(0,160);
   map.set(key(d),item);return item;
  }
@@ -88,7 +89,7 @@ globalThis.CadMesh=(()=>{
    m.rendered={x:x1-1,y:y1-1,w:cv.width/scale,h:cv.height/scale,src:cv.toDataURL('image/png')};m.last=hash;
   }
   const q=m.rendered;
-  return '<image data-local-stl="true" x="'+(c[0]+q.x)+'" y="'+(c[1]+q.y)+'" width="'+q.w+'" height="'+q.h+'" href="'+q.src+'"/>';
+  return '<image data-cad-model="true" data-local-stl="true" x="'+(c[0]+q.x)+'" y="'+(c[1]+q.y)+'" width="'+q.w+'" height="'+q.h+'" href="'+q.src+'"/>';
  }
  let connection;
  function storage(){
@@ -103,7 +104,7 @@ globalThis.CadMesh=(()=>{
   const m=get(d),db=await storage();
   return new Promise((ok,fail)=>{
    const t=db.transaction('stl','readwrite'),os=t.objectStore('stl');
-   if(m)os.put({src:m.src,axis:m.axis,offset:m.offset,name:m.name},key(d));else os.delete(key(d));
+   if(m)os.put({src:m.src,axis:m.axis,offset:m.offset,name:m.name,sha256:m.sha256},key(d));else os.delete(key(d));
    t.oncomplete=ok;t.onabort=t.onerror=()=>fail(t.error);
   });
  }

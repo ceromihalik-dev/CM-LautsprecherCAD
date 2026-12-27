@@ -1,6 +1,6 @@
 # Passive Frequenzweiche für drei und vier Wege
 
-Pro Box benötigt der Entwurf eine passive Weiche an einem Verstärkerkanal. Jeder Weg liegt als eigener Filterzweig am gemeinsamen Eingang J1. W1 führt zum Bass. Beim Dreiwegesystem folgen Mittelton und Hochton. Beim Vierwegesystem folgen Grundton, Mittelton und Hochton. Für mehrere Chassis an einem Ausgang zählt die gemeinsame Impedanz der vorgesehenen Verschaltung.
+Pro Box benötigt der Entwurf eine passive Weiche an einem Verstärkerkanal. Jeder Weg liegt als eigener Filterzweig am gemeinsamen Eingang J1. W1 führt zum Bass. Beim Dreiwegesystem folgen Mittelton und Hochton. Beim Vierwegesystem folgen Grundton, Mittelton und Hochton. Für mehrere Chassis im selben Zweig zählt die gemeinsame Impedanz der vorgesehenen Verschaltung.
 
 ## Vom Startvorschlag zum Aufbau
 
@@ -26,6 +26,8 @@ Die Auswertung berücksichtigt für jeden Zweig die Serienimpedanz Zs und die ge
 
 ## Platinenentwurf
 
+Die folgenden Maße gelten für ein Chassis je Weg. Bei mehreren Chassis wachsen die Platine und ihre Ausgangsreihen mit der Bestückung. Für die Vorlage mit zehn Chassis hat die Platine in zweiter Ordnung 280 × 266 mm. Sie enthält ein Eingangspaar und zehn Ausgangspaare.
+
 | Wege | Ordnung je Flanke | Platine | L/C-Bauteile | Anschlussstellen |
 | --- | --- | --- | --- | --- |
 | 3 | 1 | 164 × 208 mm | 4 | J1 bis J4 |
@@ -35,7 +37,7 @@ Die Auswertung berücksichtigt für jeden Zweig die Serienimpedanz Zs und die ge
 
 Die Platine ist ein geometrisch geprüfter Entwurf. Die Einbaulage wird separat festgelegt. Prüfe den freien Innenraum einschließlich Montagehöhe, Anschlussdrähten, Verstrebungen, Magneten und Trennwänden. Eine externe Montage ist möglich. Bei innen montierter Weiche das verdrängte Volumen in der betroffenen Kammer berücksichtigen. Leitungen an Kammerdurchführungen abdichten.
 
-* J1.1 kommt an Verstärker-Plus, J1.2 an den Minuspol desselben Kanals. Die Anschlüsse J2 bis J5 entsprechen W1 bis W4 in aufsteigender Reihenfolge. Auf der Bestückungsseite ist Pin 1 jeweils das obere Lötauge und Pin 2 der gemeinsame Rückleiter. Das Pluszeichen auf der Platine bezeichnet die elektrische Ausgangsseite. Bei negativer Polung gehört Pin 1 an den Minuspol des Chassis, Pin 2 an Plus. Die Auswahl ist in Schaltplan und Stückliste enthalten.
+* J1.1 kommt an Verstärker-Plus, J1.2 an Minus. Die Ausgangsreihen J2 bis J5 gehören jeweils zu W1 bis W4. Bei mehreren Chassis hat jedes ein eigenes Buchstabenkürzel. Pin 1 ist das obere Lötauge. Bei invertierter Polung führt er an Chassis-Minus. Alle Adern separat verlegen, keine externen Brücken setzen. Die [Anschlussanleitung](crossover.md) erläutert die Zuordnung.
 * FR4 mit 1,6 mm Dicke, zwei Kupferlagen, 3 mm breite Leiterbahnen unten, oben nur Lötaugen. Kupferdicke nach Strom und zulässiger Erwärmung wählen. Durchkontaktierte Bohrungen haben 1,6 mm für Bauteile und 2 mm für Anschlussdrähte. Die vier Montagebohrungen haben 3,2 mm Durchmesser und jeweils 5 mm Randabstand zur Mitte.
 * Bauraum für Spulen bis 40 × 40 mm bei 50 mm Bohrabstand. Kondensatoren bis 27 × 21 mm bei 35 mm Bohrabstand mit langer Seite parallel zur Anschlussachse. Besonders bei tiefen Trennungen können die tatsächlichen Bauteile erheblich größer sein. Das Layout dann vor der Fertigung anpassen. Richte benachbarte Spulenachsen möglichst rechtwinklig aus und fixiere alle Teile vibrationsfest.
 * Die Stückliste enthält die Menge je Platine und die Gesamtmenge für alle Gehäuse. Das KiCad-Layout, die sechs Gerber- und zwei Excellon-Dateien beschreiben eine Platine. Bei Änderungen des Layouts alle Fertigungsdaten neu erzeugen. Das Schaltbild ist eine separate SVG-Datei. Gerber und Bohrdaten im CAM-Viewer deckungsgleich mit Ursprung links unten prüfen. Die SPICE-Datei betrachtet die elektrischen Ausgangsspannungen vor der Chassis-Polung.

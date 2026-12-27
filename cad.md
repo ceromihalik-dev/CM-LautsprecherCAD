@@ -2,22 +2,34 @@
 
 Unter **Neu → 10 Chassis** findest du eine Vierwegebox mit zwei Griffschalen und einem Anschlussterminal. Öffne **CAD innen**. Ziehe mit der linken Maustaste, um alle Seiten zu betrachten. Das Mausrad zoomt. **Seite** zeigt den Abstand von Front und Rückwand. **Hinten** dreht zur Rückwand. **Iso** setzt die Ansicht zurück.
 
-Türkis steht für Chassis und ihren Einbauraum, Orange für bemaßte Magnetkonturen, Blau für das Reflexrohr, Violett für Zubehör und Ocker für die Trennböden. Koordinaten und Abmessungen stammen aus dem Projekt. Diesen Innenraum gibt es für die Standardboxen mit und ohne Mehrwegekammern. Die sieben Sonderbauformen haben eigene Schnitte.
+Türkis steht für Chassis und ihren Einbauraum, Orange für bemaßte Magnetkonturen, Blau für das Reflexrohr, Violett für Zubehör und Ocker für die Trennböden. Koordinaten und Abmessungen stammen aus dem Projekt. Diesen Innenraum gibt es für die Standardboxen mit und ohne Mehrwegekammern. Die zehn Sonderbauformen haben eigene Schnitte.
 
 ## Geometriequellen
 
 1. **Maßdaten** liefern Platzhalter mit der bekannten Öffnung, dem Korbaußenmaß und der angegebenen Tiefe. 1.182 Datensätze enthalten alle drei Angaben. Für unvollständige Modelle werden nur die bekannten Maße verwendet. Bei einzelnen Katalogeinträgen ist nur die Gesamttiefe als konservativer Näherungswert bekannt.
 2. **Profile aus Zeichnungen** verfeinern die Hülle, falls Magnetdurchmesser, Magnetdicke oder Flanschdicke nachgewiesen sind. Eine einzelne Magnetkontur definiert noch keine Magnetdicke. Der Korbübergang ist angenähert. Für Audison und Hertz beschreibt die angegebene Magnetdicke den Ferritring ohne Polplatten.
-3. **CAD-Quelle** in der Chassissuche filtert Modelle mit ergänzenden Unterlagen. Unter Daten → CAD & 3D findest du 125 verlinkte Maßzeichnungen, sieben Links zu 3D-Downloads von PURIFI und die drei JBL-Katalogverweise. Bei den Herstellerdownloads handelt es sich um externe Angebote. Die enthaltenen Binärdateien wurden nicht auf Einbaumaße geprüft.
-4. **Lokale STL** zeigt die eigene Geometrie anstelle der Hülle. Die Zeichnungen in den Exporten beruhen immer auf den Projektmaßen.
+3. **Hersteller-STEP** filtert die Chassis mit zugeordneter 3D-Datei. Dazu kommen zehn Herstellerteile unter **Zubehör**. Die acht freien Vorlagen haben Beispielmaße. Die generische Speakon-Buchse hat keine feste Herstellerzuordnung.
+4. **Lokales 3D-Modell** filtert Chassis mit bereits eingelesenen Oberflächen. Herstellerdateien und eigene Dateien sind am Status unterscheidbar.
 
-## STL zuordnen
+## Herstellerdateien
 
-Wähle **Daten → CAD & 3D → STL zuordnen** am Chassis oder klicke in der Innenansicht rechts auf ein Modell. Verwende eine STL-Datei in Millimetern mit höchstens 100.000 Dreiecken und 24 MB. Binär und ASCII werden unterstützt. Bei STEP-Dateien zunächst im CAD-Programm den Chassiskörper als STL in Millimetern exportieren. Bei ZIP-Dateien zuerst den Inhalt entpacken.
+Unter **CAD innen → 3D-Modellverwaltung** stehen 51 Artikel mit 42 unterschiedlichen Downloadinhalten. 34 Chassisvarianten von SB Acoustics und sieben von PURIFI sind nach Hersteller, Modell und Impedanz zugeordnet. Neutrik liefert fünf speakON-Buchsen, vier XLR-Ausführungen und eine Klinkenbuchse. Für weitere Teile lässt sich ein eigenes Modell hinterlegen. Die vollständige URL-Liste steht im [Modellindex](desktop/model-index.json).
 
-Die Montageachse verläuft durch die Mitte der umschließenden Box. Bestimme, welche der sechs Achsrichtungen auf die Vorderseite zeigt. Der Überstand ist der Abstand zwischen der vordersten Spitze und der Montagefläche. Bei stark asymmetrischen Modellen können vor dem Export Anpassungen im CAD-Programm nötig sein. Die Ansicht zeigt die Oberflächen über eine Tiefensortierung der Dreiecke.
+Die Windows-App beginnt nach dem Start mit den kleineren Dateien. Sie lädt die hinterlegten Herstelleradressen nacheinander. Dabei sind für die Anbieter Netzwerkadresse und abgerufener Artikel sichtbar. Es werden keine Projekte, Zugangsdaten oder selbst importierten Modelle übertragen. Für die vollständige Sammlung fallen beim ersten Abruf rund 206 MB an. Bereits vorhandene Modelle bleiben erhalten. Die Automatik lässt sich abschalten. Der laufende Import endet noch. **Fehlende Modelle laden** startet die Warteschlange erneut. **Jetzt laden** zieht ein einzelnes Modell vor.
 
-Die Datei bleibt im lokalen Programmspeicher bzw. im jeweiligen Browserprofil, zugeordnet nach Marke, Modell und Impedanz. Beim Wechsel des Rechners oder beim Löschen der Browserdaten die Originaldatei erneut zuordnen. **Lösen** entfernt die Verbindung. Das Programm überträgt das Modell weder an Händler noch an GitHub. Eine vorhandene STL ändert keine Maße des Projekts.
+Jede Herstellerdatei wird vor dem Einlesen auf die hinterlegte SHA-256-Prüfsumme geprüft. Bei Abweichungen die aktuelle Datei und Maßzeichnung beim Hersteller kontrollieren. Fehlende Modelle bleiben als Hüllkörper sichtbar. Vorhandene eigene Modelle haben Vorrang. **Lösen** entfernt die lokale Zuordnung und unterbindet das automatische Nachladen für diesen Artikel. **Jetzt laden** erlaubt es wieder.
+
+## STEP, STP, STL und ZIP öffnen
+
+Wähle **Daten → CAD & 3D** am Chassis oder **Zubehör → CAD & 3D** am ausgewählten Teil. Unter **STEP / STL öffnen** die Datei zuordnen. In der Offline-HTML-Datei werden die Modelle von Hand geöffnet. Der [STEP-Import](STEP.txt) über Open CASCADE ist in beiden Ausgaben enthalten.
+
+* STEP nach ISO 10303-21 bis 64 MB und 350.000 Dreiecke nach der Umwandlung. Auch Baugruppen werden in ihrem gemeinsamen Koordinatensystem gelesen.
+* STL in Millimetern, binär oder ASCII, bis 24 MB und 100.000 Dreiecke.
+* ZIP bis 64 MB mit genau einer STEP- oder STP-Datei. Ist keine enthalten, wird eine einzelne STL unterstützt. Für Archive mit mehreren STEP-Dateien die gewünschte Datei einzeln öffnen. Die Größenlimits gelten auch nach dem Entpacken.
+
+Das Modell wird über seine äußeren Grenzen am Ausschnitt zentriert. Die Vorderseite und den Überstand bis zur Montageebene kontrollieren. Sechs Richtungen sind einstellbar. Bei einem asymmetrischen Teil kann eine Korrektur im CAD nötig sein. Der Überstand bezieht sich bei einem rückseitigen Auflagering auf dessen Rückseite. Schaumstoff und Dichtungen können unter Anpressdruck ein anderes Maß haben. Hersteller- und Testwerte können sich in der Bezugsebene unterscheiden.
+
+Die Oberfläche bleibt im lokalen Programmspeicher oder Browserprofil. Bei freien Einbauten bilden Name, Form und Abmessungen den Schlüssel. Eine Änderung von Artikelname oder Maß löst das Teil von der Herstellerzuordnung. Eine reine Verschiebung erhält sie. Originale bei einem Rechnerwechsel selbst sichern.
 
 ## Werkstattdaten
 

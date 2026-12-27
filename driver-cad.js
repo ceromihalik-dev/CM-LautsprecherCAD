@@ -92,8 +92,12 @@ globalThis.Cad3=(()=>{
      return add(add(origin,u,x*width/2),v,y*height/2);
     });
    };
-   if(!view.skipMesh&&item.driver&&globalThis.CadMesh?.has?.(item.driver)){
-    const mesh=globalThis.CadMesh.draw(item.driver,(x,y,z)=>[...xy([x,y,z]),-depth([x,y,z])],item.entry);
+   const descriptor=item.driver||(item.fitting&&globalThis.ModelManager?.fitting(item.fitting));
+   if(!view.skipMesh&&descriptor&&globalThis.CadMesh?.has?.(descriptor)){
+    const mesh=globalThis.CadMesh.draw(descriptor,(x,y,z)=>{
+     const pt=item.driver?[x,y,z]:add(add(at(z),u,x),v,y);
+     return [...xy(pt),-depth(pt)];
+    },item.entry||{x:0,y:0});
     if(typeof mesh==='string'&&mesh.trim()){
      put(at(D/2),mesh);
      continue;

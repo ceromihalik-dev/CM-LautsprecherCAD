@@ -164,7 +164,7 @@
         "outerW": 160,
         "outerH": 110,
         "depth": 55,
-        "x": 220,
+        "x": 199,
         "y": 845,
         "face": "left"
       },
@@ -176,7 +176,7 @@
         "outerW": 160,
         "outerH": 110,
         "depth": 55,
-        "x": 220,
+        "x": 199,
         "y": 845,
         "face": "right"
       }

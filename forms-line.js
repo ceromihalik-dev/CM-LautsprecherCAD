@@ -1,5 +1,5 @@
 'use strict';
-// Folded quarter-wave line and straight, horizontally flared horn.
+// Folded quarter-wave line and horizontally flared horns.
 // In CAD +X goes right, +Y goes to the rear, +Z goes up, all lengths in mm.
 globalThis.LineForms=(()=>{
  const mm=x=>+Number(x).toFixed(5);
@@ -130,19 +130,24 @@ globalThis.LineForms=(()=>{
    return {errors,tips,panels,steps,svg,scad,stats,curve,curveLabel,curveMax};
   }
  };
+ function hornCabinet(p,fields){
+  const c=common(p,fields),{iw,ih,errors,b}=c;
+  const {d,t,form:{throat,rear}}=p;
+  const length=d-rear-2*t,room=(iw-throat)/2;
+  if(length<80)errors.push('Hinter der Mündung fehlen 80 mm freie Hornlänge. Gesamttiefe erhöhen oder Rückkammer verkürzen.');
+  if(room<=t+1)errors.push('Außenbreite für den Hals und beide Hornwangen vergrößern.');
+  if(b&&(iw<b.outer+8||ih<b.outer+8||throat<b.cut+6))errors.push('Treiber und Ausschnitt passen nicht hinter den Hals. Höhe, Außenbreite oder Halsbreite vergrößern.');
+  if(b&&rear<b.depth+8)errors.push('Hinter dem Treiber fehlen mindestens 8 mm Luft bis zur Rückwand.');
+  return {...c,length,room};
+ }
  const horn={
-  name:'Gerades Horn',
+  name:'Gerades Horn',isHorn:true,
   fields:{throat:['Halsbreite innen','mm',30,2500,165],rear:['Rückkammertiefe innen','mm',30,2000,150],
    lossDB:[...lossDB.slice(0,4),.6]},
   init(p){Object.assign(p,{w:590,h:268,d:840,t:18});},
   solve(p){
    const {w,h,d,t,form:z}=p,{throat,rear}=z;
-   const {iw,ih,b,tips,errors,panels,base,cube,plate,front}=common(p,horn.fields);
-   const length=d-rear-2*t,room=(iw-throat)/2;
-   if(length<80)errors.push('Hinter der Mündung fehlen 80 mm freie Hornlänge. Gesamttiefe erhöhen oder Rückkammer verkürzen.');
-   if(room<=t+1)errors.push('Außenbreite für den Hals und beide Hornwangen vergrößern.');
-   if(b&&(iw<b.outer+8||ih<b.outer+8||throat<b.cut+6))errors.push('Treiber und Ausschnitt passen nicht hinter den Hals. Höhe, Außenbreite oder Halsbreite vergrößern.');
-   if(b&&rear<b.depth+8)errors.push('Hinter dem Treiber fehlen mindestens 8 mm Luft bis zur Rückwand.');
+   const {iw,ih,b,tips,errors,panels,base,cube,plate,front,length,room}=hornCabinet(p,horn.fields);
    if(errors.length)return invalid(errors,tips);
    // A cheek is t thick normal to the radiating surface. The two end cuts
    // are parallel. At a constant depth their projected thickness is t/cos θ.
@@ -191,5 +196,111 @@ globalThis.LineForms=(()=>{
    return {errors,tips,panels,steps,svg,scad,stats,curve,curveLabel,curveMax};
   }
  };
- return Object.freeze({tl,horn});
+ // Axial distance starts at the throat. Width is the full opening, constant
+ // height makes each width law an area law. Machine the polygon, then model
+ // that same polygon acoustically instead of the ideal underlying curve.
+ function hornVariant(id,name){
+  const two=id==='horn2';
+  const extra=two?{bend:['Knick ab Hals','%',10,90,55],middle:['Breite am Knick','mm',31,5000,270]}:
+   {segments:['Segmente je Wange','Stk.',3,8,5]};
+  const fields={...horn.fields,...extra};
+  return {name,isHorn:true,fields,init:horn.init,solve:p=>{
+   const {w,h,d,t,form:z}=p,{throat,rear}=z;
+   const {iw,ih,b,tips,errors,panels,base,cube,plate,front,length}=hornCabinet(p,fields);
+   const n=two?2:z.segments;
+   if(!Number.isInteger(n))errors.push('Eine ganze Zahl für die Segmente angeben.');
+   if(two&&(z.middle<=throat||z.middle>=iw-2*t-1))errors.push('Die Knickbreite muss über der Halsbreite liegen und seitlich Platz für beide Wangen lassen.');
+   if(errors.length)return invalid(errors,tips);
+   const axis=Array.from({length:n+1},(_,i)=>two&&i===1?length*z.bend/100:length*i/n);
+   const width=(i,mouth)=>{
+    if(!i)return throat;
+    if(i===n)return mouth;
+    if(two)return z.middle;
+    const u=i/n;
+    return id==='hornexp'?throat*(mouth/throat)**u:((1-u)*Math.sqrt(throat)+u*Math.sqrt(mouth))**2;
+   };
+   // Solve for the mouth including the thickness projected across the
+   // final sloping panel. The outside edge finishes flush at the sidewall.
+   let lo=two?z.middle:throat,hi=iw;
+   for(let j=0;j<56;j++){
+    const m=(lo+hi)/2,slope=(m-width(n-1,m))/(2*(length-axis[n-1]));
+    if(m+2*t*Math.hypot(1,slope)>iw)hi=m;else lo=m;
+   }
+   const mouth=(lo+hi)/2,open=axis.map((_,i)=>width(i,mouth));
+   const angle=axis.slice(1).map((x,i)=>Math.atan2((open[i+1]-open[i])/2,x-axis[i]));
+   const deg=a=>a*180/pi;
+   // At a joint, intersect the two outer surfaces t away from the inner
+   // faces. The cut bisects the change in angle. Ends are square to the axis.
+   const joints=axis.map((x,i)=>{
+    const a=angle[Math.max(0,i-1)],c=angle[Math.min(i,n-1)];
+    const mean=i===0||i===n?0:(a+c)/2;
+    const scale=t/Math.cos(a-mean),y=open[i]/2;
+    return {mean,inside:[x,y],outside:[x-scale*Math.sin(mean),y+scale*Math.cos(mean)]};
+   });
+   const parts=angle.map((theta,i)=>{
+    const a=joints[i],c=joints[i+1],start=theta-a.mean,end=theta-c.mean;
+    const v=t*Math.tan(start),u=t*Math.tan(end);
+    const inner=Math.hypot(axis[i+1]-axis[i],(open[i+1]-open[i])/2);
+    const outer=inner+u-v,blank=inner+Math.max(0,u)-Math.min(0,v);
+    if(c.outside[0]<=a.outside[0]||Math.min(inner,outer)<t||a.outside[1]>=iw/2)
+     errors.push('Wange '+(i+1)+' ist zu kurz oder überschneidet die Außenwand. Tiefe erhöhen oder die Teilung ändern.');
+    return {start,end,inner,outer,blank,poly:[a.inside,c.inside,c.outside,a.outside]};
+   });
+   if(errors.length)return invalid(errors,tips);
+   const slope=Math.tan(angle.at(-1)),wedgeLength=Math.min((length-joints[n-1].outside[0])/2,t/slope);
+   const wedgeWidth=slope*wedgeLength;
+   const wedge=[[length,iw/2],[length-wedgeLength,iw/2],[length-wedgeLength,iw/2-wedgeWidth]];
+   const blanks=parts.map((v,i)=>panel('Wange W'+(i+1)+' Rohling',v.blank,ih,2));
+   // Keep panel indices s1, s4 and s5 stable for accessory placement.
+   panels.unshift(front(ih/2,'Treiberplatte'),panel('Rückwand',iw,ih),blanks[0],panel('Keilleiste Rohling',wedgeLength,ih,2));
+   panels.push(...blanks.slice(1));
+   const polygons=[...parts.map(v=>v.poly),wedge];
+   const prism=pts=>'translate([0,0,'+mm(t)+']) linear_extrude(height='+mm(ih)+') polygon(points='+JSON.stringify(pts.map(q=>q.map(mm)))+');\n';
+   // Extrude the assembled wall as one contour. Rounding the intersection of
+   // a separate wedge and the cheek could otherwise create a hairline gap.
+   const assembled=[...joints.map(j=>j.inside),...wedge,...joints.slice(0,-1).reverse().map(j=>j.outside)];
+   const scad=base+plate(length,h/2)+cube(t,d-t,t,iw,t,ih)+[-1,1].map(side=>
+    prism(assembled.map(([x,y])=>[w/2+side*y,length-x]))).join('');
+   const hornTable=[['Wange','Ende ab Hals mm','Breite dort mm','Innen mm','Außen mm','Rohling mm','Schnitt Hals °','Schnitt Mund °'],
+    ...parts.map((v,i)=>['W'+(i+1),axis[i+1],open[i+1],v.inner,v.outer,v.blank,deg(v.start),deg(v.end)])];
+   const pipes=[];
+   let volume=0;
+   for(let i=0;i<n;i++){
+    const dx=axis[i+1]-axis[i],steps=Math.ceil(128*dx/length);
+    volume+=dx*ih*(open[i]+open[i+1])/2;
+    for(let j=0;j<steps;j++)pipes.push([dx/steps,ih*(open[i]+(open[i+1]-open[i])*(j+.5)/steps)]);
+   }
+   const {curve,curveLabel,curveMax,info}=acoustics(pipes,z.lossDB,Math.max(ih,mouth));
+   const stats=[['Hornlänge',unit(length)],['Halsfläche',unit(throat*ih/100,'cm²')],['Mundfläche',unit(mouth*ih/100,'cm²')],
+    ['Flächenverhältnis',num(mouth/throat,2)+' ×'],['Winkel je Seite am Mund',num(deg(angle.at(-1)),2)+'°'],
+    ['Rückkammer brutto',unit(iw*ih*rear/1e6,'l')],['Luft im Horn',unit(volume/1e6,'l')],['Quergrenze ca.',unit(curveMax,'Hz',0)]];
+   if(b.sd)stats.push(['Halsfläche / Sd',num(throat*ih/(100*b.sd),2)+' ×']);
+   tips.push(info,'Die Kurve folgt den geraden Brettsegmenten bei konstanter Innenhöhe. Treiber, Rückkammer und Volumen vor der Membran sind im Modell nicht enthalten.');
+   if(Math.max(...angle)>pi/6)tips.push('Große Aufweitung. Die ebene Wellenausbreitung ist hier nur eine grobe Näherung.');
+   if(b.sd&&throat*ih>200*b.sd)tips.push('Die Halsfläche ist größer als das Doppelte von Sd. Die Ankopplung des Chassis am Prototyp messen.');
+   if(two&&Math.abs(angle[0]-angle[1])<pi/360)tips.push('Der Knick ist fast gerade. Für zwei deutlich verschiedene Steigungen die Knickbreite ändern.');
+   const steps=['Boden und Deckel zwischen die durchgehenden Seiten setzen. Die Mündung bleibt vorn offen.',
+    'Treiberplatte '+unit(length)+' hinter die Vorderkante setzen. Chassis von der Rückkammer aus montieren. Ausschnitt, Membranfreiheit und Befestigung vorher prüfen.',
+    'W1 bis W'+n+' pro Seite vom Hals zur Mündung anordnen. Jeweils zwei spiegelbildliche Rohlinge mit '+unit(ih)+' Höhe zuschneiden. Schnittmaße aus Hornwangen.csv übernehmen.',
+    'Beide Enden jeder Wange aus dem rechten Winkel schrägen. Bei positivem Winkel liegt der Schnitt außen weiter zum Mund, bei negativem weiter zum Hals. Die Innenfläche zeigt in den Schallkanal.',
+    'Halsweite '+unit(throat)+' einstellen. An jeder Station die lichte Breite prüfen. Beide Wangen mit Boden, Deckel und Treiberplatte luftdicht verleimen.',
+    'Zwei Keilleisten an der Mündung zwischen Wangen und Seiten setzen. Dicke von vorn nach hinten über '+unit(wedgeLength,'mm',2)+' von 0 auf '+unit(wedgeWidth,'mm',2)+' erhöhen. Rückwand mit umlaufender Dichtung abnehmbar montieren.'];
+   const svg=graphic(name+' · Draufsicht',d,w,'Tiefe '+unit(d),'Breite '+unit(w),
+    [['1   Mündung',unit(mouth,'mm',2)],['2   Hals',unit(throat)],['3   Rückkammer',unit(rear)],['Hornlänge',unit(length)],['Innenhöhe',unit(ih)],['Segmente je Seite',n],['Erster Stoß ab Hals',unit(axis[1],'mm',2)],['Breite am Stoß',unit(open[1],'mm',2)]],
+    ({box,shape,tag,route})=>{
+     box(0,0,d,t);box(0,w-t,d,t);box(d-t,t,t,iw);box(length,t,t,iw);
+     for(const poly of polygons)for(const side of [-1,1])shape(poly.map(([x,y])=>[length-x,w/2+side*y]));
+     box(length,(w-b.cut)/2,t,b.cut,'white');
+     const p=length+t;
+     shape([[p,w/2-b.cut/2],[p+b.depth,w/2-b.cut/5],[p+b.depth,w/2+b.cut/5],[p,w/2+b.cut/2]],'#6b7d8c');
+     box(p,(w-b.outer)/2,4,b.outer,'#344e64');
+     route([[length,w/2],[0,w/2]]);tag(0,w/2,1);tag(length,w/2,2);tag(p+rear/2,w*.2,3);
+    });
+   return {errors,tips,panels,steps,svg,scad,stats,curve,curveLabel,curveMax,hornTable};
+  }};
+ }
+ const hornexp=hornVariant('hornexp','Exponentialhorn');
+ const horncone=hornVariant('horncone','Konisches Flächenprofil');
+ const horn2=hornVariant('horn2','Zweistufiges Horn');
+ return Object.freeze({tl,horn,hornexp,horncone,horn2});
 })();

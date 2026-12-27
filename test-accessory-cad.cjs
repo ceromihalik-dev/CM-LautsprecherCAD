@@ -68,7 +68,7 @@ assert(lineFiles['Plattensatz.scad']&&!lineFiles['Gehaeuse.scad']&&!lineFiles['G
 assert.match(lineFiles['Teil-02.svg'],/width="64" height="44"/);
 assert.match(lineFiles['Teil-04.dxf'],/CIRCLE/);
 assert.match(lineFiles['Zubehoer.csv'],/;2;4/);report('tl',lineFiles);
-for(const id of ['bp4','bp6','horn','open','dipole','wdipole']){
+for(const id of ['bp4','bp6','horn','hornexp','horncone','horn2','open','dipole','wdipole']){
  const q=Forms.init(structuredClone(base),id);
  const face=Accessories.faces(q,Forms.solve(q))[0];
  q.accessories=[cut(face.id,face.w*.22,face.h*.19,18,18,'circle')];

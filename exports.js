@@ -336,6 +336,10 @@ for (kante = trennboeden)
       accessoryLists(p,solved.panels,result);
       result['Plattensatz.scad']=flatScad(p,solved.panels);
     }else result['Gehaeuse.scad']=solved.scad;
+    if(solved.hornTable){
+      result['Hornwangen.csv']=csv(solved.hornTable);
+      result['Hornschnitt.svg']=solved.svg;
+    }
     result['Montage.txt']=[Forms.defs[p.form.id].name,'',...solved.steps,'',...solved.tips,
       ...(p.accessories?.length?['','Plattensatz.scad zeigt die einzelnen Platten und Rohlinge einer Box nebeneinander. Zubehöröffnungen auf Platten mit Stückzahl größer eins gelten für jedes Exemplar.']:[])].join('\r\n');
     return result;

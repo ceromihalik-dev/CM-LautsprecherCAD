@@ -1,6 +1,6 @@
 # Gehäuse für die Werkstatt
 
-In Version 0.2.2 enthält das Werkstattpaket den bearbeitbaren Entwurf `Entwurf.cmls`, die `Bauanleitung.html`, die Chassisliste und den Ordner `Gehaeuse`. Bei berechneter [Frequenzweiche](crossover.md) kommen Verdrahtung, Schaltplan, Stückliste und Platinenunterlagen im Ordner `Weiche` hinzu. Unter **Exportieren** kannst du Bauplan und Anleitung auch als PDF ausgeben.
+In Version 0.2.3 enthält das Werkstattpaket den bearbeitbaren Entwurf `Entwurf.cmls`, die `Bauanleitung.html`, die Chassisliste und den Ordner `Gehaeuse`. Bei berechneter [Frequenzweiche](crossover.md) kommen Verdrahtung, Schaltplan, Stückliste und Platinenunterlagen im Ordner `Weiche` hinzu. Unter **Exportieren** kannst du Bauplan und Anleitung auch als PDF ausgeben.
 
 ## Vom Entwurf nach CM Nesting
 
@@ -27,7 +27,7 @@ Die CSV-Dateien verwenden UTF-8, Semikolon als Spaltentrenner und Dezimalkomma. 
 
 * Bei [drei oder vier Wegen](chambers.md) kommen je Box zwei oder drei Trennböden hinzu. `Trennboeden.csv` gibt die Lage ab Gehäuseoberseite an. Im Werkstattpaket stehen die Volumina in `Kammern.csv` und bei berechenbarem Modell die Kurven in `Mehrwege-Simulation.csv`.
 * Mit Zubehör erhalten die Seiten, Boden und Deckel der rechteckigen Box eigene Zeichnungen. `Zubehoer.csv` enthält Maße und Stückzahlen. Die [Plattenausrichtung](accessories-cad.md) bestimmt die Lage der Durchbrüche.
-* Für die sieben Sonderbauformen gibt es eigene Plattensätze und `Montage.txt`. Die Anleitungen erläutern [Bandpass vierter und sechster Ordnung](forms-bp.md), [Transmissionline und gerades Horn](forms-line.md) sowie [offene Schallwand, H- und W-Dipol](forms-open.md). Die Dateien heißen `Teil-01.dxf`, `Teil-01.svg` und entsprechend fortlaufend. Die Ausgabe enthält kein STL. Bei Zubehör ersetzt `Plattensatz.scad` das montierte OpenSCAD-Modell. Wiederholte Platten erhalten die gleichen Öffnungen. Schrägen und Gehrungen an den Rohlingen separat herstellen.
+* Für die zehn Sonderbauformen gibt es eigene Plattensätze und `Montage.txt`. Die Anleitungen erläutern [Bandpass vierter und sechster Ordnung](forms-bp.md), [Transmissionline und vier Hornvarianten](forms-line.md) sowie [offene Schallwand, H- und W-Dipol](forms-open.md). Die Dateien heißen `Teil-01.dxf`, `Teil-01.svg` und entsprechend fortlaufend. Die Ausgabe enthält kein STL. Bei Zubehör ersetzt `Plattensatz.scad` das montierte OpenSCAD-Modell. Wiederholte Platten erhalten die gleichen Öffnungen. Schrägen und Gehrungen an den Rohlingen separat herstellen.
 
 ## Kontrollbeispiel
 

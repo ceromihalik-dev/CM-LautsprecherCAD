@@ -1,6 +1,8 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 require('./forms-line.js');
+require('./forms.js');
+require('./exports.js');
 const bass=require('./drivers.json').find(d=>d.model==='SPH-170'&&d.brand==='MONACOR');
 const near=(x,y,tol=1e-8)=>assert(Math.abs(x-y)<tol,x+' ≠ '+y);
 function fixture(id){
@@ -14,7 +16,7 @@ for(const [id,form] of Object.entries(LineForms)){
  const p=fixture(id),before=JSON.stringify(p),r=form.solve(p);
  assert.equal(JSON.stringify(p),before);
  assert.deepEqual(r.errors,[]);
- assert.equal(r.panels.reduce((s,q)=>s+q.qty,0),id==='tl'?7:10);
+ assert.equal(r.panels.reduce((s,q)=>s+q.qty,0),id==='tl'?7:id==='horn'?10:8+2*(r.hornTable.length-1));
  const holes=r.panels.flatMap(q=>q.holes);
  assert.equal(holes.length,1);assert.equal(holes[0].d,150);
  for(const q of r.panels){
@@ -58,11 +60,11 @@ assert(altered(h,{throat:200}).curve(140)!==horn.curve(140));
 for(const invalid of [{throat:120},{throat:550},{rear:800},{rear:55}])assert(altered(h,invalid).errors.length>0);
 // Independent, finer spatial mesh using right-end pressure/flow propagation
 // with midpoint areas. The 64-section implementation should converge to it.
-function hornReference(f){
+function hornReference(f,profile=u=>h.form.throat+2*run*u){
  let a=0,b=0,c=1,d=0;
  const n=1024,step=length/n/1000,phase=2*Math.PI*f*step/343,alpha=step*h.form.lossDB*Math.LN10/20;
  for(let j=n-1;j>=0;j--){
-  const area=(h.h-2*h.t)*(h.form.throat+2*run*(j+.5)/n)*1e-6;
+  const area=(h.h-2*h.t)*profile((j+.5)/n)*1e-6;
   const z=1.2*343/area;
   const x=Math.cosh(alpha)*Math.cos(phase),y=Math.sinh(alpha)*Math.sin(phase);
   const u=Math.sinh(alpha)*Math.cos(phase),v=Math.cosh(alpha)*Math.sin(phase);
@@ -71,4 +73,64 @@ function hornReference(f){
  return -20*Math.log10(Math.hypot(c,d));
 }
 for(const f of [10,40,100,120,155,200,250,300,330])near(horn.curve(f),hornReference(f),.03);
-console.log('PASS · Transmissionline und Horn, analytische Viertelwellenleitung, 1024-Segment-Vergleich, Einbaugrenzen, Zuschnitt und Rohlinge');
+const profiles=['hornexp','horncone','horn2'];
+const curves=new Set();
+for(const id of profiles){
+ const q=fixture(id),v=Forms.solve(q),data=v.hornTable.slice(1);
+ assert.deepEqual(Forms.read(q,q.form),q.form);
+ assert.deepEqual(q.form,Forms.hornProfile(h,id));
+ assert.deepEqual(Forms.hornProfile(q,'horn'),h.form);
+ assert.deepEqual(v.panels.slice(4,6).map(x=>x.name),['Seite','Boden und Deckel']);
+ const files=Plans.files(q,v.panels);
+ assert.equal(files['Gehaeuse.scad'],v.scad);
+ assert.equal(files['Hornschnitt.svg'],v.svg);
+ assert.equal(files['Hornwangen.csv'].trim().split('\r\n').length,data.length+1);
+ assert.equal(JSON.parse(files['Projekt.cmnest']).files.length,v.panels.length);
+ assert.equal(data.length,id==='horn2'?2:q.form.segments);
+ const mouth=data.at(-1)[2],widths=[q.form.throat,...data.map(a=>a[2])],dist=[0,...data.map(a=>a[1])];
+ const at=u=>{
+  const x=length*u,j=dist.findIndex(d=>d>=x);
+  return x===0?widths[0]:widths[j-1]+(widths[j]-widths[j-1])*(x-dist[j-1])/(dist[j]-dist[j-1]);
+ };
+ near(dist.at(-1),length);
+ // Check all stations, including the contact at the side and miter offsets.
+ const rad=a=>a*Math.PI/180;
+ near(mouth+2*q.t/Math.cos(rad(data.at(-1)[7])),q.w-2*q.t);
+ data.forEach(([key,x,width,inner,outer,raw,first,last],i)=>{
+  const u=x/length;
+  if(id==='hornexp')near(width,q.form.throat*(mouth/q.form.throat)**u);
+  if(id==='horncone')near(Math.sqrt(width),Math.sqrt(q.form.throat)*(1-u)+Math.sqrt(mouth)*u);
+  if(id==='horn2'&&!i){near(width,q.form.middle);near(u,q.form.bend/100);}
+  const a=q.t*Math.tan(rad(first)),b=q.t*Math.tan(rad(last));
+  near(inner,Math.hypot(x-dist[i],(width-widths[i])/2));
+  near(outer,inner+b-a);
+  near(raw,Math.max(0,inner,inner+b,a)-Math.min(0,a));
+  if(i)near(first,-data[i-1][7]);
+  const blank=v.panels.find(x=>x.name==='Wange '+key+' Rohling');
+  near(blank.w,raw);near(blank.h,q.h-2*q.t);assert.equal(blank.qty,2);
+ });
+ for(const f of [10,40,90,120,165,200,270,330])near(v.curve(f),hornReference(f,at),.025);
+ curves.add(v.curve(140));
+ if(id==='horn2'){
+  for(const z of [{middle:145},{middle:520},{bend:91}])assert(altered(q,z).errors.length>0);
+  assert.notEqual(altered(q,{bend:40}).curve(100),v.curve(100));
+  const concave=altered(q,{middle:440});
+  assert.deepEqual(concave.errors,[]);
+  assert(concave.hornTable[1][7]>0&&concave.hornTable[2][6]<0);
+ }else{
+  for(const n of [2,3.5,9]){
+   assert.throws(()=>Forms.read(q,{...q.form,segments:n}));
+   assert(altered(q,{segments:n}).errors.length>0);
+  }
+  for(let n=3;n<=8;n++){
+   const k=altered(q,{segments:n});
+   assert.deepEqual(k.errors,[]);
+   assert.equal(k.hornTable.length,n+1);
+   assert.equal(k.panels.length,n+5);
+  }
+  assert(altered({...q,d:275},{segments:8}).errors.length>0);
+ }
+}
+assert.equal(curves.size,3);
+assert.throws(()=>Forms.hornProfile(h,'tl'));
+console.log('PASS · Transmissionline und vier Hornprofile, Referenzkurven mit 1024 Abschnitten, Gehrungen, Zuschnitt, CSV, CM Nesting und CAD');

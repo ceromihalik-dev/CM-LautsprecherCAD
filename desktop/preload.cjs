@@ -1,5 +1,6 @@
 const {contextBridge,ipcRenderer}=require('electron');
 contextBridge.exposeInMainWorld('desktopAPI',{
+ model:id=>ipcRenderer.invoke('model',id),
  source:url=>ipcRenderer.invoke('source',url),
  save:(name,data)=>ipcRenderer.invoke('save',name,data),
  pdf:name=>ipcRenderer.invoke('pdf',name),

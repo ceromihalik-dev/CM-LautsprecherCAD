@@ -1,8 +1,8 @@
-CM LautsprecherCAD 0.2.2
+CM LautsprecherCAD 0.2.3
 
 Öffne unter Neu eine Vorlage oder lade eine .cmls-Datei.
 Ändere die Bestückung über Chassis und die Stückzahl über + und −.
-Gleiche Chassis eines Wegs teilen sich den Ausgang der Frequenzweiche.
+Jedes Chassis hat ein Lötaugenpaar. Keine externen Brücken setzen.
 Bei 2 × 2 liegen zwei Stränge parallel, mit je zwei Chassis in Reihe.
 
 Unter Schallwand ändern die Pfeile die Reihenfolge. Zum Verschieben eines
@@ -11,11 +11,15 @@ Bei drei und vier Wegen wandern die Kammern mit. Die automatische Weiche
 liefert Startwerte. Messe vor der Fertigung alle Wege im Gehäuse.
 
 Unter Zubehör eine Fläche wählen und die Teile auf das Holz ziehen.
+Mit Fang an der Mitte oder am Gegenstück einrasten. Alt setzt den Fang aus.
+Gegenüber kopieren erzeugt den zweiten Griff mit gleichem Abstand zur Front.
 Passe Ausschnitte und Einbaumaße ans Original an. Der Regler Einbauten
 berücksichtigt die von dir eingegebene Verdrängung in Litern.
 
 Unter CAD innen siehst du die Lage von Chassis und Zubehör.
-Daten → CAD & 3D öffnet Zeichnungen und den lokalen STL-Import.
+Daten → CAD & 3D öffnet Zeichnungen und den STEP- und STL-Import.
+Die Windows-App lädt Herstellerdateien im Hintergrund, insgesamt rund 206 MB.
+Unter CAD innen → 3D-Modellverwaltung lässt sich der Abruf abschalten.
 
 Unter Exportieren findest du die Werkstattdateien und den Einkauf.
 Die Bezugsquellen unterscheiden Artikelbeispiele und Händlersuchen.

@@ -26,7 +26,7 @@
  }
 
  // Net names are shared by the circuit model, physical board and SPICE export.
- function design({freqs,order,ohms,boxes=1,polarities}={}){
+ function design({freqs,order,ohms,boxes=1,polarities,ways}={}){
    if(!Array.isArray(ohms)||![3,4].includes(ohms.length)||!Array.isArray(freqs)||freqs.length!==ohms.length-1||
       ![1,2].includes(order)||!Number.isInteger(boxes)||boxes<1||boxes>100||
       !Array.from(ohms).every(r=>between(r,1e-5,1e4))||
@@ -45,7 +45,7 @@
        if(!(Number.isFinite(v)&&v>0))throw RangeError('Unzulässiger Bauteilwert.');
        const ref=type+(++counts[type]),coil=type==='L';
        const value=coil?fmt(v*1e3)+' mH':fmt(v*1e6)+' µF';
-       const description='Weg '+(i+1)+' · '+(what==='series'?'in Reihe':'parallel zum Chassis')+' · '+(coil?'Spule, Raster 50 mm':'bipolar, Raster 35 mm');
+       const description='Weg '+(i+1)+' · '+(what==='series'?'in Reihe':'parallel zur Last')+' · '+(coil?'Spule, Raster 50 mm':'bipolar, Raster 35 mm');
        raw[ref]=v;
        const item={ref,value,description};
        parts.push(item);row[what].push({...item,v,type});
@@ -70,9 +70,6 @@
      row.shunt.forEach(v=>{v.a=row.out;v.b='RET';});
      return row;
    });
-   const pins=i=>polarities[i]<0?'1 an − und 2 an +':'1 an + und 2 an −';
-   parts.push({ref:'J1',value:'Eingang',description:'Verstärker · 1 an + und 2 an −'},
-    ...rows.map(({i,name})=>({ref:'J'+(i+2),value:'Weg '+(i+1),description:name+' · '+pins(i)})));
    function point(f,loads){
      if(!between(f,1e-4,1e8))throw RangeError('Positive Frequenz von 0,0001 Hz bis 100 MHz angeben.');
      if(loads!=null&&(!Array.isArray(loads)||loads.length!==n))throw RangeError('Für jeden Weg die komplexe Impedanz angeben.');
@@ -105,13 +102,73 @@
      'Butterworth, '+order+'. Ordnung je Flanke. Die Bandpässe verwenden abgestimmte LC-Kreise. Trennfrequenzen, Belastbarkeit und Polung anhand der realen Chassis prüfen.',
      'Prototyp mit Sollwerten. Vor der Fertigung Bauteilgrößen, Strom, Spannungsfestigkeit, Spulenwiderstände und Einbauplatz prüfen.'
    ];
+   const expanded=prepareOutputs(rows,ways,polarities);
+   const drawing=fabricate({rows,order,parts,polarities,freqs,ohms,boxes,notes,minimum,expanded});
+   return {...drawing,raw,notes,point,response,impedance,minimum};
+ }
+
+ // Adapt the existing two-way part numbers and nets without recalculating the filter.
+ function twoWay({ways,boxes,order,freq,ohms,parts,raw,minimum,notes}){
+   const polarities=[1,order===2?-1:1];
+   const rows=ohms.map((r,i)=>{
+     const out=i?'HIGH':'LOW',name=i?'Hochpass':'Tiefpass';
+     const element=(ref,a,b)=>({...parts.find(p=>p.ref===ref),type:ref[0],v:raw[ref],a,b});
+     return {i,r,name,out,series:[element(i?'C2':'L1','IN',out)],
+       shunt:order===2?[element(i?'L2':'C1',out,'RET')]:[]};
+   });
+   if(!prepareOutputs(rows,ways,polarities))return null;
+   for(const p of parts)p.description=p.description.replace(/zum (Tief|Hoch)töner/,'zur Last');
+   return fabricate({rows,order,parts,polarities,freqs:[freq],ohms,boxes,notes,minimum,expanded:true});
+ }
+
+ // A conductor inside a series string is a private net, never RET. The next
+ // branch starts at the filter output again. This list also drives SPICE and BOM.
+ function prepareOutputs(rows,ways,polarities){
+   if(ways==null)return false;
+   if(!globalThis.Wiring&&typeof require==='function')require('./wiring.js');
+   if(!Array.isArray(ways)||ways.length!==rows.length||
+     !Array.from(ways).every(g=>g&&Number.isInteger(g.qty)&&g.qty>0&&g.qty<=10)||
+     ways.reduce((count,g)=>count+g.qty,0)>12)
+     throw RangeError('Je Weg 1 bis 10 Chassis angeben, insgesamt höchstens 12 je Platine.');
+   const expanded=ways.some(g=>g.qty>1);
+   for(const row of rows){
+     const {i,r,out}=row,{qty,wire,ohm,driver}=ways[i];
+     const {branches,series}=Wiring.shape(qty,wire);
+     const z=driver?.ohm??r*branches/series;
+     if(!(Number.isFinite(z)&&z>0)||Math.abs(z*series/branches-r)>1e-8*r||
+        (ohm!=null&&(!Number.isFinite(ohm)||Math.abs(ohm-r)>1e-8*r)))
+       throw RangeError('Last und Verschaltung für Weg '+(i+1)+' stimmen nicht überein.');
+     if(!expanded)continue;
+     row.branches=branches;row.perBranch=series;
+     row.outputs=Array.from({length:qty},(_,k)=>{
+       const local=k%series,ref=Wiring.ref(i,qty,k);
+       const joint=n=>'LINK'+(i+1)+'_'+n;
+       return {ref,way:i+1,position:k+1,branch:Math.floor(k/series)+1,polarity:polarities[i],ohm:z,
+         a:local===0?out:joint(k),b:local===series-1?'RET':joint(k+1)};
+     });
+   }
+   return expanded;
+ }
+
+ function fabricate({rows,order,parts,polarities,freqs,ohms,boxes,notes,minimum,expanded}){
+   if(!Number.isInteger(boxes)||boxes<1||boxes>100)throw RangeError('1 bis 100 Gehäuse angeben.');
+   const n=rows.length,outputs=rows.flatMap(row=>row.outputs||[]);
+   const pins=i=>polarities[i]<0?'1 an − und 2 an +':'1 an + und 2 an −';
+   parts.push({ref:'J1',value:'Eingang',description:'Verstärker · 1 an + und 2 an −'});
+   if(expanded){
+     outputs.forEach(({ref,way,branch},i)=>parts.push({ref,value:'Weg '+way,
+       description:'Chassis D'+(i+1)+' · Strang '+branch+' · '+pins(way-1)}));
+   }else{
+     for(const {i,name} of rows)parts.push({ref:'J'+(i+2),value:'Weg '+(i+1),description:name+' · '+pins(i)});
+   }
    const schematic=schematicSvg(rows,polarities,freqs);
-   const pcb=layout(rows,two);
+   const pcb=layout(rows,order===2);
    const board=boardSvg(pcb),dim=[pcb.W,pcb.H];
    const spice=['* CM LautsprecherCAD - '+n+'-way crossover, nominal resistive loads','V1 IN 0 AC 1'];
-   for(const {i,r,out,series,shunt} of rows){
+   for(const {i,r,out,series,shunt,outputs} of rows){
      for(const v of [...series,...shunt])spice.push([v.ref,v.a,v.b==='RET'?'0':v.b,v.v].join(' '));
-     spice.push('R'+(i+1)+' '+out+' 0 '+r);
+     if(outputs)for(const {ref,a,b,ohm} of outputs)spice.push(['R'+ref,a,b==='RET'?'0':b,ohm].join(' '));
+     else spice.push('R'+(i+1)+' '+out+' 0 '+r);
    }
    spice.push('.ac dec 100 10 100000','.print ac '+rows.map(({out})=>'vdb('+out+')').join(' '),'.end','');
    const details=[
@@ -121,7 +178,11 @@
      'Nennlasten je Weg in Ω · '+ohms.map(fmt).join(' / '),
      'Kleinster berechneter Impedanzbetrag im Raster von 20 Hz bis 20 kHz · '+fmt(minimum.ohm)+' Ω bei '+fmt(minimum.hz)+' Hz.',
      'Die SPICE-Netzliste zeigt die ungepolten Filterausgänge. Polung am jeweiligen Lautsprecheranschluss umsetzen.',
-     'Oberes Lötauge an J1 bis J'+(n+1)+' ist Pin 1 (+), unteres ist Pin 2 (−, gemeinsamer Rückleiter zum Verstärker).',
+     ...(expanded?[
+       'J1 ist der Verstärkereingang. Jedes Chassis mit zwei eigenen Leitungen direkt an sein Lötaugenpaar anschließen. Pin 1 liegt oben, Pin 2 unten. Raster 10 mm.',
+       'Die Leiterbahnen bilden die Reihen- und Parallelschaltung. Keine zusätzlichen Brücken setzen. Pin 2 kann mitten in einer Reihenschaltung liegen und darf dann nicht mit RET verbunden werden.',
+       ...outputs.map(({ref,a,b,ohm})=>ref+'.1 = '+a+'    '+ref+'.2 = '+b+'    '+fmt(ohm)+' Ω je Chassis'),''
+     ]:['Oberes Lötauge an J1 bis J'+(n+1)+' ist Pin 1 (+), unteres ist Pin 2 (−, gemeinsamer Rückleiter zum Verstärker).']),
      ...parts.map(p=>p.ref+'  '+p.value+'  '+p.description),'',
      'Platine '+dim.join(' × ')+' mm, FR4 1,6 mm. Zwei Kupferlagen, 3 mm Leiterbahnen unten, oben nur Lötaugen. Kupferdicke nach Strom und Erwärmung wählen.',
      'Bohrungen 1,6 mm für Bauteile, 2 mm für Anschlussdrähte, Lötaugen Ø 5 mm. Vier mechanische Bohrungen Ø 3,2 mm im Abstand von 5 mm zu den Kanten.',
@@ -136,7 +197,7 @@
      'Stueckliste.csv':'\ufeffReferenz;Je Platine;Gesamt;Wert;Beschreibung\r\n'+parts.map(p=>[p.ref,1,boxes,p.value,p.description].join(';')).join('\r\n')+'\r\n',
      'Hinweise.txt':details.join('\r\n')+'\r\n','Weiche.cir':spice.join('\n'),'Weiche.kicad_pcb':kicad(pcb),...cam(pcb)
    };
-   return {parts,raw,polarities,schematic,board,dim,notes,files,point,response,impedance,minimum};
+   return {parts,polarities,schematic,board,dim,files,...(expanded?{outputs}:{})};
  }
   const ink='#203249', muted='#50657c', teal='#007b75', blue='#285db4';
 
@@ -192,23 +253,27 @@
 
  function schematicSvg(rows,polarities,freqs){
    const H=rows.length*154+28;
+   const pitch=54,origin=740,maxQty=Math.max(...rows.map(r=>r.outputs?.length||1));
+   const W=Math.max(840,origin+pitch*(maxQty-1)+42);
    const symbol=(v,x,y,rotate,col)=>{
      const shape=v.type==='L'?'M-24 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0':'M-24 0H-5M-5 -12V12M5 -12V12M5 0H24';
      return '<path transform="translate('+x+' '+y+') rotate('+rotate+')" d="'+shape+'" stroke="'+col+'" fill="none" stroke-width="2.6"/>';
    };
    let s='';
-   for(const {i,r,name,series,shunt} of rows){
+   for(const {i,r,name,series,shunt,outputs,branches,perBranch} of rows){
      const y=i*154,c=i%2?blue:teal,top=y+68,bottom=y+132;
      const band=(i===freqs.length?'ab ':i?'':'bis ')+(i?fmt(freqs[i-1])+' Hz':'')+(i&&i<freqs.length?' bis ':'')+(i<freqs.length?fmt(freqs[i])+' Hz':'');
-     s+=rect(6,y+4,828,146,i%2?'#f3f7ff':'#effaf8',i%2?'#dce7fb':'#d5ebe7',1,10);
-     s+=text(22,y+26,'Weg '+(i+1)+' · '+name,16,c,700,'start')+text(813,y+26,band+' · '+fmt(r)+' Ω',16,c,700,'end');
+     s+=rect(6,y+4,W-12,146,i%2?'#f3f7ff':'#effaf8',i%2?'#dce7fb':'#d5ebe7',1,10);
+     const connection=outputs?'  ·  '+branches+(branches===1?' Strang':' Stränge')+' mit je '+perBranch+' Chassis':'';
+     s+=text(22,y+26,'Weg '+(i+1)+' · '+name+connection,16,c,700,'start')+text(W-27,y+26,band+' · '+fmt(r)+' Ω',16,c,700,'end');
      let x=84;
      series.forEach((v,j)=>{
        const cx=series.length>1?166+j*158:245;
        s+=path([[x,top],[cx-24,top]],ink,2.1)+symbol(v,cx,top,0,c)+text(cx,top-18,v.ref+' · '+v.value,14,ink,600);
        x=cx+24;
      });
-     s+=path([[x,top],[726,top]],ink,2.1)+path([[84,bottom],[726,bottom]],ink,2.1);
+     const end=outputs?origin+(outputs.length-1)*pitch:726;
+     s+=path([[x,top],[outputs?end-(perBranch-1)*pitch:end,top]],ink,2.1)+path([[84,bottom],[end,bottom]],ink,2.1);
      shunt.forEach((v,j)=>{
        const cx=shunt.length>1?404+j*161:480;
        s+=path([[cx,top],[cx,top+8]],ink,2.1)+path([[cx,bottom-8],[cx,bottom]],ink,2.1)+symbol(v,cx,top+32,90,c);
@@ -216,27 +281,59 @@
      });
      for(const pin of [1,2]){
        const py=pin===1?top:bottom;
-       for(const px of [84,726])s+=dot(px,py,4.7,ink)+dot(px,py,2.3,'white');
+       for(const px of outputs?[84]:[84,726])s+=dot(px,py,4.7,ink)+dot(px,py,2.3,'white');
        s+=text(72,py+5,'J1.'+pin+'  '+(pin===1?'+':'−'),14,ink,600,'end');
-       s+=text(739,py+5,'J'+(i+2)+'.'+pin+'   W'+(i+1)+' '+((pin===1)===(polarities[i]>0)?'+':'−'),14,ink,600,'start');
+       if(!outputs)s+=text(739,py+5,'J'+(i+2)+'.'+pin+'   W'+(i+1)+' '+((pin===1)===(polarities[i]>0)?'+':'−'),14,ink,600,'start');
      }
+     if(outputs)outputs.forEach(({ref,a,b,polarity},k)=>{
+       const cx=origin+k*pitch,upper=top+11,lower=bottom-11,mid=cx+pitch/2;
+       if(a===rows[i].out)s+=path([[cx,top],[cx,upper]],ink,2.1)+dot(cx,top,3,ink);
+       if(b==='RET')s+=path([[cx,lower],[cx,bottom]],ink,2.1)+dot(cx,bottom,3,ink);
+       else s+=path([[cx,lower],[mid,lower],[mid,upper],[cx+pitch,upper]],ink,2.1);
+       s+=text(cx,top+37,ref,14,c,700);
+       for(const py of [upper,lower]){
+         s+=dot(cx,py,4.7,ink)+dot(cx,py,2.3,'white');
+         s+=text(cx+(py===upper?12:-12),py+5,(py===upper)===(polarity>0)?'+':'−',15,ink,700);
+       }
+     });
    }
-   return svg(840,H,s+text(420,H-8,'J1 ist der gemeinsame Eingang. W1 bis W'+rows.length+' zeigen die Polung der Chassis.',14,muted),'Schaltplan der passiven Mehrwegeweiche');
+   const footer=maxQty>1?'J1 vom Verstärker · Pin 1 oben · Pin 2 unten · + und − zeigen die Anschlüsse am Chassis.':
+     'J1 ist der gemeinsame Eingang. W1 bis W'+rows.length+' zeigen die Polung der Chassis.';
+   return svg(W,H,s+text(W/2,H-8,footer,14,muted),'Schaltplan der passiven Mehrwegeweiche');
  }
 
  function layout(rows,two){
-   const W=two?236:164,H=58*rows.length+34;
+   const maxQty=Math.max(...rows.map(r=>r.outputs?.length||1)),expanded=maxQty>1;
+   const compact=rows.length===2,pitch=18,first=compact?(two?132:92):(two?206:140);
+   const W=expanded?first+(maxQty-1)*pitch+20:two?236:164,H=58*rows.length+34;
    const holes=[[5,5],[W-5,5],[W-5,H-5],[5,H-5]],edges=[[0,0],[W,0],[W,H],[0,H],[0,0]];
    const nets=['','IN','RET',...rows.map(r=>r.out),...rows.filter(r=>r.series.length===2).map(r=>'MID'+(r.i+1))];
+   for(const row of rows)for(const {b} of row.outputs||[])if(b!=='RET')nets.push(b);
    const pads=[],components=[],lines=[],silk=[];
-   const link=(name,...p)=>lines.push({net:nets.indexOf(name),p});
+   const link=(name,...p)=>{
+     const net=nets.indexOf(name);
+     if(net<1||p.length<2)throw Error('Fehlende Leiterbahn');
+     lines.push({net,p});
+   };
    const strokes={
      L:[[[0,0],[0,4],[2,4]]],C:[[[2,0],[0,0],[0,4],[2,4]]],J:[[[0,0],[2,0],[2,4],[0,4],[0,3]]],
+     A:[[[0,4],[0,1],[1,0],[2,1],[2,4]],[[0,2],[2,2]]],
+     B:[[[0,0],[1.5,0],[2,.5],[2,1.5],[1.5,2],[2,2.5],[2,3.5],[1.5,4],[0,4],[0,0]],[[1.5,2],[0,2]]],
+     D:[[[0,0],[1,0],[2,1],[2,3],[1,4],[0,4],[0,0]]],
+     E:[[[2,0],[0,0],[0,4],[2,4]],[[0,2],[1.6,2]]],
+     F:[[[2,0],[0,0],[0,4]],[[0,2],[1.6,2]]],
+     G:[[[2,0],[0,0],[0,4],[2,4],[2,2],[1,2]]],
+     H:[[[0,0],[0,4]],[[0,2],[2,2]],[[2,0],[2,4]]],
+     I:[[[0,0],[2,0]],[[1,0],[1,4]],[[0,4],[2,4]]],
      '1':[[[0,1],[1,0],[1,4]],[[0,4],[2,4]]],'2':[[[0,0],[2,0],[2,2],[0,2],[0,4],[2,4]]],
      '3':[[[0,0],[2,0],[2,4],[0,4]],[[0,2],[2,2]]],
      '4':[[[0,0],[0,2],[2,2]],[[2,0],[2,4]]],
      '5':[[[2,0],[0,0],[0,2],[2,2],[2,4],[0,4]]],
      '6':[[[2,0],[0,0],[0,4],[2,4],[2,2],[0,2]]],
+     '7':[[[0,0],[2,0],[.5,4]]],
+     '8':[[[0,0],[2,0],[2,4],[0,4],[0,0]],[[0,2],[2,2]]],
+     '9':[[[2,2],[0,2],[0,0],[2,0],[2,4],[0,4]]],
+     '0':[[[0,0],[2,0],[2,4],[0,4],[0,0]]],
      '+':[[[0,2],[2,2]],[[1,1],[1,3]]],'-':[[[0,2],[2,2]]]
    };
    function add({ref,value,a,b},x,y,u,v){
@@ -249,7 +346,11 @@
      const bw=jack?0:coil?40:x===u?21:27,bh=jack?0:coil?40:x===u?27:21;
      const art=[];
      const label=(x,y,s)=>[...s].forEach((ch,i)=>strokes[ch].forEach(seg=>art.push(seg.map(([a,b])=>[x+a+i*4,y+b]))));
-     if(jack){
+     if(jack&&expanded&&ref!=='J1'){
+       label(x+4,y-2,'1');label(x-6,v-2,'2');
+       label(x-(2*ref.length-1),cy-27,ref);
+       label(x-(2*value.length-1),cy+23,value);
+     }else if(jack){
        const left=ref==='J1',xx=x+(left?5:-7);
        label(xx,y-2,'+');label(xx,v-2,'-');label(x+(left?10:-16),cy-2,ref);
      }else{
@@ -262,42 +363,68 @@
    const inlet=12,bus=W-9,port=W-20;
    add({ref:'J1',value:'Eingang',a:'IN',b:'RET'},inlet,H-22,inlet,H-12);
    const input=[],ret=[];
-   for(const {i,out,series,shunt} of rows){
+   let driverIndex=0;
+   for(const {i,out,series,shunt,outputs} of rows){
      const y=34+i*58,top=y-10,bottom=y+10;
-     add({ref:'J'+(i+2),value:'Weg '+(i+1),a:out,b:'RET'},port,top,port,bottom);
-     input.push([inlet,y]);ret.push([bus,bottom]);
-     link('RET',[port,bottom],[bus,bottom]);
+     input.push([inlet,y]);
      let prev=[inlet,y];
      for(const v of series){
-       const x=v.type==='L'?24:84,x2=v.type==='L'?74:119;
+       const x=compact||v.type==='L'?24:84,x2=x+(v.type==='L'?50:35);
        add(v,x,y,x2,y);
        link(v.a,prev,[x,y]);
        prev=[x2,y];
      }
      const feed=[prev],returns=[];
      for(const v of shunt){
-       const x=v.type==='L'?174:135,d=v.type==='L'?25:17.5;
+       const x=compact?100:v.type==='L'?174:135,d=v.type==='L'?25:17.5;
        add(v,x,y-d,x,y+d);
        feed.push([x,y-d]);returns.push([x,y+d]);
      }
-     link(out,...feed,[port,top]);
-     if(returns.length)link('RET',...returns,[port,bottom]);
+     if(outputs){
+       // Both rails and every isolated series jumper stay on B.Cu. Explicit
+       // vertices at all T joints keep the exported track graph unambiguous.
+       const high=y-20,low=y+20;
+       outputs.forEach(({ref,a,b},k)=>{
+         const x=first+k*pitch,mid=x+pitch/2;
+         add({ref,value:'D'+(++driverIndex),a,b},x,y-5,x,y+5);
+         if(a===out){
+           feed.push([x,high]);
+           link(out,[x,high],[x,y-5]);
+         }
+         if(b==='RET'){
+           returns.push([x,low]);
+           link('RET',[x,y+5],[x,low]);
+         }else link(b,[x,y+5],[mid,y+5],[mid,y-5],[x+pitch,y-5]);
+       });
+       link(out,...feed);
+       link('RET',...returns,[bus,low]);
+       ret.push([bus,low]);
+     }else{
+       add({ref:'J'+(i+2),value:'Weg '+(i+1),a:out,b:'RET'},port,top,port,bottom);
+       ret.push([bus,bottom]);
+       link('RET',[port,bottom],[bus,bottom]);
+       link(out,...feed,[port,top]);
+       if(returns.length)link('RET',...returns,[port,bottom]);
+     }
    }
    link('IN',...input,[inlet,H-22]);
    link('RET',...ret,[bus,H-12],[inlet,H-12]);
-   return {W,H,pads,components,lines,nets,silk,edges,holes};
+   return {W,H,pads,components,lines,nets,silk,edges,holes,expanded};
  }
 
- function boardSvg({W,H,pads,components,lines,nets,holes}){
+ function boardSvg({W,H,pads,components,lines,nets,holes,expanded}){
    let s=rect(0,0,W,H,'#e6f4f1','#18685e',0.5,0);
    for(const [x,y] of holes)s+=dot(x,y,2,'#667b8a')+dot(x,y,1.6,'#fff');
-   for(const {net,p} of lines)s+=path(p,net===1?'#bd8134':net===2?'#8299a9':nets[net].startsWith('MID')?'#8f61a8':'#36a699',3);
+   for(const {net,p} of lines)s+=path(p,net===1?'#bd8134':net===2?'#8299a9':/^(MID|LINK)/.test(nets[net])?'#8f61a8':'#36a699',3);
    for(const {x,y,pin,ref} of pads){
      s+=dot(x,y,2.5,'#694212')+dot(x,y,2.22,'#f3c464')+dot(x,y,ref[0]==='J'?1:0.8,'white');
-     if(ref[0]==='J')s+=text(x+(ref==='J1'?6:-6),y+1.5,pin===1?'+':'−',4.2,ink,700);
+     if(expanded&&ref[0]==='J'&&ref!=='J1')s+=text(x+(pin===1?5:-5),y+1.5,pin,4.2,ink,700);
+     else if(ref[0]==='J')s+=text(x+(ref==='J1'?6:-6),y+1.5,pin===1?'+':'−',4.2,ink,700);
    }
    for(const {ref,cx,cy,bw,bh,value,x} of components){
-     if(!bw){
+     if(!bw&&expanded&&ref!=='J1'){
+       s+=text(x,cy-23.6,ref,4,ink,700)+text(x,cy+25.8,value,3.3,muted,600);
+     }else if(!bw){
        const left=ref==='J1';
        s+=text(x+(left?11:-11),cy+1.35,ref,4,ink,700);
        s+=text(left?36:x,cy+(left?1.35:22),value,3.6,muted,600,left?'start':'middle');
@@ -308,8 +435,10 @@
        s+=text(cx,cy-0.8,ref,4.5,c,700)+text(cx,cy+4.4,value,2.95,ink,600);
      }
    }
+   const legend=expanded?'Je Chassis ein Lötpaar · Pin 1 oben · Polung laut Schaltplan':
+     'Pin 1 oben · Pin 2 gemeinsamer Rückleiter · Polung laut Schaltplan';
    return svg(W+12,H+27,text(6,7,'Bestückungsseite',4.4,ink,700,'start')+text(W+6,7,W+' × '+H+' mm',4.4,ink,700,'end')+
-     '<g transform="translate(6 11)">'+s+'</g>'+text((W+12)/2,H+21,'Pin 1 oben · Pin 2 gemeinsamer Rückleiter · Polung laut Schaltplan',3.4,muted,600),'Platinenentwurf von oben');
+     '<g transform="translate(6 11)">'+s+'</g>'+text((W+12)/2,H+21,legend,3.4,muted,600),'Platinenentwurf von oben');
  }
- globalThis.MFilter=Object.freeze({design,suggest});
+ globalThis.MFilter=Object.freeze({design,suggest,twoWay});
 })();

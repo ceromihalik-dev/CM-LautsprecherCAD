@@ -152,7 +152,7 @@
     return out.join('\n')+'\n)\n';
   }
 
-  function calc({freq,low,high,order}) {
+  function calc({freq,low,high,order,ways,boxes=1}) {
     [freq,low,high,order]=[freq,low,high,order].map(Number);
     if(![freq,low,high].every(n=>Number.isFinite(n)&&n>0)||![1,2].includes(order)) throw new RangeError('Frequenz und Impedanzen müssen positiv sein. Ordnung 1 oder 2 wählen.');
     const two=order===2,w=2*Math.PI*freq,k=two?Math.SQRT2:1;
@@ -167,9 +167,6 @@
     if(two) put('C1','Kondensator parallel zum Tieftöner, bipolar, Raster 35 mm');
     put('C2','Serienkondensator im Hochpass, bipolar, Raster 35 mm');
     if(two) put('L2','Spule parallel zum Hochtöner, Raster 50 mm');
-    put('J1','Lötanschluss vom Verstärker, 1 an + und 2 an −');
-    put('J2','Lötanschluss zum Tieftöner, 1 an + und 2 an −');
-    put('J3','Lötanschluss zum Hochtöner, '+(two?'1 an − und 2 an +':'1 an + und 2 an −'));
     // Y_in = Y_load / (1 + Z_series · Y_load), both branches in parallel.
     const impedance=f=>{
       if(f===0) return low;
@@ -189,10 +186,25 @@
       if(ohm<minimum.ohm-1e-10) Object.assign(minimum,{ohm,hz});
     }
     const notes=[
-      'Idealwerte an ohmschen Lasten. Prüfe Impedanz und Schalldruck beider Chassis im Gehäuse sowie die zulässige Trennfrequenz des Hochtöners.',
-      two?'Butterworth 2. Ordnung. Hochtöner für den ersten Test umpolen. Die ideale Summe liegt dann bei der Trennfrequenz um 3 dB höher. Beide Polungen messen.':'1. Ordnung mit 6 dB pro Oktave. Beide Chassis zunächst gleich polen. Der flache Hochpass schützt den Hochtöner nur begrenzt.',
+      'Idealwerte an ohmschen Lasten. Prüfe Impedanz und Schalldruck beider Wege im Gehäuse sowie die zulässige Trennfrequenz der Hochtöner.',
+      two?'Butterworth 2. Ordnung. Hochtöner für den ersten Test umpolen. Die ideale Summe liegt dann bei der Trennfrequenz um 3 dB höher. Beide Polungen messen.':'1. Ordnung mit 6 dB pro Oktave. Alle Chassis zunächst gleich polen. Der flache Hochpass schützt Hochtöner nur begrenzt.',
       'Platine als Prototyp. Prüfe Baugrößen, Drahtstärken, Spulenwiderstände, Mindestimpedanz, Ströme und Spannungsfestigkeit vor der Fertigung.'
     ];
+    const response=f=>{
+      const r=f/freq;
+      if(!(r>=0)) throw new RangeError('Ungültige Frequenz');
+      return [-10*Math.log10(1+r**(2*order)),-10*Math.log10(1+(1/r)**(2*order))];
+    };
+    // Keep the compact board for the original one-driver-per-way design.
+    // Larger groups use the same physical output routing as 3- and 4-way boards.
+    if(ways!=null){
+      if(!globalThis.MFilter&&typeof require==='function')require('./multi-filter.js');
+      const extended=MFilter.twoWay({ways,boxes,order,freq,ohms:[low,high],parts,raw,minimum,notes});
+      if(extended)return {...extended,raw,notes,response,impedance,minimum};
+    }
+    put('J1','Lötanschluss vom Verstärker, 1 an + und 2 an −');
+    put('J2','Lötanschluss zum Tieftöner, 1 an + und 2 an −');
+    put('J3','Lötanschluss zum Hochtöner, '+(two?'1 an − und 2 an +':'1 an + und 2 an −'));
     const g=layout(two,v);
     const schematic=schematicSvg(two,v,low,high), board=boardSvg(g,two);
     const title='CM LautsprecherCAD · '+order+'. Ordnung · '+num(freq)+' Hz · TT '+num(low)+' Ω · HT '+num(high)+' Ω';
@@ -218,12 +230,7 @@
       'Stueckliste.csv':'\uFEFFReferenz;Anzahl;Wert;Beschreibung\r\n'+parts.map(p=>[p.ref,1,p.value,p.description].join(';')).join('\r\n')+'\r\n',
       'Weiche.kicad_pcb':kicad(g),'Weiche.cir':spice,...cam(g)
     };
-    const response=f=>{
-      const r=f/freq;
-      if(!(r>=0)) throw new RangeError('Ungültige Frequenz');
-      return [-10*Math.log10(1+r**(2*order)),-10*Math.log10(1+(1/r)**(2*order))];
-    };
-    return {parts,raw,schematic,board,notes,files,response,impedance,minimum};
+    return {parts,raw,schematic,board,dim:[...dim],notes,files,response,impedance,minimum};
   }
   globalThis.Cross=Object.freeze({calc});
 })();

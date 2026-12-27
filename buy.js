@@ -18,6 +18,8 @@ globalThis.Purchase=(()=>{
  }
  function part(a,qty=1){
   const size=a.shape==='circle'?'Ø '+a.w:a.w+' × '+a.h;
+  const model=globalThis.ModelManager?.byId(a.modelId);
+  if(model?.product)return row('Zubehör',a.label,qty,model.product,[{title:model.product,url:model.source,shop:'Hersteller'}],'Ausschnitt '+size+' mm. Montagezeichnung und Bohrungen prüfen.');
   const free=Accessories.catalog.slice(6).some(c=>c.label===a.label);
   return row(free?'Freie Kontur':'Zubehör',a.label,qty,'Lautsprecher '+a.label,db.filter(d=>d.label===a.label),
    'Ausschnitt '+size+' mm. '+(free?'Eigener Ausschnitt ohne Kaufteil.':'Beispielartikel. Schablone, Form und Einbautiefe am Original prüfen.'));
@@ -53,7 +55,7 @@ globalThis.Purchase=(()=>{
   return list;
  }
  function catalog(ds){
-  return [...ds.map(d=>driver(d)),...Accessories.catalog.map(a=>part(a)),...db.filter(a=>a.value||a.material).map(d=>row(d.value?'Weichenartikel':'Material',d.title,1,d.title,[d],'Artikelbeispiel. Maße und Belastbarkeit prüfen.'))];
+  return [...ds.map(d=>driver(d)),...(globalThis.ModelManager?.templates()||Accessories.catalog).map(a=>part(a)),...db.filter(a=>a.value||a.material).map(d=>row(d.value?'Weichenartikel':'Material',d.title,1,d.title,[d],'Artikelbeispiel. Maße und Belastbarkeit prüfen.'))];
  }
  function title(a){return (a.shop||new URL(a.url).hostname.replace(/^www\./,''))+' · '+(a.title||a.brand+' '+a.model);}
  function csv(items){

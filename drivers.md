@@ -1,8 +1,8 @@
 # Chassiskatalog
 
-Version 0.2.2 enthält 1.304 Profile von 66 Marken. Neu sind Davis Acoustics und Vifa. Gegenüber 0.2.0 kamen 357 Profile hinzu, davon 96 aus Herstellerunterlagen und 261 aus Archiven.
+Version 0.2.3 enthält 1.304 Profile von 66 Marken. Neu sind Davis Acoustics und Vifa. Gegenüber 0.2.0 kamen 357 Profile hinzu, davon 96 aus Herstellerunterlagen und 261 aus Archiven.
 
-| Bestand | 0.2.0 | 0.2.2 | Zuwachs |
+| Bestand | 0.2.0 | 0.2.3 | Zuwachs |
 | --- | ---: | ---: | ---: |
 | Profile | 947 | 1.304 | 357 |
 | Marken | 64 | 66 | 2 |

@@ -52,7 +52,7 @@ function pick(target=null,restore=false,filterRole=''){
  if(!g)slot=null;
  const list=all().map((d,i)=>({d,i,origin:i<own.length?'Eigene':d.kind||'Hersteller',search:normal([d.brand,d.model,d.publication,d.role].join(' '))})).sort((a,b)=>sortDrivers(a.d,b.d));
  const sourceOptions=['Alle Quellen','Hersteller','Test','Archiv','Eigene'];
- const fitOptions=['Alle Daten','Fs, Qts und Vas','CAD vollständig','T/S und CAD','Lücken','CAD-Quelle','Lokale STL'];
+ const fitOptions=['Alle Daten','Fs, Qts und Vas','CAD vollständig','T/S und CAD','Lücken','CAD-Quelle','Lokales 3D-Modell','Hersteller-STEP'];
  const state=searchState;
  const label=g?'Ersetzen · '+g.driver.brand+' '+g.driver.model:'Chassis hinzufügen';
  const roleOptions=slot==='ht'?['Hochton']:slot==='lf'?['Alle Typen',...Box.roles.filter(t=>t!=='Hochton')]:['Alle Typen',...Box.roles];
@@ -68,7 +68,7 @@ function pick(target=null,restore=false,filterRole=''){
   const filtered=list.filter(({d,origin:o,search})=>{
    if(slot==='lf'&&d.role==='Hochton')return false;
    if(role!=='Alle Typen'&&d.role!==role||origin!=='Alle Quellen'&&origin!==o||!search.includes(match))return false;
-   return [true,tsReady(d),cadReady(d),tsReady(d)&&cadReady(d),!tsReady(d)||!cadReady(d),!!CadIndex.get(d),CadMesh.has(d)][fitOptions.indexOf(ready)];
+   return [true,tsReady(d),cadReady(d),tsReady(d)&&cadReady(d),!tsReady(d)||!cadReady(d),!!CadIndex.get(d),CadMesh.has(d),!!ModelManager.spec(d)][fitOptions.indexOf(ready)];
   });
   const counts=new Map();
   for(const {d} of filtered)counts.set(d.brand,(counts.get(d.brand)||0)+1);

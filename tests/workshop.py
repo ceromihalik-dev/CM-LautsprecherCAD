@@ -57,7 +57,7 @@ with sync_playwright() as pw:
  click('catalog');save('supplierCatalog','Bezugsquellen.csv');click('close')
  with open(out/'Bezugsquellen.csv',encoding='utf-8-sig') as f:
   lines=list(csv.reader(f,delimiter=';'))
-  assert len(lines)==1361 and len(set(map(len,lines)))==1
+  assert len(lines)==ev("Purchase.catalog(all()).length+1") and len(set(map(len,lines)))==1
  click('weiche');click('supplierCross:0');assert 'Reichelt' in page.inner_text('dialog');click('close')
  click('export');click('supplierList');click('supplierIndex:0');click('supplierList');save('supplierHtml','Einkauf.html');click('close')
  ev('setProject(multiPreset(4))')
@@ -87,6 +87,7 @@ with sync_playwright() as pw:
  check()
  ev('setProject(preset())');click('new');click('preset:6');check()
  assert ev('p.accessories.length===3&&Box.size(p)===10&&x.ohms.join()==="8,16,16,16"')
+ assert ev('p.accessories[1].x+p.accessories[2].x===p.d-2*p.t&&p.accessories[1].y===p.accessories[2].y')
  save('save','Doppelreihe.cmls')
  click('export');save('zip','Doppelreihe.zip');pdf('Doppelreihe.pdf')
  page.screenshot(path=out/'Doppelreihe.png')

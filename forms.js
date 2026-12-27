@@ -8,10 +8,22 @@ globalThis.Forms=(()=>{
   const result={id:source.id};
   for(const [k,[label,unit,min,max]] of Object.entries(defs[source.id].fields)){
    const v=source[k];
+   if(k==='segments'&&!Number.isInteger(v))throw Error('Eine ganze Zahl für die Segmente angeben.');
    if(!Number.isFinite(v)||v<min||v>max)throw Error(label+' · '+min+' bis '+max+' '+unit+' eingeben.');
    result[k]=v;
   }
   return result;
+ }
+ // Keep dimensions, driver and accessory coordinates when comparing profiles.
+ function hornProfile(p,id){
+  if(!defs[p.form?.id]?.isHorn||!defs[id]?.isHorn)throw Error('Bitte ein Hornprofil wählen.');
+  const form={id};
+  for(const [k,a] of Object.entries(defs[id].fields))form[k]=p.form[k]??a[4];
+  if(id==='horn2'&&p.form.middle==null){
+   const span=p.w-4*p.t-form.throat;
+   form.middle=Math.min(5000,Math.max(31,Math.floor(form.throat+.3*Math.max(1,span))));
+  }
+  return read(p,form);
  }
  function init(p,id){
   const def=defs[id];p.form={id};delete p.multi;delete p.sizing;
@@ -34,5 +46,5 @@ globalThis.Forms=(()=>{
   const surface=panels.reduce((s,q)=>s+q.w*q.h*q.qty*p.boxes/1e6,0);
   return {...r,errors:[...new Set(errors)],panels,surface,entries:[],br:false,net:0,sim:null,low:p.bass.ohm/p.count};
  }
- return {defs,init,solve,read};
+ return {defs,init,solve,read,hornProfile};
 })();

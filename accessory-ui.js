@@ -1,5 +1,20 @@
 'use strict';
 let faceId='back',partSel=-1,partDrag=null;
+let partMode='off';
+try{partMode=localStorage.getItem('cm-snap')||'off';}catch{}
+function snapTools(f){
+ const modes={off:'Aus',center:'Mitte',opposite:'Gegenüber',all:'Mitte, Flucht und Gegenüber'};
+ return '<section>'+topRow('Fang')+'<label>Beim Ziehen<select id="partSnap">'+Object.entries(modes).map(([v,n])=>'<option value="'+v+'" '+(partMode===v?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
+ note('Fangbereich 10 Bildpunkte. Alt hält die Position frei. Eingetippte Maße bleiben exakt.'+(p.form?' Gleiche Platten werden gemeinsam bearbeitet.':''))+'</section>';
+}
+function oppositeTools(f,a){
+ const target=panelsToEdit().find(g=>g.id===FittingSnap.pair[f?.id]);if(!target||!a)return '';
+ const near=FittingSnap.candidates(f,p.accessories,partSel);
+ const exists=near.some(v=>Math.abs(v.x-a.x)<.001&&Math.abs(v.y-a.y)<.001);
+ return button('partCopy','','Gegenüber kopieren · '+target.name,'normal full btns','Gesondertes Gegenstück anlegen',exists)+
+ (near.length?'<label>Gegenüber ausrichten<select id="partAlign"><option value="">Bauteil wählen …</option>'+near.map(v=>'<option value="'+v.index+'">'+esc(v.label)+' · '+fmt(v.x,2)+' / '+fmt(v.y,2)+'</option>').join('')+'</select></label>':'')+
+ note(exists?'Mittelpunkte liegen genau gegenüber.':'Die Kopie lässt sich unabhängig bearbeiten.');
+}
 function panelsToEdit(){return Accessories.faces(p,r);}
 function faceToEdit(){
  const panels=panelsToEdit();
@@ -11,20 +26,25 @@ function choosePart(i){
  render();
 }
 function addPart(i,pos){
- const face=faceToEdit(),item=Accessories.catalog[i];
+ const face=faceToEdit(),item=ModelManager.templates()[i];
  if(!face||!item||p.accessories?.length>=40)return notify('Maximal 40 Zubehörpositionen je Projekt.');
- const at=pos||{x:Math.round(face.w/2),y:Math.round(face.h/2)};
+ const at=pos||{x:face.w/2,y:face.h/2};
  const items=Accessories.read([...(p.accessories||[]),{...item,...at,face:face.id}]);
  partSel=items.length-1;faceId=face.id;
  changed(()=>{p.accessories=items;});
 }
 function changePart(mod){
  const values=structuredClone(p.accessories||[]),a=values[partSel];if(!a)return;
+ if(a.modelId&&['shape','w','h','outerW','outerH','depth','label'].some(k=>k in mod&&mod[k]!==a[k])){
+  delete a.modelId;
+  if(a.shape==='circle')a.outerW=a.outerH=Math.max(a.outerW,a.outerH);
+  notify('Artikelmaße geändert. Herstellerzuordnung gelöst.');
+ }
  Object.assign(a,mod);
- if(a.shape==='circle'){a.h=a.w;a.outerH=a.outerW;}
+ if(a.shape==='circle'&&!a.modelId){a.h=a.w;a.outerH=a.outerW;}
  if(mod.w)a.outerW=Math.max(a.w,a.outerW);
  if(mod.h)a.outerH=Math.max(a.h,a.outerH);
- if(a.shape==='circle')a.outerH=a.outerW;
+ if(a.shape==='circle'&&!a.modelId)a.outerH=a.outerW;
  const clean=Accessories.read(values);
  faceId=clean[partSel].face;
  changed(()=>p.accessories=clean);
@@ -32,24 +52,25 @@ function changePart(mod){
 function accessoryPalette(){
  const f=faceToEdit();
  return '<section>'+topRow('Zubehör','<span class="muted">Ziehen oder klicken</span>')+
- '<div class="partShelf">'+Accessories.catalog.map((a,i)=>{
+ '<div class="partShelf">'+ModelManager.templates().map((a,i)=>{
   const w=a.outerW+8,h=a.outerH+8;
-  return '<button draggable="true" data-part="'+i+'" data-do="partAdd:'+i+'" title="'+esc(a.label)+'"><svg viewBox="0 0 '+w+' '+h+'">'+fittingArt({...a,x:w/2,y:h/2})+'</svg><span>'+esc(a.label)+'<small>'+(a.shape==='circle'?'Ø '+a.w:a.w+' × '+a.h)+' mm</small></span></button>';
- }).join('')+'</div>'+note('Beispielmaße. Vor dem Fräsen die Schablone des gekauften Artikels übernehmen.')+'</section>'+
+  const heading=i===Accessories.catalog.length?'</div><h3 class="fittingBrand">Herstellerteile · STEP</h3><div class="partShelf">':'';
+  return heading+'<button draggable="true" data-part="'+i+'" data-do="partAdd:'+i+'" title="'+esc(a.label)+'"><svg viewBox="0 0 '+w+' '+h+'">'+fittingArt({...a,x:w/2,y:h/2})+'</svg><span>'+esc(a.label)+'<small>'+(a.shape==='circle'?'Ø '+a.w:a.w+' × '+a.h)+' mm</small></span></button>';
+ }).join('')+'</div>'+note('Freie Vorlagen haben Beispielmaße. Vor dem Fräsen die Schablone des gekauften Artikels übernehmen.')+'</section>'+
  '<section>'+topRow('Eingesetzt',String(p.accessories?.length||0))+(p.accessories||[]).map((a,i)=>button('partPick:'+i,'',a.label+' · '+(panelsToEdit().find(g=>g.id===a.face)?.name||a.face),i===partSel?'normal full on':'link full')).join('')+
  (!p.accessories?.length?note('Zubehör auf die gewünschte Platte ziehen.'):'')+'</section>';
 }
 function partSettings(){
  const a=p.accessories?.[partSel],circle=a?.shape==='circle';
  const field=(k,l)=>fld('',l,'mm',a[k],'data-partkey="'+k+'"');
- return (a?'<section>'+topRow('Einbauteil',button('partRemove','trash','Entfernen','link danger'))+
+ return snapTools(faceToEdit())+(a?'<section>'+topRow('Einbauteil',button('partRemove','trash','Entfernen','link danger'))+
  '<label>Bezeichnung<input data-partkey="label" maxlength="70" value="'+esc(a.label)+'"></label>'+
  '<label>Montagefläche<select id="changeFace">'+panelsToEdit().map(q=>'<option value="'+esc(q.id)+'" '+(q.id===a.face?'selected':'')+'>'+esc(q.name)+'</option>').join('')+'</select></label>'+
  fields(field('x','Mitte X'),field('y','Mitte Y'))+
  (circle?field('w','Ausschnitt Ø'):fields(field('w','Ausschnitt B'),field('h','Ausschnitt H'))) +
- (circle?field('outerW','Außen-Ø'):fields(field('outerW','Außen B'),field('outerH','Außen H'))) +
+ (circle&&!a.modelId?field('outerW','Außen-Ø'):fields(field('outerW','Außen B'),field('outerH','Außen H'))) +
  field('depth','Tiefe ab Außenfläche')+
- '<div class="row btns">'+button('partCenter','target','Zentrieren','normal small')+(!circle?button('partTurn','rotate','90°','normal small'):'')+'</div>'+button('supplierPart','external','Bezugsquellen','link btns')+'</section>':
+ '<div class="row btns">'+button('partCenter','target','Zentrieren','normal small')+(!circle?button('partTurn','rotate','90°','normal small'):'')+'</div>'+oppositeTools(faceToEdit(),a)+button('cadPart','box','CAD & 3D','normal full btns')+button('supplierPart','external','Bezugsquellen','link btns')+'</section>':
  '<section>'+topRow('Einbaumaße')+note('Ein Bauteil auswählen oder aus der linken Leiste auf die Platte ziehen. Die Maße lassen sich anschließend ändern.')+'</section>')+
  '<section>'+topRow('Einbau prüfen')+(r.errors.length?r.errors.slice(0,5).map(v=>callout(esc(v),true)).join(''):note('Konturen rechnerisch plausibel. Stecker, Kabelraum, Befestigungslöcher, Eckenradien und Schwenkbereich im Original prüfen.'))+note('Rechteckige Durchbrüche haben scharfe Ecken im CAD. Die Verdrängung in der betroffenen Kammer unter Einbauten ergänzen.')+'</section>';
 }
@@ -60,7 +81,8 @@ function partPanelSVG(f,plain=false){
  return '<svg id="'+(plain?'partPrint':'partCanvas')+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" style="touch-action:none"><rect width="'+w+'" height="'+h+'" fill="'+(plain?'white':'#c89768')+'" stroke="#925f38" stroke-width="'+unit+'"/>'+
  (!p.form&&['front','back','left','right'].includes(f.id)?(r.partitions||[]).map(v=>'<rect width="'+w+'" height="'+p.t+'" y="'+v.y+'" fill="#694420" opacity=".38"/>').join(''):'')+
  (f.holes||[]).map(v=>'<circle cx="'+v.x+'" cy="'+v.y+'" r="'+v.d/2+'" stroke="#825634" fill="'+(plain?'#e4edf0':'#242b32')+'" stroke-width="'+unit+'"/>').join('')+
- (p.accessories||[]).map((a,i)=>a.face===f.id?'<g data-placed="'+i+'">'+fittingArt(a,i===partSel&&!plain,plain)+'<rect x="'+(a.x-a.outerW/2)+'" y="'+(a.y-a.outerH/2)+'" width="'+a.outerW+'" height="'+a.outerH+'" fill="transparent"/></g>':'').join('')+'</svg>';
+ (p.accessories||[]).map((a,i)=>a.face===f.id?'<g data-placed="'+i+'">'+fittingArt(a,i===partSel&&!plain,plain)+'<rect x="'+(a.x-a.outerW/2)+'" y="'+(a.y-a.outerH/2)+'" width="'+a.outerW+'" height="'+a.outerH+'" fill="transparent"/></g>':'').join('')+
+ (plain?'':'<g id="snapLines" pointer-events="none"></g>')+'</svg>';
 }
 function accessoryCenter(){
  const f=faceToEdit();if(!f)return '<div class="page">'+note('Bitte zuerst die Außenmaße korrigieren.')+'</div>';
@@ -75,8 +97,17 @@ function platePoint(e){
  const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
  return {x:Math.round(pt.x),y:Math.round(pt.y)};
 }
-function trackPart(q){
- if(q&&$('partPos'))$('partPos').textContent='Mittelpunkt · X '+fmt(q.x,1)+' mm / Y '+fmt(q.y,1)+' mm';
+function snapAt(pos,e,i=-1){
+ const f=faceToEdit(),svg=$('partCanvas'),layer=$('snapLines');
+ if(!pos||!f||!svg)return pos;
+ const m=svg.getScreenCTM(),scale=m?Math.hypot(m.a,m.b):1;
+ const {q,guides,label}=FittingSnap.find(pos,f,p.accessories||[],i,e.altKey?'off':partMode,10/(scale||1));
+ if(layer)layer.innerHTML=guides.map(axis=>'<path d="'+(axis==='x'?'M'+q.x+' 0V'+f.h:'M0 '+q.y+'H'+f.w)+'" stroke="#00ffdf" vector-effect="non-scaling-stroke" stroke-dasharray="7 3" stroke-width="2"/>').join('')+
+  (label?'<circle cx="'+q.x+'" cy="'+q.y+'" r="'+6/scale+'" fill="none" stroke="#00ffdf" stroke-width="'+2/scale+'"/>':'');
+ trackPart(q,label);return q;
+}
+function trackPart(q,label){
+ if(q&&$('partPos'))$('partPos').textContent='Mittelpunkt · X '+fmt(q.x,1)+' mm / Y '+fmt(q.y,1)+' mm'+(label?' · '+label:'');
 }
 document.addEventListener('dragstart',e=>{
  const item=e.target.closest('[data-part]');if(!item)return;
@@ -84,14 +115,14 @@ document.addEventListener('dragstart',e=>{
 });
 document.addEventListener('dragover',e=>{
  if(!e.target.closest('#dropZone')||!e.dataTransfer.types.includes('application/x-cm-fitting'))return;
- e.preventDefault();e.dataTransfer.dropEffect='copy';trackPart(platePoint(e));
+ e.preventDefault();e.dataTransfer.dropEffect='copy';snapAt(platePoint(e),e);
 });
 document.addEventListener('drop',e=>{
  if(!e.target.closest('#dropZone'))return;
  e.preventDefault();const ix=e.dataTransfer.getData('application/x-cm-fitting'),q=platePoint(e),f=faceToEdit();
  if(!ix||!q||!f)return;
  if(q.x<0||q.y<0||q.x>f.w||q.y>f.h)return notify('Bitte direkt auf der Holzfläche ablegen.');
- try{addPart(+ix,q);}catch(error){notify(error.message);}
+ try{addPart(+ix,snapAt(q,e));}catch(error){notify(error.message);}
 });
 document.addEventListener('pointerdown',e=>{
  const target=e.target.closest('#partCanvas [data-placed]');if(!target||e.button!==0)return;
@@ -103,9 +134,10 @@ document.addEventListener('pointermove',e=>{
  if(!partDrag||partDrag.pointer!==e.pointerId)return;
  const q=platePoint(e);if(!q)return;
  const {pos,point,target}=partDrag;
- const dx=q.x-pos.x,dy=q.y-pos.y;
+ const at=snapAt({x:point.x+q.x-pos.x,y:point.y+q.y-pos.y},e,partDrag.i);
+ const dx=at.x-point.x,dy=at.y-point.y;
  target.setAttribute('transform','translate('+dx+' '+dy+')');
- const at={x:point.x+dx,y:point.y+dy};trackPart(at);partDrag.at=at;
+ partDrag.at=at;
 });
 document.addEventListener('pointerup',e=>{
  if(!partDrag||partDrag.pointer!==e.pointerId)return;
@@ -113,8 +145,14 @@ document.addEventListener('pointerup',e=>{
  try{if(at)changePart(at);else choosePart(i);}catch(error){render();notify(error.message);}
 });
 document.addEventListener('pointercancel',()=>{if(partDrag){partDrag=null;render();}});
+document.addEventListener('dragend',()=>{if($('snapLines'))$('snapLines').replaceChildren();});
 document.addEventListener('change',e=>{
  const el=e.target,k=el.dataset.partkey;
+ if(el.id==='partSnap'){partMode=el.value;try{localStorage.setItem('cm-snap',partMode);}catch{}return;}
+ if(el.id==='partAlign'&&el.value!==''){
+  const pos=FittingSnap.project(p.accessories[+el.value],faceToEdit());
+  if(pos)changePart(pos);return;
+ }
  if(!k&&el.id!=='changeFace')return;
  try{
   if(!el.value.trim())throw Error('Eingabe fehlt.');
@@ -127,6 +165,14 @@ function accessoryAction(op,key){
  if(op==='partAdd')addPart(+key);
  if(op==='partPick')choosePart(+key);
  if(!a)return;
+ if(op==='partCopy'){
+  const dst=panelsToEdit().find(g=>g.id===FittingSnap.pair[a.face]);
+  const pos=FittingSnap.project(a,dst);if(!pos)return;
+  if(p.accessories.length>=40)return notify('Maximal 40 Zubehörpositionen je Projekt.');
+  if(p.accessories.some(v=>v.face===dst.id&&Math.hypot(v.x-pos.x,v.y-pos.y)<.001))return notify('An der Gegenposition ist bereits ein Teil montiert.');
+  const parts=Accessories.read([...p.accessories,{...a,face:dst.id,...pos}]);
+  faceId=dst.id;partSel=parts.length-1;changed(()=>p.accessories=parts);return;
+ }
  if(op==='partRemove')changed(()=>{p.accessories.splice(partSel,1);partSel=-1;});
  if(op==='partCenter')changePart({x:f.w/2,y:f.h/2});
  if(op==='partTurn')changePart({w:a.h,h:a.w,outerW:a.outerH,outerH:a.outerW});

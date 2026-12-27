@@ -49,3 +49,11 @@
 .cadDetails .summary{margin-top:12px}.cadDetails .note{overflow-wrap:anywhere}
 @media (max-width:730px){.cadDetails{grid-template-columns:1fr}}
 @media (max-width:1170px){#ribbon button{padding-inline:6px;gap:4px}#ribbon{gap:2px}}
+.modelGrid{width:100%;margin-top:16px;table-layout:fixed}
+.modelGrid th:first-child{width:42%}
+.modelGrid th:nth-child(2){width:21%}
+.modelGrid td{white-space:normal;overflow-wrap:anywhere;text-align:left}
+.modelGrid td button{white-space:normal;text-align:left;height:auto}
+#modelCount,#cadStatus{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.fittingBrand{margin:18px 0 10px;font-size:13px;font-weight:700}
+.partShelf button span{overflow-wrap:anywhere;max-width:100%}

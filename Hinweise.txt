@@ -1,10 +1,16 @@
-# CM LautsprecherCAD 0.2.2
+# CM LautsprecherCAD 0.2.3
 
 Deutschsprachige Planung von HiFi-, Kfz- und PA-Lautsprechern und Subwoofern. Die Anwendung läuft lokal und speichert das Projekt mit seinen Chassisdaten als `.cmls`.
 
 [Windows-Setup und Offline-Datei](https://github.com/ceromihalik-dev/CM-LautsprecherCAD/releases/latest) · [Änderungen](CHANGELOG.md) · [Prüfungen](QA.md)
 
-[CAD innen und lokale STL-Modelle](cad.md) · [Datenbank und JBL GT²](drivers.md)
+[CAD innen und STEP-Modelle](cad.md) · [Datenbank und JBL GT²](drivers.md)
+
+## Neuerungen
+
+Die Windows-App lädt nach dem Start die registrierten 3D-Modelle direkt bei SB Acoustics, PURIFI und Neutrik. **CAD innen → 3D-Modellverwaltung** zeigt den Fortschritt und erlaubt das Abschalten. Für alle 51 Zuordnungen zusammen sind beim ersten Abruf rund 206 MB erforderlich. [Import und Datenschutz](cad.md) beschreiben den lokalen Speicher.
+
+**Zubehör → Fang** unterstützt die Mitte, gemeinsame Achsen und gegenüberliegende Bauteile. Einen Griff auf der linken Seitenwand einfügen, positionieren und **Gegenüber kopieren** drücken. Die zweite Griffschale erhält denselben Abstand zur Front.
 
 ## Erste Box
 
@@ -19,9 +25,9 @@ Deutschsprachige Planung von HiFi-, Kfz- und PA-Lautsprechern und Subwoofern. Di
 
 Das Grundmodell berechnet geschlossene und Bassreflexgehäuse mit Thiele/Small-Parametern. Die [Kammern](chambers.md) der Mehrwegesysteme sind getrennt. Nur der Bass kann dort ein Reflexrohr bekommen. Die [automatische Weiche](multi-filter.md) dient als Ausgangspunkt für die [Messung](measured.md). Bei fehlenden Messdaten sind Pegel relativ. Der Hochtöner ist dann idealisiert. Raum, Abstrahlverhalten von Arrays, Maximalpegel, Hub und thermische Belastung sind separat zu prüfen.
 
-Eine Weiche versorgt zwei bis vier Frequenzwege mit bis zu zehn identischen Chassis pro Gruppe und insgesamt höchstens zwölf Chassis je Box. Die Vorlage **Neu → 10 Chassis** enthält vier Bässe in 2 × 2, zwei Grundtöner, zwei Mitteltöner und zwei Hochtöner. Die erste Zahl steht für parallele Stränge, die zweite für die Chassis in Reihe pro Strang. Die Weiche wird für die daraus berechneten Gruppenlasten ausgelegt. Bei Doppelschwingspulen zuerst die wirksame Impedanz je Treiber bestimmen. Die [Platinendaten](crossover.md) beschreiben einen Prototyp. Lötaugen stehen für Gruppenanschlüsse. Prüfe insbesondere Spulenmaße, Widerstand und Belastbarkeit.
+Eine Weiche versorgt zwei bis vier Frequenzwege mit bis zu zehn identischen Chassis pro Gruppe und insgesamt höchstens zwölf Chassis je Box. Die Vorlage **Neu → 10 Chassis** enthält vier Bässe in 2 × 2, zwei Grundtöner, zwei Mitteltöner und zwei Hochtöner. Die erste Zahl steht für parallele Stränge, die zweite für die Chassis in Reihe pro Strang. Die Weiche wird für die daraus berechneten Gruppenlasten ausgelegt. Bei Doppelschwingspulen zuerst die wirksame Impedanz je Treiber bestimmen. Die [Platinendaten](crossover.md) beschreiben einen Prototyp. Jedes Chassis hat ein eigenes Lötaugenpaar. Die Platine verschaltet die Gruppen. Prüfe insbesondere Spulenmaße, Widerstand und Belastbarkeit.
 
-Die sieben Sonderformen sind eigenständige Entwürfe mit fester Bestückung. [Bandpässe](forms-bp.md) besitzen relative Pegelkurven. [Horn und Transmissionline](forms-line.md) zeigen den Volumenstrom am Mund. [Offene Schallwand und H-Dipol](forms-open.md) modellieren die Auslöschung. Der asymmetrische W-Dipol hat einen Geometrieplan ohne Pegelprognose. Als Orientierung für die Auswahl diente [Lautsprechershop](https://www.lautsprechershop.de/hifi/aka_geh.htm).
+Die zehn Sonderformen sind eigenständige Entwürfe mit fester Bestückung. [Bandpässe](forms-bp.md) besitzen relative Pegelkurven. [Vier Hornvarianten und Transmissionline](forms-line.md) zeigen den Volumenstrom am Mund. [Offene Schallwand und H-Dipol](forms-open.md) modellieren die Auslöschung. Der asymmetrische W-Dipol hat einen Geometrieplan ohne Pegelprognose. Als Orientierung für die Auswahl diente [Lautsprechershop](https://www.lautsprechershop.de/hifi/aka_geh.htm).
 
 ## Einkauf und Fertigung
 
@@ -31,16 +37,16 @@ Die sieben Sonderformen sind eigenständige Entwürfe mit fester Bestückung. [B
 
 ## Bauen und prüfen
 
-Python 3.11 oder neuer und Node.js 24 sind für den lokalen Build vorgesehen. Die Offline-Datei entsteht in `win/cm-lautsprechercad.html`.
+Python 3.11 oder neuer und Node.js 24 sind für den lokalen Build vorgesehen. Beim ersten Build lädt Python [occt-import-js](STEP.txt) aus dem npm-Register und prüft das Archiv per SHA-512. Die Laufzeit liegt anschließend unter `build/step`. Die Offline-Datei entsteht in `win/cm-lautsprechercad.html`.
 
 ```bash
 python3 build.py
 for file in test-*.cjs tests/update_test.cjs; do node "$file" || exit 1; done
 ```
 
-Die Browserprüfungen in `tests` verwenden Python Playwright mit Chromium. Optional lassen sich CHROME_BIN, CM_OUTPUT und CM_NESTING setzen. Für die zusätzliche Platinenprüfung dienen `node test-crossover.cjs --drc` und `node test-multi-filter.cjs --drc` mit KiCad CLI 10.
+Die Browserprüfungen in `tests` verwenden Python Playwright mit Chromium. Optional lassen sich CHROME_BIN, CM_OUTPUT und CM_NESTING setzen. Für die zusätzliche Platinenprüfung dienen `node test-crossover.cjs --drc`, `node test-multi-filter.cjs --drc` und `node test-pcb-drivers.cjs --drc` mit KiCad CLI 10.
 
-Der [Buildablauf](.github/workflows/windows.yml) erstellt ein Windows-x64-Setup und prüft die Aktualisierung von 0.2.1 mit automatischem Neustart sowie Installation, Fensterstart und Deinstallation auf einem Windows-Runner. Bei einer Änderung von `release/version.txt` auf main veröffentlicht der Ablauf nach erfolgreichen Tests die stabile Version samt Prüfsummen. Ein manuell gestarteter Testlauf veröffentlicht nichts. Der Windows-Updater prüft Repository, Dateigröße und SHA-256 des GitHub-Artefakts. Die HTML-Datei hat keine Selbstaktualisierung.
+Der [Buildablauf](.github/workflows/windows.yml) erstellt ein Windows-x64-Setup und prüft die Aktualisierung von 0.2.2 mit automatischem Neustart sowie Installation, Fensterstart und Deinstallation auf einem Windows-Runner. Bei einer Änderung von `release/version.txt` auf main veröffentlicht der Ablauf nach erfolgreichen Tests die stabile Version samt Prüfsummen. Ein manuell gestarteter Testlauf veröffentlicht nichts. Der Windows-Updater prüft Repository, Dateigröße und SHA-256 des GitHub-Artefakts. Die HTML-Datei hat keine Selbstaktualisierung.
 
 ## Grundlagen
 
@@ -51,9 +57,9 @@ Der [Buildablauf](.github/workflows/windows.yml) erstellt ein Windows-x64-Setup 
 
 # Chassiskatalog
 
-Version 0.2.2 enthält 1.304 Profile von 66 Marken. Neu sind Davis Acoustics und Vifa. Gegenüber 0.2.0 kamen 357 Profile hinzu, davon 96 aus Herstellerunterlagen und 261 aus Archiven.
+Version 0.2.3 enthält 1.304 Profile von 66 Marken. Neu sind Davis Acoustics und Vifa. Gegenüber 0.2.0 kamen 357 Profile hinzu, davon 96 aus Herstellerunterlagen und 261 aus Archiven.
 
-| Bestand | 0.2.0 | 0.2.2 | Zuwachs |
+| Bestand | 0.2.0 | 0.2.3 | Zuwachs |
 | --- | ---: | ---: | ---: |
 | Profile | 947 | 1.304 | 357 |
 | Marken | 64 | 66 | 2 |
@@ -126,22 +132,34 @@ Beim Hertz ML 1650.3 weicht die Gesamtgüte auf der Produktseite vom technischen
 
 Unter **Neu → 10 Chassis** findest du eine Vierwegebox mit zwei Griffschalen und einem Anschlussterminal. Öffne **CAD innen**. Ziehe mit der linken Maustaste, um alle Seiten zu betrachten. Das Mausrad zoomt. **Seite** zeigt den Abstand von Front und Rückwand. **Hinten** dreht zur Rückwand. **Iso** setzt die Ansicht zurück.
 
-Türkis steht für Chassis und ihren Einbauraum, Orange für bemaßte Magnetkonturen, Blau für das Reflexrohr, Violett für Zubehör und Ocker für die Trennböden. Koordinaten und Abmessungen stammen aus dem Projekt. Diesen Innenraum gibt es für die Standardboxen mit und ohne Mehrwegekammern. Die sieben Sonderbauformen haben eigene Schnitte.
+Türkis steht für Chassis und ihren Einbauraum, Orange für bemaßte Magnetkonturen, Blau für das Reflexrohr, Violett für Zubehör und Ocker für die Trennböden. Koordinaten und Abmessungen stammen aus dem Projekt. Diesen Innenraum gibt es für die Standardboxen mit und ohne Mehrwegekammern. Die zehn Sonderbauformen haben eigene Schnitte.
 
 ## Geometriequellen
 
 1. **Maßdaten** liefern Platzhalter mit der bekannten Öffnung, dem Korbaußenmaß und der angegebenen Tiefe. 1.182 Datensätze enthalten alle drei Angaben. Für unvollständige Modelle werden nur die bekannten Maße verwendet. Bei einzelnen Katalogeinträgen ist nur die Gesamttiefe als konservativer Näherungswert bekannt.
 2. **Profile aus Zeichnungen** verfeinern die Hülle, falls Magnetdurchmesser, Magnetdicke oder Flanschdicke nachgewiesen sind. Eine einzelne Magnetkontur definiert noch keine Magnetdicke. Der Korbübergang ist angenähert. Für Audison und Hertz beschreibt die angegebene Magnetdicke den Ferritring ohne Polplatten.
-3. **CAD-Quelle** in der Chassissuche filtert Modelle mit ergänzenden Unterlagen. Unter Daten → CAD & 3D findest du 125 verlinkte Maßzeichnungen, sieben Links zu 3D-Downloads von PURIFI und die drei JBL-Katalogverweise. Bei den Herstellerdownloads handelt es sich um externe Angebote. Die enthaltenen Binärdateien wurden nicht auf Einbaumaße geprüft.
-4. **Lokale STL** zeigt die eigene Geometrie anstelle der Hülle. Die Zeichnungen in den Exporten beruhen immer auf den Projektmaßen.
+3. **Hersteller-STEP** filtert die Chassis mit zugeordneter 3D-Datei. Dazu kommen zehn Herstellerteile unter **Zubehör**. Die acht freien Vorlagen haben Beispielmaße. Die generische Speakon-Buchse hat keine feste Herstellerzuordnung.
+4. **Lokales 3D-Modell** filtert Chassis mit bereits eingelesenen Oberflächen. Herstellerdateien und eigene Dateien sind am Status unterscheidbar.
 
-## STL zuordnen
+## Herstellerdateien
 
-Wähle **Daten → CAD & 3D → STL zuordnen** am Chassis oder klicke in der Innenansicht rechts auf ein Modell. Verwende eine STL-Datei in Millimetern mit höchstens 100.000 Dreiecken und 24 MB. Binär und ASCII werden unterstützt. Bei STEP-Dateien zunächst im CAD-Programm den Chassiskörper als STL in Millimetern exportieren. Bei ZIP-Dateien zuerst den Inhalt entpacken.
+Unter **CAD innen → 3D-Modellverwaltung** stehen 51 Artikel mit 42 unterschiedlichen Downloadinhalten. 34 Chassisvarianten von SB Acoustics und sieben von PURIFI sind nach Hersteller, Modell und Impedanz zugeordnet. Neutrik liefert fünf speakON-Buchsen, vier XLR-Ausführungen und eine Klinkenbuchse. Für weitere Teile lässt sich ein eigenes Modell hinterlegen. Die vollständige URL-Liste steht im [Modellindex](desktop/model-index.json).
 
-Die Montageachse verläuft durch die Mitte der umschließenden Box. Bestimme, welche der sechs Achsrichtungen auf die Vorderseite zeigt. Der Überstand ist der Abstand zwischen der vordersten Spitze und der Montagefläche. Bei stark asymmetrischen Modellen können vor dem Export Anpassungen im CAD-Programm nötig sein. Die Ansicht zeigt die Oberflächen über eine Tiefensortierung der Dreiecke.
+Die Windows-App beginnt nach dem Start mit den kleineren Dateien. Sie lädt die hinterlegten Herstelleradressen nacheinander. Dabei sind für die Anbieter Netzwerkadresse und abgerufener Artikel sichtbar. Es werden keine Projekte, Zugangsdaten oder selbst importierten Modelle übertragen. Für die vollständige Sammlung fallen beim ersten Abruf rund 206 MB an. Bereits vorhandene Modelle bleiben erhalten. Die Automatik lässt sich abschalten. Der laufende Import endet noch. **Fehlende Modelle laden** startet die Warteschlange erneut. **Jetzt laden** zieht ein einzelnes Modell vor.
 
-Die Datei bleibt im lokalen Programmspeicher bzw. im jeweiligen Browserprofil, zugeordnet nach Marke, Modell und Impedanz. Beim Wechsel des Rechners oder beim Löschen der Browserdaten die Originaldatei erneut zuordnen. **Lösen** entfernt die Verbindung. Das Programm überträgt das Modell weder an Händler noch an GitHub. Eine vorhandene STL ändert keine Maße des Projekts.
+Jede Herstellerdatei wird vor dem Einlesen auf die hinterlegte SHA-256-Prüfsumme geprüft. Bei Abweichungen die aktuelle Datei und Maßzeichnung beim Hersteller kontrollieren. Fehlende Modelle bleiben als Hüllkörper sichtbar. Vorhandene eigene Modelle haben Vorrang. **Lösen** entfernt die lokale Zuordnung und unterbindet das automatische Nachladen für diesen Artikel. **Jetzt laden** erlaubt es wieder.
+
+## STEP, STP, STL und ZIP öffnen
+
+Wähle **Daten → CAD & 3D** am Chassis oder **Zubehör → CAD & 3D** am ausgewählten Teil. Unter **STEP / STL öffnen** die Datei zuordnen. In der Offline-HTML-Datei werden die Modelle von Hand geöffnet. Der [STEP-Import](STEP.txt) über Open CASCADE ist in beiden Ausgaben enthalten.
+
+* STEP nach ISO 10303-21 bis 64 MB und 350.000 Dreiecke nach der Umwandlung. Auch Baugruppen werden in ihrem gemeinsamen Koordinatensystem gelesen.
+* STL in Millimetern, binär oder ASCII, bis 24 MB und 100.000 Dreiecke.
+* ZIP bis 64 MB mit genau einer STEP- oder STP-Datei. Ist keine enthalten, wird eine einzelne STL unterstützt. Für Archive mit mehreren STEP-Dateien die gewünschte Datei einzeln öffnen. Die Größenlimits gelten auch nach dem Entpacken.
+
+Das Modell wird über seine äußeren Grenzen am Ausschnitt zentriert. Die Vorderseite und den Überstand bis zur Montageebene kontrollieren. Sechs Richtungen sind einstellbar. Bei einem asymmetrischen Teil kann eine Korrektur im CAD nötig sein. Der Überstand bezieht sich bei einem rückseitigen Auflagering auf dessen Rückseite. Schaumstoff und Dichtungen können unter Anpressdruck ein anderes Maß haben. Hersteller- und Testwerte können sich in der Bezugsebene unterscheiden.
+
+Die Oberfläche bleibt im lokalen Programmspeicher oder Browserprofil. Bei freien Einbauten bilden Name, Form und Abmessungen den Schlüssel. Eine Änderung von Artikelname oder Maß löst das Teil von der Herstellerzuordnung. Eine reine Verschiebung erhält sie. Originale bei einem Rechnerwechsel selbst sichern.
 
 ## Werkstattdaten
 
@@ -187,11 +205,17 @@ Bei der dreigeteilten Prüfbox mit Außenmaßen 300 × 900 × 340 mm und 20 mm P
 
 # Passive Frequenzweichen für zwei, drei und vier Wege
 
-Version 0.2.2 berechnet die Weiche, den Schaltplan, die Platine und die Stückliste aus den Trennfrequenzen, der Filterordnung und der Last je Weg. Eine Platine versorgt eine Box an einem Verstärkerkanal. Beim [Drei- und Vierwegeentwurf](multi-filter.md) schlägt die Software Trennfrequenzen vor und berücksichtigt in der akustischen Simulation die [getrennten Gehäusekammern](chambers.md).
+Version 0.2.3 berechnet die Weiche, den Schaltplan, die Platine und die Stückliste aus den Trennfrequenzen, der Filterordnung und der Last je Weg. Eine Platine versorgt eine Box an einem Verstärkerkanal. Beim [Drei- und Vierwegeentwurf](multi-filter.md) schlägt die Software Trennfrequenzen vor und berücksichtigt in der akustischen Simulation die [getrennten Gehäusekammern](chambers.md).
 
 ## Chassis je Weg verschalten
 
 Jeder Zweig versorgt eine Gruppe aus bis zu zehn gleichen Chassis. Pro Box sind insgesamt bis zu zwölf Chassis möglich. Wähle Reihe, Parallel oder bei passender Stückzahl eine Kombination. Bei „2 × 3“ liegen zwei Stränge parallel, jeder mit drei Chassis in Reihe. Sechs 8-Ω-Chassis ergeben so 12 Ω. Zwei gleiche 8-Ω-Tieftöner ergeben parallel 4 Ω und in Reihe 16 Ω. Der Schaltplan rechnet mit der gesamten Last des Zweigs. Die Verdrahtung innerhalb der Gruppen zeigt `Verdrahtung.svg`. [Messdaten](measured.md) müssen zur kompletten verschalteten Gruppe passen.
+
+## Anschlüsse pro Chassis
+
+J1 ist der Eingang. Für einen Tieftöner heißt der Ausgang J2. Bei vier Tieftönern hat die Platine J2A, J2B, J2C und J2D. Jeder Anschluss hat zwei Lötaugen und versorgt ein einzelnes Chassis. Die Kennung D1 bis D12 verweist auf die Öffnung in der Schallwand. Bei mehreren Chassis passen sich die Platinenmaße an. Den konkreten Entwurf in Bestueckung.svg kontrollieren.
+
+Reihe, Parallel und gemischte Schaltungen sind durch Leiterbahnen verbunden. Eine Verbindung der einzelnen Rückleitungen würde bei einer Reihenschaltung Chassis überbrücken. Jede Leitung separat an das angegebene Lötpaar anschließen. Verdrahtung und Platinenunterlagen immer aus demselben Export verwenden.
 
 ## Zweiwegebeispiel
 
@@ -214,10 +238,10 @@ Als Beispiel ergeben sich bei 2.400 Hz, 4 Ω im Tiefpass, 8 Ω im Hochpass und z
 
 1. Prüfe den empfohlenen Einsatzbereich beider Chassis und die Mindesttrennung des Hochtöners bei der gewählten Flankensteilheit. Ein Filter erster Ordnung lässt viel Energie unterhalb der Trennfrequenz durch.
 2. Vergleiche die Idealwerte mit lieferbaren Bauteilen. Plane Spannungsfestigkeit, Strom, Spuleninnenwiderstand und Wärmeentwicklung anhand der vorgesehenen Verstärkerleistung. Die Stückliste enthält Sollwerte und Anschlusspunkte. Herstellerartikel und Belastbarkeit hängen von der realen Bestückung ab.
-3. Gleiche die Bauformen mit dem Platinenentwurf ab. Der Vorschlag nutzt 150 × 110 mm FR4 mit 1,6 mm Dicke, zwei Kupferlagen und 3 mm breiten Leiterbahnen unten. Oben liegen nur Lötaugen. Für Spulen stehen je 40 × 40 mm bei 50 mm Bohrabstand zur Verfügung, für bipolare Kondensatoren 27 × 21 mm bei 35 mm Bohrabstand. Die vier Montagebohrungen haben 3,2 mm Durchmesser und jeweils 5 mm Randabstand zur Mitte. Prüfe Platz, Bauhöhe und Befestigung in der Box. Richte zwei Spulenachsen möglichst senkrecht zueinander aus.
+3. Gleiche die Bauformen mit dem Platinenentwurf ab. Die Grundplatine mit zwei einzelnen Chassis nutzt 150 × 110 mm FR4 mit 1,6 mm Dicke, zwei Kupferlagen und 3 mm breiten Leiterbahnen unten. Oben liegen nur Lötaugen. Für Spulen stehen je 40 × 40 mm bei 50 mm Bohrabstand zur Verfügung, für bipolare Kondensatoren 27 × 21 mm bei 35 mm Bohrabstand. Die vier Montagebohrungen haben 3,2 mm Durchmesser und jeweils 5 mm Randabstand zur Mitte. Prüfe Platz, Bauhöhe und Befestigung in der Box. Richte zwei Spulenachsen möglichst senkrecht zueinander aus.
 4. Öffne das Board in KiCad und prüfe reale Bauteilgrößen, Abstände und Kupferquerschnitte. Bei jeder Änderung müssen die Gerber- und Bohrdaten neu erzeugt werden. Der Schaltplan liegt als SVG vor. Die separate SPICE-Netzliste verwendet Idealbauteile. Eine automatische Synchronisierung eines KiCad-Schaltplans mit dem Board ist nicht enthalten.
 5. Kontrolliere vor der Bestellung Kupferlagen, Masken, Bestückungsdruck, Kontur und beide Bohrdateien gemeinsam in einem CAM-Viewer. Die sechs Gerber-Dateien nutzen Millimeter und das Format 4.6. Die beiden Excellon-Dateien unterscheiden durchkontaktierte und mechanische Bohrungen. Alle CAM-Daten haben einen gemeinsamen Nullpunkt links unten.
-6. J1 nimmt das Verstärkersignal auf. J2 führt zum Tieftöner, J3 zum Hochtöner. Auf der Bestückungsseite ist Pin 1 oben mit + gekennzeichnet. Die Minusmarkierung für Pin 2 bezeichnet den gemeinsamen Rückleiter. Bei zweiter Ordnung versuchsweise J3.1 an Hochtöner-Minus und J3.2 an Hochtöner-Plus anschließen. Vor dem Betrieb die Verdrahtung kontrollieren und mit kleinem Signal die Impedanz sowie beide Zweige einzeln und gemeinsam messen. Polung und Werte nach Messung korrigieren.
+6. J1.1 kommt an Verstärker-Plus, J1.2 an Minus. Je Chassis Pin 1 an den im Verdrahtungsplan angegebenen Pol anschließen, Pin 2 an den Gegenpol. Die zweite Ordnung verwendet im Hochton als Startwert invertierte Polung. Verdrahtung, Impedanz und akustische Summe bei kleiner Leistung messen.
 
 ## Programmierung und Prüfung
 
@@ -235,7 +259,7 @@ Als Beispiel ergeben sich bei 2.400 Hz, 4 Ω im Tiefpass, 8 Ω im Hochpass und z
 
 # Passive Frequenzweiche für drei und vier Wege
 
-Pro Box benötigt der Entwurf eine passive Weiche an einem Verstärkerkanal. Jeder Weg liegt als eigener Filterzweig am gemeinsamen Eingang J1. W1 führt zum Bass. Beim Dreiwegesystem folgen Mittelton und Hochton. Beim Vierwegesystem folgen Grundton, Mittelton und Hochton. Für mehrere Chassis an einem Ausgang zählt die gemeinsame Impedanz der vorgesehenen Verschaltung.
+Pro Box benötigt der Entwurf eine passive Weiche an einem Verstärkerkanal. Jeder Weg liegt als eigener Filterzweig am gemeinsamen Eingang J1. W1 führt zum Bass. Beim Dreiwegesystem folgen Mittelton und Hochton. Beim Vierwegesystem folgen Grundton, Mittelton und Hochton. Für mehrere Chassis im selben Zweig zählt die gemeinsame Impedanz der vorgesehenen Verschaltung.
 
 ## Vom Startvorschlag zum Aufbau
 
@@ -261,6 +285,8 @@ Die Auswertung berücksichtigt für jeden Zweig die Serienimpedanz Zs und die ge
 
 ## Platinenentwurf
 
+Die folgenden Maße gelten für ein Chassis je Weg. Bei mehreren Chassis wachsen die Platine und ihre Ausgangsreihen mit der Bestückung. Für die Vorlage mit zehn Chassis hat die Platine in zweiter Ordnung 280 × 266 mm. Sie enthält ein Eingangspaar und zehn Ausgangspaare.
+
 | Wege | Ordnung je Flanke | Platine | L/C-Bauteile | Anschlussstellen |
 | --- | --- | --- | --- | --- |
 | 3 | 1 | 164 × 208 mm | 4 | J1 bis J4 |
@@ -270,7 +296,7 @@ Die Auswertung berücksichtigt für jeden Zweig die Serienimpedanz Zs und die ge
 
 Die Platine ist ein geometrisch geprüfter Entwurf. Die Einbaulage wird separat festgelegt. Prüfe den freien Innenraum einschließlich Montagehöhe, Anschlussdrähten, Verstrebungen, Magneten und Trennwänden. Eine externe Montage ist möglich. Bei innen montierter Weiche das verdrängte Volumen in der betroffenen Kammer berücksichtigen. Leitungen an Kammerdurchführungen abdichten.
 
-* J1.1 kommt an Verstärker-Plus, J1.2 an den Minuspol desselben Kanals. Die Anschlüsse J2 bis J5 entsprechen W1 bis W4 in aufsteigender Reihenfolge. Auf der Bestückungsseite ist Pin 1 jeweils das obere Lötauge und Pin 2 der gemeinsame Rückleiter. Das Pluszeichen auf der Platine bezeichnet die elektrische Ausgangsseite. Bei negativer Polung gehört Pin 1 an den Minuspol des Chassis, Pin 2 an Plus. Die Auswahl ist in Schaltplan und Stückliste enthalten.
+* J1.1 kommt an Verstärker-Plus, J1.2 an Minus. Die Ausgangsreihen J2 bis J5 gehören jeweils zu W1 bis W4. Bei mehreren Chassis hat jedes ein eigenes Buchstabenkürzel. Pin 1 ist das obere Lötauge. Bei invertierter Polung führt er an Chassis-Minus. Alle Adern separat verlegen, keine externen Brücken setzen. Die [Anschlussanleitung](crossover.md) erläutert die Zuordnung.
 * FR4 mit 1,6 mm Dicke, zwei Kupferlagen, 3 mm breite Leiterbahnen unten, oben nur Lötaugen. Kupferdicke nach Strom und zulässiger Erwärmung wählen. Durchkontaktierte Bohrungen haben 1,6 mm für Bauteile und 2 mm für Anschlussdrähte. Die vier Montagebohrungen haben 3,2 mm Durchmesser und jeweils 5 mm Randabstand zur Mitte.
 * Bauraum für Spulen bis 40 × 40 mm bei 50 mm Bohrabstand. Kondensatoren bis 27 × 21 mm bei 35 mm Bohrabstand mit langer Seite parallel zur Anschlussachse. Besonders bei tiefen Trennungen können die tatsächlichen Bauteile erheblich größer sein. Das Layout dann vor der Fertigung anpassen. Richte benachbarte Spulenachsen möglichst rechtwinklig aus und fixiere alle Teile vibrationsfest.
 * Die Stückliste enthält die Menge je Platine und die Gesamtmenge für alle Gehäuse. Das KiCad-Layout, die sechs Gerber- und zwei Excellon-Dateien beschreiben eine Platine. Bei Änderungen des Layouts alle Fertigungsdaten neu erzeugen. Das Schaltbild ist eine separate SVG-Datei. Gerber und Bohrdaten im CAM-Viewer deckungsgleich mit Ursprung links unten prüfen. Die SPICE-Datei betrachtet die elektrischen Ausgangsspannungen vor der Chassis-Polung.
@@ -287,7 +313,7 @@ Die Platine ist ein geometrisch geprüfter Entwurf. Die Einbaulage wird separat 
 
 # Weiche mit FRD- und ZMA-Messungen prüfen
 
-Version 0.2.2 benötigt pro Weg zwei Messkurven. Für zwei Wege sind das vier Dateien, für drei Wege sechs und für vier Wege acht. Die FRD-Datei enthält den akustischen Pegel in dB und die akustische Phase in Grad. Die ZMA-Datei enthält den Betrag der Eingangsimpedanz in Ohm und deren Phase in Grad. Die Frequenz in Hz steht jeweils in der ersten Spalte.
+Version 0.2.3 benötigt pro Weg zwei Messkurven. Für zwei Wege sind das vier Dateien, für drei Wege sechs und für vier Wege acht. Die FRD-Datei enthält den akustischen Pegel in dB und die akustische Phase in Grad. Die ZMA-Datei enthält den Betrag der Eingangsimpedanz in Ohm und deren Phase in Grad. Die Frequenz in Hz steht jeweils in der ersten Spalte.
 
 Bei zwei Wegen verwendet das Programm folgende Kürzel.
 
@@ -404,9 +430,9 @@ Der relative Verlauf erlaubt keinen Rückschluss auf Maximalpegel, zulässige Ve
 * [MONACOR SPH-170, Datenblatt](https://www.monacor.de/produkte/sph-170/?r=pdf#page=2)
 
 
-# Transmissionline und gerades Horn
+# Transmissionline und vier Hornprofile
 
-Diese Bauformen führen den Schall eines einzelnen Treibers durch einen Kanal. Beide Vorlagen verwenden den MONACOR SPH-170. Vor dem Zuschnitt am vorhandenen Exemplar prüfen, ob der Korb in die Öffnung passt und ob die Anschlüsse und die Polkernbohrung frei bleiben.
+Diese Bauformen führen den Schall eines einzelnen Treibers durch einen Kanal. Alle fünf Vorlagen verwenden den MONACOR SPH-170. Vor dem Zuschnitt am vorhandenen Exemplar prüfen, ob der Korb in die Öffnung passt und ob die Anschlüsse und die Polkernbohrung frei bleiben.
 
 ## Einmal gefaltete Transmissionline
 
@@ -426,19 +452,41 @@ Die Vorlage misst 590 × 268 × 840 mm mit 18 mm starken Platten. Es ergeben sic
 
 Die CAD-Konturen der Wangen und der Keilleisten sind **rechteckige Rohlinge**. Die Winkel und Dickenverläufe müssen beim zweiten Arbeitsgang hergestellt werden. Bei einem Winkel θ zur Hornachse beträgt die quer projizierte Wangenstärke t / cos θ. Die beiden parallelen Endschrägen erfordern beim Zuschnitt einen Längenzuschlag von t × tan θ. Deshalb beträgt die Rohlinglänge im Beispiel 682,07 mm, die fertige Länge auf einer Wangenfläche 677,23 mm. Die Führungsschienen der Fertigung anhand der Bemaßung einstellen. Seitlich hinter der Mündung sitzen senkrechte Keilleisten. Sie stellen eine flächige Leimverbindung der Wangen mit den Seiten her. Die Schrägen und Keile sind im OpenSCAD-Modell enthalten.
 
+## Drei weitere Hornprofile mit segmentierten Wangen
+
+Unter **Bauformen** lässt sich jedes Horn als eigener Entwurf öffnen. Zum Vergleichen im laufenden Projekt unter **Auslegung → Hornprofil** umschalten. Außenmaße, Chassis, Zubehör, Halsbreite, Rückkammer und Leitungsdämpfung bleiben dabei erhalten. Zwischen den beiden Profilen mit drei bis acht Segmenten bleibt auch die Segmentzahl erhalten.
+
+Alle Hörner haben eine konstante Innenhöhe und zwei spiegelbildliche Wangen. Der Abstand vom Hals geteilt durch die Hornlänge ergibt die relative Position u. B₀ ist die lichte Halsbreite, B₁ die Mundbreite. Die Software bestimmt B₁ so, dass beide Wangen mit ihrer tatsächlichen Plattenstärke genau bis zu den Seitenwänden reichen.
+
+| Profil | Breite an den Stationen | Voreinstellung |
+|---|---|---|
+| Exponentialhorn | B₀ × (B₁ / B₀)ᵘ | Fünf Segmente je Seite. Mundbreite 515,21 mm. |
+| Konisches Flächenprofil | ((1 − u) × √B₀ + u × √B₁)² | Fünf Segmente je Seite. Mundbreite 516,11 mm. |
+| Zweistufiges Horn | Zwei lineare Abschnitte mit einstellbarer Zwischenbreite und Knickposition | Bei 55 % der Hornlänge, also 359,70 mm ab Hals, beträgt die Weite 270 mm. Am Mund sind es 515,01 mm. |
+
+Beim konischen Flächenprofil wächst der Querschnitt wie bei einem Kegelstumpf. Die Öffnung bleibt rechteckig. Die geraden Brettsegmente verbinden die berechneten Stationen. Eine größere Segmentzahl folgt der idealen Kontur genauer und erhöht den Aufwand für Zuschnitt und Verleimung.
+
+### Zuschnitt und Gehrungen
+
+Der Werkstattexport enthält den bemaßten **Hornschnitt.svg** und die Datei **Hornwangen.csv**. Die Öffnung an jeder Station wird quer zur Hornachse gemessen. W1 beginnt an der Treiberplatte. Die Spalte „Ende ab Hals mm“ nennt den Abstand zum Ende des jeweiligen Segments entlang der Achse. Die Längen „Innen“ und „Außen“ werden direkt auf den Brettflächen gemessen. Für jede Wange braucht man je Segment einen Rohling. CM Nesting und DXF liefern die rechteckigen Rohlinge einschließlich der erforderlichen Längenzugaben.
+
+Die Winkel beziehen sich auf einen rechtwinkligen Schnitt durch die Plattenstärke. Ein positiver Winkel verschiebt die Schnittkante auf der Außenfläche zum Mund, ein negativer zum Hals. An einer Gehrung sind beide Winkel dem Betrag nach gleich und haben entgegengesetzte Vorzeichen. Beim Exponentialhorn der Vorlage endet W1 bei 130,80 mm ab Hals. Der Kanal ist dort 207,20 mm breit. Den mundseitigen Schnitt an W1 mit −1,14° und den halsseitigen Schnitt an W2 mit +1,14° herstellen. Erst an Reststücken prüfen, dann beide Wangen trocken zusammenstellen.
+
 ## Was die Kurve bedeutet
 
 Gezeigt wird 20 × log₁₀ |U am Mund / U am Treiber|. U bezeichnet den Volumenstrom. Der Treiber ist im Modell eine vorgegebene Volumenstromquelle. Die Kurve zeigt, wie die Leitung diese Anregung zur Öffnung überträgt. Sie erlaubt keine Aussage zum absoluten Schalldruck, zum Wirkungsgrad oder zur unteren Grenzfrequenz des vollständigen Lautsprechers.
 
-Das Modell nimmt ebene Wellen und eine druckfreie Mündung an. Für jeden konstanten Abschnitt der Länge L werden Druck und Volumenstrom mit einer Zweitormatrix übertragen. Ihre Diagonalelemente sind cosh(γL), die anderen beiden Elemente Z sinh(γL) und sinh(γL) / Z. Der Wellenwiderstand Z ist proportional zum Kehrwert der Fläche. Für L in m gilt γ = Dämpfung × ln(10) / 20 + j 2π f / 343. Der geschlossene Teil oberhalb des Treibers wird bei der Transmissionline als zusätzliche Eingangsadmittanz tanh(γL) / Z berücksichtigt. Beim Horn werden 64 gleich lange Abschnitte mit der jeweiligen Querschnittsfläche in der Abschnittsmitte verwendet.
+Das Modell nimmt ebene Wellen und eine druckfreie Mündung an. Für jeden konstanten Abschnitt der Länge L werden Druck und Volumenstrom mit einer Zweitormatrix übertragen. Ihre Diagonalelemente sind cosh(γL), die anderen beiden Elemente Z sinh(γL) und sinh(γL) / Z. Der Wellenwiderstand Z ist proportional zum Kehrwert der Fläche. Für L in m gilt γ = Dämpfung × ln(10) / 20 + j 2π f / 343. Der geschlossene Teil oberhalb des Treibers wird bei der Transmissionline als zusätzliche Eingangsadmittanz tanh(γL) / Z berücksichtigt. Beim geraden Horn werden 64 gleich lange Abschnitte mit der jeweiligen Querschnittsfläche in der Abschnittsmitte verwendet. Bei den drei segmentierten Profilen unterteilt die Rechnung die tatsächlich gebaute Brettkontur in mindestens 128 Abschnitte. Jede Gehrung liegt auf einer Abschnittsgrenze.
 
 Die erste Querresonanz wird mit 343 m/s geteilt durch die doppelte größte lichte Kanalabmessung in Metern abgeschätzt. Schon darunter können Umlenkungen und starke Aufweitungen die Näherung beeinflussen. Berücksichtigt sind weder die Strahlungsimpedanz der Mündung noch die Rückwirkung der Leitung auf die Membran. Bei der Transmissionline fehlt der direkt abgestrahlte Schall des Treibers. Beim Horn fehlen die akustische Anregung durch den Treiber mit Rückkammer und das Volumen vor der Membran. Eine reale Box am Prototyp durch Impedanz- und Schallmessungen abstimmen.
 
 ## Kontrolle und Quellen
 
-`node test-forms-line.cjs` prüft die gleichförmige Leitung gegen die analytische Lösung cosh(γ × Treiberversatz) / cosh(γ × Gesamtlänge). Die Hornkurve wird mit einer feineren Rechnung aus 1.024 Abschnitten verglichen. Ein optionaler Zielordner als Argument schreibt die beiden SVG- und OpenSCAD-Dateien für Kontrollmessungen.
+`node test-forms-line.cjs` prüft die gleichförmige Leitung gegen die analytische Lösung cosh(γ × Treiberversatz) / cosh(γ × Gesamtlänge). Für alle vier Hörner dient eine feinere Rechnung aus 1.024 Abschnitten als Vergleich. Der Test prüft Gehrungen, Flächenverläufe und die Dateien für den Zuschnitt. Ein optionaler Zielordner als Argument speichert die SVG- und OpenSCAD-Dateien aller fünf Vorlagen für Kontrollmessungen.
 
 - [Strassacker, Grundlagen der Schallführung und Gehäuseformen](https://www.lautsprechershop.de/hifi/aka_geh.htm)
+- [Schurer u. a., Flächenverläufe der Hornfamilien, Abschnitt 1.1](https://ris.utwente.nl/ws/files/134927032/Schurer1996comparison.pdf#page=2)
+- [Kolbrek, Horn Theory, Teil 1, Abschnitt über konische Hörner](https://www.grc.com/acoustics/an-introduction-to-horn-theory.pdf#page=3)
 - [TU Graz, Acoustic Tube Models](https://www2.spsc.tugraz.at/www-archive/AdvancedSignalProcessing/WS03-WirelessCommunication/talks/flohberger_report.pdf#page=4)
 - [Van Hirtum u. a., Transfermatrix und Wellenausbreitung in Rohren](https://www.legi.grenoble-inp.fr/people/annemie.van-hirtum/_publi/VanHirtum_JAP2015.pdf#page=7)
 
@@ -506,7 +554,7 @@ Die Formkennungen heißen `open`, `dipole` und `wdipole`. Die Zahlenfelder in `p
 
 # Gehäuse für die Werkstatt
 
-In Version 0.2.2 enthält das Werkstattpaket den bearbeitbaren Entwurf `Entwurf.cmls`, die `Bauanleitung.html`, die Chassisliste und den Ordner `Gehaeuse`. Bei berechneter [Frequenzweiche](crossover.md) kommen Verdrahtung, Schaltplan, Stückliste und Platinenunterlagen im Ordner `Weiche` hinzu. Unter **Exportieren** kannst du Bauplan und Anleitung auch als PDF ausgeben.
+In Version 0.2.3 enthält das Werkstattpaket den bearbeitbaren Entwurf `Entwurf.cmls`, die `Bauanleitung.html`, die Chassisliste und den Ordner `Gehaeuse`. Bei berechneter [Frequenzweiche](crossover.md) kommen Verdrahtung, Schaltplan, Stückliste und Platinenunterlagen im Ordner `Weiche` hinzu. Unter **Exportieren** kannst du Bauplan und Anleitung auch als PDF ausgeben.
 
 ## Vom Entwurf nach CM Nesting
 
@@ -533,7 +581,7 @@ Die CSV-Dateien verwenden UTF-8, Semikolon als Spaltentrenner und Dezimalkomma. 
 
 * Bei [drei oder vier Wegen](chambers.md) kommen je Box zwei oder drei Trennböden hinzu. `Trennboeden.csv` gibt die Lage ab Gehäuseoberseite an. Im Werkstattpaket stehen die Volumina in `Kammern.csv` und bei berechenbarem Modell die Kurven in `Mehrwege-Simulation.csv`.
 * Mit Zubehör erhalten die Seiten, Boden und Deckel der rechteckigen Box eigene Zeichnungen. `Zubehoer.csv` enthält Maße und Stückzahlen. Die [Plattenausrichtung](accessories-cad.md) bestimmt die Lage der Durchbrüche.
-* Für die sieben Sonderbauformen gibt es eigene Plattensätze und `Montage.txt`. Die Anleitungen erläutern [Bandpass vierter und sechster Ordnung](forms-bp.md), [Transmissionline und gerades Horn](forms-line.md) sowie [offene Schallwand, H- und W-Dipol](forms-open.md). Die Dateien heißen `Teil-01.dxf`, `Teil-01.svg` und entsprechend fortlaufend. Die Ausgabe enthält kein STL. Bei Zubehör ersetzt `Plattensatz.scad` das montierte OpenSCAD-Modell. Wiederholte Platten erhalten die gleichen Öffnungen. Schrägen und Gehrungen an den Rohlingen separat herstellen.
+* Für die zehn Sonderbauformen gibt es eigene Plattensätze und `Montage.txt`. Die Anleitungen erläutern [Bandpass vierter und sechster Ordnung](forms-bp.md), [Transmissionline und vier Hornvarianten](forms-line.md) sowie [offene Schallwand, H- und W-Dipol](forms-open.md). Die Dateien heißen `Teil-01.dxf`, `Teil-01.svg` und entsprechend fortlaufend. Die Ausgabe enthält kein STL. Bei Zubehör ersetzt `Plattensatz.scad` das montierte OpenSCAD-Modell. Wiederholte Platten erhalten die gleichen Öffnungen. Schrägen und Gehrungen an den Rohlingen separat herstellen.
 
 ## Kontrollbeispiel
 
@@ -561,6 +609,14 @@ Der frühere Integrationstest für das Standardgehäuse ohne Zubehör mit den ge
 
 Die Zeichnungen enthalten die tatsächlichen Durchbrüche für Griffschalen, Anschlussterminals und weitere Einbauten. Die Außenmaße der Flansche dienen der Platzkontrolle. Für die Fräskontur gelten die Ausschnittmaße. Alle Maße in mm.
 
+## Fang und gegenüberliegende Griffe
+
+Rechts unter **Zubehör → Fang** zwischen **Aus**, **Mitte**, **Gegenüber** und **Mitte, Flucht und Gegenüber** wählen. Beim Ziehen von der Palette oder beim Verschieben erscheinen Hilfslinien im Fangbereich von zehn Bildpunkten. Alt übergeht den Fang. Zahleneingaben bleiben frei. Die Einstellung gilt auf diesem Gerät auch beim nächsten Start.
+
+**Zentrieren** setzt beide Achsen exakt auf die Plattenmitte. **Gegenüber kopieren** legt ein unabhängiges Teil auf der Gegenfläche an. Für bereits vorhandene Teile über **Gegenüber ausrichten** das gewünschte Gegenstück auswählen. Bei Änderungen eines Griffs oder der Gehäusetiefe die Ausrichtung erneut prüfen.
+
+Bei einer 343 mm breiten Seitenplatte wird aus X = 121,5 mm links auf der rechten Platte X = 221,5 mm. Y bleibt gleich. Diese Spiegelung gilt auch zwischen Front und Rückwand. Boden und Deckel haben dieselbe Achsausrichtung. Bei Sonderbauformen mit identischen Platten gilt die Bearbeitung automatisch für alle Exemplare der Platte. Dort entfällt die Kopiertaste.
+
 ## Platten richtig ausrichten
 
 Markiere die Ober- und Vorderkanten, bevor du die Platten umdrehst oder zusammenbaust. Die Koordinaten beziehen sich auf die einzelne Platte vor der Montage und vor der Drehung in CM Nesting.
@@ -573,7 +629,7 @@ Markiere die Ober- und Vorderkanten, bevor du die Platten umdrehst oder zusammen
 | Rechte Seite | Vorderkante | oben |
 | Boden und Deckel | linke Gehäuseseite | Vorderkante |
 
-Bei den sieben Sonderbauformen gelten die lokalen Achsen der jeweiligen Plattenzeichnung. Eine identische Platte mit mehreren Exemplaren erhält denselben Durchbruch auf jedem Exemplar. Vor dem Fräsen die Lage an beiden Seiten prüfen.
+Bei den zehn Sonderbauformen gelten die lokalen Achsen der jeweiligen Plattenzeichnung. Eine identische Platte mit mehreren Exemplaren erhält denselben Durchbruch auf jedem Exemplar. Vor dem Fräsen die Lage an beiden Seiten prüfen.
 
 ## Ausgabedateien
 
@@ -587,10 +643,23 @@ Vor der Fertigung die Öffnungen am Originalteil prüfen und an Restmaterial tes
 
 ## Prüfung im Quellprojekt
 
-`node test-accessory-cad.cjs` prüft die Öffnungen an allen sechs Außenplatten, Gehäuse mit Trennböden und alle sieben Sonderbauformen. Der Test kontrolliert zusätzlich den geschlossenen Kantenverlauf und das Materialvolumen der beiden montierten STL-Modelle. Ein optionaler Zielordner als Argument schreibt die erzeugten Dateien zur Kontrolle.
+`node test-accessory-cad.cjs` prüft die Öffnungen an allen sechs Außenplatten, Gehäuse mit Trennböden und alle zehn Sonderbauformen. Der Test kontrolliert zusätzlich den geschlossenen Kantenverlauf und das Materialvolumen der beiden montierten STL-Modelle. Ein optionaler Zielordner als Argument schreibt die erzeugten Dateien zur Kontrolle.
 
 
 # CM LautsprecherCAD
+
+## 0.2.3 · 27.12.2026
+
+* **Zubehör → Fang** richtet Teile an der Mitte, auf einer Flucht oder am gegenüberliegenden Bauteil aus. Alt setzt den Fang vorübergehend aus. **Gegenüber kopieren** setzt zum Beispiel den zweiten Tragegriff auf die andere Seite. Die lokale X-Achse wird bei Bedarf gespiegelt. Die Zehn-Chassis-Vorlage hat jetzt mittige Griffschalen.
+* **Bauformen** bietet zusätzlich ein Exponentialhorn, ein konisches Flächenprofil mit rechteckiger Öffnung und ein zweistufiges Horn. Zu den Entwürfen gehören Schnittzeichnungen, Wangenmaße, Gehrungen, 3D-Konstruktion und CM-Nesting-Datei. Die Kurve beschreibt den relativen Volumenstrom.
+* **CAD & 3D** öffnet STEP, STP und STL direkt. ZIP-Archive mit genau einem STEP-Modell lassen sich ebenfalls laden. Die Geometrie erscheint bei Standardgehäusen und Mehrwegeboxen unter **CAD innen**.
+* **3D-Modellverwaltung** ruft in der Windows-App 42 geprüfte Herstellerdateien für 34 Chassisvarianten von SB Acoustics, sieben von PURIFI und zehn Neutrik-Einbauteile ab. Die Erstinstallation der Modelle lädt im Hintergrund rund 206 MB von den drei Herstellern. Die Automatik lässt sich in der Modellverwaltung abschalten. Die Browserdatei unterstützt den lokalen Import.
+* **Platine** enthält für jedes Chassis ein eigenes Lötaugenpaar. Verbindungen für Reihen- und Parallelschaltungen liegen auf der Platine. Jede Leitung nach dem neuen Verdrahtungsplan einzeln anschließen. Keine externen Brücken setzen. Frühere Platinen nur mit ihren ursprünglichen Plänen verwenden.
+* **PURIFI** hat aktualisierte Montageabmessungen im Katalog. Beim WG104 enthält der Zuschnitt den Durchbruch von 81 mm. Die Stufe von 93 mm und die bündige Montage sind nach Zeichnung separat zu planen. Bestehende Projektdateien behalten ihre bisherigen Maße.
+
+Die importierten 3D-Modelle dienen der Ansicht. Für Zuschnitt und Kollisionsprüfung gelten die eingetragenen Maße. Die Weiche ist ein Prototyp. Akustische Abstimmung, Strombelastbarkeit, konkrete Bauteile und Passung vor der Fertigung prüfen.
+
+Windows x64 lässt sich über **Updates → Jetzt prüfen** aktualisieren. Das Setup ist nicht mit Authenticode signiert.
 
 ## 0.2.2 · 27.12.2026
 
@@ -824,3 +893,541 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+STEP-Darstellung in CM LautsprecherCAD
+
+CM LautsprecherCAD verwendet Open CASCADE Technology (OCCT) und
+occt-import-js 0.0.23 unter der GNU LGPL 2.1, OCCT mit der beiliegenden
+Ausnahme. Die WebAssembly-Bibliothek bleibt unverändert. Die JavaScript-Anbindung
+nutzt seit 27.12.2026 feste Funktionsaufrufe für die Ausführung ohne eval.
+Quelltext der Anpassung aus CM Nesting siehe step_runtime.py.
+Die Lizenztexte sind im Infofenster der Anwendung enthalten.
+
+Quellcode mit Bauanleitung und Versionsstand
+https://github.com/kovacsv/occt-import-js/tree/c2148e54b456b571238d35cac037d304053d64b2
+https://github.com/Open-Cascade-SAS/OCCT/tree/d2abb6d844231cb8f29be6894440874a4700e4a5
+Originalpaket
+https://registry.npmjs.org/occt-import-js/-/occt-import-js-0.0.23.tgz
+
+Zum Austausch der Bibliothek CM_STEP_LIB auf das eigene dist-Verzeichnis
+setzen und python3 build.py ausführen. Die HTML-Datei lässt sich einzeln
+öffnen oder im Programm unter resources/app austauschen.
+
+
+Open CASCADE exception (version 1.0) to GNU LGPL version 2.1.
+
+The object code (i.e. not a source) form of a "work that uses the Library"
+can incorporate material from a header file that is part of the Library.
+As a special exception to the GNU Lesser General Public License version 2.1,
+you may distribute such object code incorporating material from header files
+provided with the Open CASCADE Technology libraries (including code of CDL
+generic classes) under terms of your choice, provided that you give
+prominent notice in supporting documentation to this code that it makes use
+of or is based on facilities provided by the Open CASCADE Technology software.
+
+
+                  GNU LESSER GENERAL PUBLIC LICENSE
+                       Version 2.1, February 1999
+
+ Copyright (C) 1991, 1999 Free Software Foundation, Inc.
+ 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+[This is the first released version of the Lesser GPL.  It also counts
+ as the successor of the GNU Library Public License, version 2, hence
+ the version number 2.1.]
+
+                            Preamble
+
+  The licenses for most software are designed to take away your
+freedom to share and change it.  By contrast, the GNU General Public
+Licenses are intended to guarantee your freedom to share and change
+free software--to make sure the software is free for all its users.
+
+  This license, the Lesser General Public License, applies to some
+specially designated software packages--typically libraries--of the
+Free Software Foundation and other authors who decide to use it.  You
+can use it too, but we suggest you first think carefully about whether
+this license or the ordinary General Public License is the better
+strategy to use in any particular case, based on the explanations below.
+
+  When we speak of free software, we are referring to freedom of use,
+not price.  Our General Public Licenses are designed to make sure that
+you have the freedom to distribute copies of free software (and charge
+for this service if you wish); that you receive source code or can get
+it if you want it; that you can change the software and use pieces of
+it in new free programs; and that you are informed that you can do
+these things.
+
+  To protect your rights, we need to make restrictions that forbid
+distributors to deny you these rights or to ask you to surrender these
+rights.  These restrictions translate to certain responsibilities for
+you if you distribute copies of the library or if you modify it.
+
+  For example, if you distribute copies of the library, whether gratis
+or for a fee, you must give the recipients all the rights that we gave
+you.  You must make sure that they, too, receive or can get the source
+code.  If you link other code with the library, you must provide
+complete object files to the recipients, so that they can relink them
+with the library after making changes to the library and recompiling
+it.  And you must show them these terms so they know their rights.
+
+  We protect your rights with a two-step method: (1) we copyright the
+library, and (2) we offer you this license, which gives you legal
+permission to copy, distribute and/or modify the library.
+
+  To protect each distributor, we want to make it very clear that
+there is no warranty for the free library.  Also, if the library is
+modified by someone else and passed on, the recipients should know
+that what they have is not the original version, so that the original
+author's reputation will not be affected by problems that might be
+introduced by others.
+
+  Finally, software patents pose a constant threat to the existence of
+any free program.  We wish to make sure that a company cannot
+effectively restrict the users of a free program by obtaining a
+restrictive license from a patent holder.  Therefore, we insist that
+any patent license obtained for a version of the library must be
+consistent with the full freedom of use specified in this license.
+
+  Most GNU software, including some libraries, is covered by the
+ordinary GNU General Public License.  This license, the GNU Lesser
+General Public License, applies to certain designated libraries, and
+is quite different from the ordinary General Public License.  We use
+this license for certain libraries in order to permit linking those
+libraries into non-free programs.
+
+  When a program is linked with a library, whether statically or using
+a shared library, the combination of the two is legally speaking a
+combined work, a derivative of the original library.  The ordinary
+General Public License therefore permits such linking only if the
+entire combination fits its criteria of freedom.  The Lesser General
+Public License permits more lax criteria for linking other code with
+the library.
+
+  We call this license the "Lesser" General Public License because it
+does Less to protect the user's freedom than the ordinary General
+Public License.  It also provides other free software developers Less
+of an advantage over competing non-free programs.  These disadvantages
+are the reason we use the ordinary General Public License for many
+libraries.  However, the Lesser license provides advantages in certain
+special circumstances.
+
+  For example, on rare occasions, there may be a special need to
+encourage the widest possible use of a certain library, so that it becomes
+a de-facto standard.  To achieve this, non-free programs must be
+allowed to use the library.  A more frequent case is that a free
+library does the same job as widely used non-free libraries.  In this
+case, there is little to gain by limiting the free library to free
+software only, so we use the Lesser General Public License.
+
+  In other cases, permission to use a particular library in non-free
+programs enables a greater number of people to use a large body of
+free software.  For example, permission to use the GNU C Library in
+non-free programs enables many more people to use the whole GNU
+operating system, as well as its variant, the GNU/Linux operating
+system.
+
+  Although the Lesser General Public License is Less protective of the
+users' freedom, it does ensure that the user of a program that is
+linked with the Library has the freedom and the wherewithal to run
+that program using a modified version of the Library.
+
+  The precise terms and conditions for copying, distribution and
+modification follow.  Pay close attention to the difference between a
+"work based on the library" and a "work that uses the library".  The
+former contains code derived from the library, whereas the latter must
+be combined with the library in order to run.
+
+                  GNU LESSER GENERAL PUBLIC LICENSE
+   TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION
+
+  0. This License Agreement applies to any software library or other
+program which contains a notice placed by the copyright holder or
+other authorized party saying it may be distributed under the terms of
+this Lesser General Public License (also called "this License").
+Each licensee is addressed as "you".
+
+  A "library" means a collection of software functions and/or data
+prepared so as to be conveniently linked with application programs
+(which use some of those functions and data) to form executables.
+
+  The "Library", below, refers to any such software library or work
+which has been distributed under these terms.  A "work based on the
+Library" means either the Library or any derivative work under
+copyright law: that is to say, a work containing the Library or a
+portion of it, either verbatim or with modifications and/or translated
+straightforwardly into another language.  (Hereinafter, translation is
+included without limitation in the term "modification".)
+
+  "Source code" for a work means the preferred form of the work for
+making modifications to it.  For a library, complete source code means
+all the source code for all modules it contains, plus any associated
+interface definition files, plus the scripts used to control compilation
+and installation of the library.
+
+  Activities other than copying, distribution and modification are not
+covered by this License; they are outside its scope.  The act of
+running a program using the Library is not restricted, and output from
+such a program is covered only if its contents constitute a work based
+on the Library (independent of the use of the Library in a tool for
+writing it).  Whether that is true depends on what the Library does
+and what the program that uses the Library does.
+
+  1. You may copy and distribute verbatim copies of the Library's
+complete source code as you receive it, in any medium, provided that
+you conspicuously and appropriately publish on each copy an
+appropriate copyright notice and disclaimer of warranty; keep intact
+all the notices that refer to this License and to the absence of any
+warranty; and distribute a copy of this License along with the
+Library.
+
+  You may charge a fee for the physical act of transferring a copy,
+and you may at your option offer warranty protection in exchange for a
+fee.
+
+  2. You may modify your copy or copies of the Library or any portion
+of it, thus forming a work based on the Library, and copy and
+distribute such modifications or work under the terms of Section 1
+above, provided that you also meet all of these conditions:
+
+    a) The modified work must itself be a software library.
+
+    b) You must cause the files modified to carry prominent notices
+    stating that you changed the files and the date of any change.
+
+    c) You must cause the whole of the work to be licensed at no
+    charge to all third parties under the terms of this License.
+
+    d) If a facility in the modified Library refers to a function or a
+    table of data to be supplied by an application program that uses
+    the facility, other than as an argument passed when the facility
+    is invoked, then you must make a good faith effort to ensure that,
+    in the event an application does not supply such function or
+    table, the facility still operates, and performs whatever part of
+    its purpose remains meaningful.
+
+    (For example, a function in a library to compute square roots has
+    a purpose that is entirely well-defined independent of the
+    application.  Therefore, Subsection 2d requires that any
+    application-supplied function or table used by this function must
+    be optional: if the application does not supply it, the square
+    root function must still compute square roots.)
+
+These requirements apply to the modified work as a whole.  If
+identifiable sections of that work are not derived from the Library,
+and can be reasonably considered independent and separate works in
+themselves, then this License, and its terms, do not apply to those
+sections when you distribute them as separate works.  But when you
+distribute the same sections as part of a whole which is a work based
+on the Library, the distribution of the whole must be on the terms of
+this License, whose permissions for other licensees extend to the
+entire whole, and thus to each and every part regardless of who wrote
+it.
+
+Thus, it is not the intent of this section to claim rights or contest
+your rights to work written entirely by you; rather, the intent is to
+exercise the right to control the distribution of derivative or
+collective works based on the Library.
+
+In addition, mere aggregation of another work not based on the Library
+with the Library (or with a work based on the Library) on a volume of
+a storage or distribution medium does not bring the other work under
+the scope of this License.
+
+  3. You may opt to apply the terms of the ordinary GNU General Public
+License instead of this License to a given copy of the Library.  To do
+this, you must alter all the notices that refer to this License, so
+that they refer to the ordinary GNU General Public License, version 2,
+instead of to this License.  (If a newer version than version 2 of the
+ordinary GNU General Public License has appeared, then you can specify
+that version instead if you wish.)  Do not make any other change in
+these notices.
+
+  Once this change is made in a given copy, it is irreversible for
+that copy, so the ordinary GNU General Public License applies to all
+subsequent copies and derivative works made from that copy.
+
+  This option is useful when you wish to copy part of the code of
+the Library into a program that is not a library.
+
+  4. You may copy and distribute the Library (or a portion or
+derivative of it, under Section 2) in object code or executable form
+under the terms of Sections 1 and 2 above provided that you accompany
+it with the complete corresponding machine-readable source code, which
+must be distributed under the terms of Sections 1 and 2 above on a
+medium customarily used for software interchange.
+
+  If distribution of object code is made by offering access to copy
+from a designated place, then offering equivalent access to copy the
+source code from the same place satisfies the requirement to
+distribute the source code, even though third parties are not
+compelled to copy the source along with the object code.
+
+  5. A program that contains no derivative of any portion of the
+Library, but is designed to work with the Library by being compiled or
+linked with it, is called a "work that uses the Library".  Such a
+work, in isolation, is not a derivative work of the Library, and
+therefore falls outside the scope of this License.
+
+  However, linking a "work that uses the Library" with the Library
+creates an executable that is a derivative of the Library (because it
+contains portions of the Library), rather than a "work that uses the
+library".  The executable is therefore covered by this License.
+Section 6 states terms for distribution of such executables.
+
+  When a "work that uses the Library" uses material from a header file
+that is part of the Library, the object code for the work may be a
+derivative work of the Library even though the source code is not.
+Whether this is true is especially significant if the work can be
+linked without the Library, or if the work is itself a library.  The
+threshold for this to be true is not precisely defined by law.
+
+  If such an object file uses only numerical parameters, data
+structure layouts and accessors, and small macros and small inline
+functions (ten lines or less in length), then the use of the object
+file is unrestricted, regardless of whether it is legally a derivative
+work.  (Executables containing this object code plus portions of the
+Library will still fall under Section 6.)
+
+  Otherwise, if the work is a derivative of the Library, you may
+distribute the object code for the work under the terms of Section 6.
+Any executables containing that work also fall under Section 6,
+whether or not they are linked directly with the Library itself.
+
+  6. As an exception to the Sections above, you may also combine or
+link a "work that uses the Library" with the Library to produce a
+work containing portions of the Library, and distribute that work
+under terms of your choice, provided that the terms permit
+modification of the work for the customer's own use and reverse
+engineering for debugging such modifications.
+
+  You must give prominent notice with each copy of the work that the
+Library is used in it and that the Library and its use are covered by
+this License.  You must supply a copy of this License.  If the work
+during execution displays copyright notices, you must include the
+copyright notice for the Library among them, as well as a reference
+directing the user to the copy of this License.  Also, you must do one
+of these things:
+
+    a) Accompany the work with the complete corresponding
+    machine-readable source code for the Library including whatever
+    changes were used in the work (which must be distributed under
+    Sections 1 and 2 above); and, if the work is an executable linked
+    with the Library, with the complete machine-readable "work that
+    uses the Library", as object code and/or source code, so that the
+    user can modify the Library and then relink to produce a modified
+    executable containing the modified Library.  (It is understood
+    that the user who changes the contents of definitions files in the
+    Library will not necessarily be able to recompile the application
+    to use the modified definitions.)
+
+    b) Use a suitable shared library mechanism for linking with the
+    Library.  A suitable mechanism is one that (1) uses at run time a
+    copy of the library already present on the user's computer system,
+    rather than copying library functions into the executable, and (2)
+    will operate properly with a modified version of the library, if
+    the user installs one, as long as the modified version is
+    interface-compatible with the version that the work was made with.
+
+    c) Accompany the work with a written offer, valid for at
+    least three years, to give the same user the materials
+    specified in Subsection 6a, above, for a charge no more
+    than the cost of performing this distribution.
+
+    d) If distribution of the work is made by offering access to copy
+    from a designated place, offer equivalent access to copy the above
+    specified materials from the same place.
+
+    e) Verify that the user has already received a copy of these
+    materials or that you have already sent this user a copy.
+
+  For an executable, the required form of the "work that uses the
+Library" must include any data and utility programs needed for
+reproducing the executable from it.  However, as a special exception,
+the materials to be distributed need not include anything that is
+normally distributed (in either source or binary form) with the major
+components (compiler, kernel, and so on) of the operating system on
+which the executable runs, unless that component itself accompanies
+the executable.
+
+  It may happen that this requirement contradicts the license
+restrictions of other proprietary libraries that do not normally
+accompany the operating system.  Such a contradiction means you cannot
+use both them and the Library together in an executable that you
+distribute.
+
+  7. You may place library facilities that are a work based on the
+Library side-by-side in a single library together with other library
+facilities not covered by this License, and distribute such a combined
+library, provided that the separate distribution of the work based on
+the Library and of the other library facilities is otherwise
+permitted, and provided that you do these two things:
+
+    a) Accompany the combined library with a copy of the same work
+    based on the Library, uncombined with any other library
+    facilities.  This must be distributed under the terms of the
+    Sections above.
+
+    b) Give prominent notice with the combined library of the fact
+    that part of it is a work based on the Library, and explaining
+    where to find the accompanying uncombined form of the same work.
+
+  8. You may not copy, modify, sublicense, link with, or distribute
+the Library except as expressly provided under this License.  Any
+attempt otherwise to copy, modify, sublicense, link with, or
+distribute the Library is void, and will automatically terminate your
+rights under this License.  However, parties who have received copies,
+or rights, from you under this License will not have their licenses
+terminated so long as such parties remain in full compliance.
+
+  9. You are not required to accept this License, since you have not
+signed it.  However, nothing else grants you permission to modify or
+distribute the Library or its derivative works.  These actions are
+prohibited by law if you do not accept this License.  Therefore, by
+modifying or distributing the Library (or any work based on the
+Library), you indicate your acceptance of this License to do so, and
+all its terms and conditions for copying, distributing or modifying
+the Library or works based on it.
+
+  10. Each time you redistribute the Library (or any work based on the
+Library), the recipient automatically receives a license from the
+original licensor to copy, distribute, link with or modify the Library
+subject to these terms and conditions.  You may not impose any further
+restrictions on the recipients' exercise of the rights granted herein.
+You are not responsible for enforcing compliance by third parties with
+this License.
+
+  11. If, as a consequence of a court judgment or allegation of patent
+infringement or for any other reason (not limited to patent issues),
+conditions are imposed on you (whether by court order, agreement or
+otherwise) that contradict the conditions of this License, they do not
+excuse you from the conditions of this License.  If you cannot
+distribute so as to satisfy simultaneously your obligations under this
+License and any other pertinent obligations, then as a consequence you
+may not distribute the Library at all.  For example, if a patent
+license would not permit royalty-free redistribution of the Library by
+all those who receive copies directly or indirectly through you, then
+the only way you could satisfy both it and this License would be to
+refrain entirely from distribution of the Library.
+
+If any portion of this section is held invalid or unenforceable under any
+particular circumstance, the balance of the section is intended to apply,
+and the section as a whole is intended to apply in other circumstances.
+
+It is not the purpose of this section to induce you to infringe any
+patents or other property right claims or to contest validity of any
+such claims; this section has the sole purpose of protecting the
+integrity of the free software distribution system which is
+implemented by public license practices.  Many people have made
+generous contributions to the wide range of software distributed
+through that system in reliance on consistent application of that
+system; it is up to the author/donor to decide if he or she is willing
+to distribute software through any other system and a licensee cannot
+impose that choice.
+
+This section is intended to make thoroughly clear what is believed to
+be a consequence of the rest of this License.
+
+  12. If the distribution and/or use of the Library is restricted in
+certain countries either by patents or by copyrighted interfaces, the
+original copyright holder who places the Library under this License may add
+an explicit geographical distribution limitation excluding those countries,
+so that distribution is permitted only in or among countries not thus
+excluded.  In such case, this License incorporates the limitation as if
+written in the body of this License.
+
+  13. The Free Software Foundation may publish revised and/or new
+versions of the Lesser General Public License from time to time.
+Such new versions will be similar in spirit to the present version,
+but may differ in detail to address new problems or concerns.
+
+Each version is given a distinguishing version number.  If the Library
+specifies a version number of this License which applies to it and
+"any later version", you have the option of following the terms and
+conditions either of that version or of any later version published by
+the Free Software Foundation.  If the Library does not specify a
+license version number, you may choose any version ever published by
+the Free Software Foundation.
+
+  14. If you wish to incorporate parts of the Library into other free
+programs whose distribution conditions are incompatible with these,
+write to the author to ask for permission.  For software which is
+copyrighted by the Free Software Foundation, write to the Free
+Software Foundation; we sometimes make exceptions for this.  Our
+decision will be guided by the two goals of preserving the free status
+of all derivatives of our free software and of promoting the sharing
+and reuse of software generally.
+
+                            NO WARRANTY
+
+  15. BECAUSE THE LIBRARY IS LICENSED FREE OF CHARGE, THERE IS NO
+WARRANTY FOR THE LIBRARY, TO THE EXTENT PERMITTED BY APPLICABLE LAW.
+EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR
+OTHER PARTIES PROVIDE THE LIBRARY "AS IS" WITHOUT WARRANTY OF ANY
+KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE.  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE
+LIBRARY IS WITH YOU.  SHOULD THE LIBRARY PROVE DEFECTIVE, YOU ASSUME
+THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
+
+  16. IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN
+WRITING WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MAY MODIFY
+AND/OR REDISTRIBUTE THE LIBRARY AS PERMITTED ABOVE, BE LIABLE TO YOU
+FOR DAMAGES, INCLUDING ANY GENERAL, SPECIAL, INCIDENTAL OR
+CONSEQUENTIAL DAMAGES ARISING OUT OF THE USE OR INABILITY TO USE THE
+LIBRARY (INCLUDING BUT NOT LIMITED TO LOSS OF DATA OR DATA BEING
+RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD PARTIES OR A
+FAILURE OF THE LIBRARY TO OPERATE WITH ANY OTHER SOFTWARE), EVEN IF
+SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH
+DAMAGES.
+
+                     END OF TERMS AND CONDITIONS
+
+           How to Apply These Terms to Your New Libraries
+
+  If you develop a new library, and you want it to be of the greatest
+possible use to the public, we recommend making it free software that
+everyone can redistribute and change.  You can do so by permitting
+redistribution under these terms (or, alternatively, under the terms of the
+ordinary General Public License).
+
+  To apply these terms, attach the following notices to the library.  It is
+safest to attach them to the start of each source file to most effectively
+convey the exclusion of warranty; and each file should have at least the
+"copyright" line and a pointer to where the full notice is found.
+
+    <one line to give the library's name and a brief idea of what it does.>
+    Copyright (C) <year>  <name of author>
+
+    This library is free software; you can redistribute it and/or
+    modify it under the terms of the GNU Lesser General Public
+    License as published by the Free Software Foundation; either
+    version 2.1 of the License, or (at your option) any later version.
+
+    This library is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+    Lesser General Public License for more details.
+
+    You should have received a copy of the GNU Lesser General Public
+    License along with this library; if not, write to the Free Software
+    Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301
+    USA
+
+Also add information on how to contact you by electronic and paper mail.
+
+You should also get your employer (if you work as a programmer) or your
+school, if any, to sign a "copyright disclaimer" for the library, if
+necessary.  Here is a sample; alter the names:
+
+  Yoyodyne, Inc., hereby disclaims all copyright interest in the
+  library `Frob' (a library for tweaking knobs) written by James Random
+  Hacker.
+
+  <signature of Ty Coon>, 1 April 1990
+  Ty Coon, President of Vice
+
+That's all there is to it!

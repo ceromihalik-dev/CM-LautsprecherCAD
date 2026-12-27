@@ -1,0 +1,18 @@
+STEP-Darstellung in CM LautsprecherCAD
+
+CM LautsprecherCAD verwendet Open CASCADE Technology (OCCT) und
+occt-import-js 0.0.23 unter der GNU LGPL 2.1, OCCT mit der beiliegenden
+Ausnahme. Die WebAssembly-Bibliothek bleibt unverändert. Die JavaScript-Anbindung
+nutzt seit 27.12.2026 feste Funktionsaufrufe für die Ausführung ohne eval.
+Quelltext der Anpassung aus CM Nesting siehe step_runtime.py.
+Die Lizenztexte sind im Infofenster der Anwendung enthalten.
+
+Quellcode mit Bauanleitung und Versionsstand
+https://github.com/kovacsv/occt-import-js/tree/c2148e54b456b571238d35cac037d304053d64b2
+https://github.com/Open-Cascade-SAS/OCCT/tree/d2abb6d844231cb8f29be6894440874a4700e4a5
+Originalpaket
+https://registry.npmjs.org/occt-import-js/-/occt-import-js-0.0.23.tgz
+
+Zum Austausch der Bibliothek CM_STEP_LIB auf das eigene dist-Verzeichnis
+setzen und python3 build.py ausführen. Die HTML-Datei lässt sich einzeln
+öffnen oder im Programm unter resources/app austauschen.
