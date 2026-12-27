@@ -1,0 +1,120 @@
+name: Windows x64
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['release/version.txt']
+concurrency:
+  group: cm-windows-publish
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test and build
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y nsis p7zip-full
+          python3 build.py
+          node test-acoustic.cjs
+          node test-assembly.cjs
+          node test-chambers.cjs
+          node test-multi-filter.cjs
+          node test-multi.cjs
+          node test-exports.cjs
+          node test-crossover.cjs
+          node test-measured.cjs
+          node tests/update_test.cjs
+          mkdir -p build
+          cp desktop/build-deps/{package.json,package-lock.json} build/
+          npm ci --prefix build --ignore-scripts --no-audit
+          curl --retry 3 -fLsS 'https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-win32-x64.zip' -o build/electron-v45.8.2-win32-x64.zip
+          export SEVENZIP="$(command -v 7zz || command -v 7z)"
+          python3 desktop/bundle.py "$PWD/build"
+          cp win/cm-lautsprechercad.html "build/CM-LautsprecherCAD-$(node -p "require('./desktop/package.json').version")-Offline.html"
+          cd build
+          sha256sum CM-LautsprecherCAD-*-Setup-x64.exe *.html > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CM-LautsprecherCAD-Setup
+          path: |
+            build/CM-LautsprecherCAD-*-Setup-x64.exe
+            build/SHA256SUMS.txt
+            build/*.html
+          if-no-files-found: error
+          compression-level: 0
+  windows-smoke:
+    runs-on: windows-latest
+    needs: package
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: CM-LautsprecherCAD-Setup
+          path: current
+      - name: Per-user setup, window and uninstall
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted') { throw 'Requires a fresh hosted runner' }
+          $dir = Join-Path $env:LOCALAPPDATA 'Programs\CM LautsprecherCAD'
+          if (Test-Path -LiteralPath $dir) { throw 'Fresh runner required' }
+          $setup = Get-ChildItem current -Filter '*.exe' | Select-Object -First 1
+          if ((Get-FileHash $setup.FullName).Hash -ne ((Get-Content current/SHA256SUMS.txt) -split ' ')[0]) { throw 'Hash mismatch' }
+          $s = Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait -PassThru
+          if ($s.ExitCode) { throw 'Setup failed' }
+          $exe = Join-Path $dir 'CM-LautsprecherCAD.exe'
+          if ((Get-Item $exe).VersionInfo.FileVersion -ne $setup.VersionInfo.FileVersion) { throw 'Version mismatch' }
+          $proc = Start-Process -FilePath $exe -PassThru
+          Start-Sleep -Seconds 10
+          $proc.Refresh()
+          if ($proc.HasExited -or !$proc.MainWindowHandle) { throw 'No window' }
+          $null = $proc.CloseMainWindow()
+          if (!$proc.WaitForExit(30000)) { throw 'Exit timeout' }
+          $u = Start-Process -FilePath (Join-Path $dir 'Deinstallieren.exe') -ArgumentList '/S' -Wait -PassThru
+          for ($i=0; $i -lt 30 -and (Test-Path $exe); $i++) { Start-Sleep -Seconds 1 }
+          if ($u.ExitCode -or (Test-Path $exe)) { throw 'Uninstall failed' }
+
+  publish:
+    needs: windows-smoke
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'ceromihalik-dev/CM-LautsprecherCAD'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: CM-LautsprecherCAD-Setup
+          path: current
+      - name: Stable release for the desktop updater
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          v=$(node -p "require('./desktop/package.json').version")
+          [[ "$v" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          test "$v" = "$(cat release/version.txt)"
+          (cd current && sha256sum -c SHA256SUMS.txt)
+          file="current/CM-LautsprecherCAD-$v-Setup-x64.exe"
+          gh release create "v$v" "$file" current/*.html current/SHA256SUMS.txt --target "$GITHUB_SHA" --title "CM LautsprecherCAD $v" --notes-file release/notes.md --latest
+      - name: Verify the public release through the updater
+        run: node tests/public-release.cjs current
