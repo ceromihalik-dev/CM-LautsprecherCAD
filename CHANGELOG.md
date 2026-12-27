@@ -1,5 +1,15 @@
 # CM LautsprecherCAD
 
+## 0.2.7 · 27.12.2026
+
+* **Gehäuse → Volumen berechnen** zeigt Brutto, Abzüge und Netto je Kammer. Ein Diagramm und die neue Volumen.csv ergänzen die Werte. Du kannst Zielwerte eingeben, den Vorschlag prüfen und die Maße in einem Schritt übernehmen oder mit Strg+Z zurücknehmen.
+* **Chassisdatenblatt** vergleicht das Volumen für ein bis zehn gleiche Treiber. Geschlossene Boxen, Bassreflex, drei Bodenportvarianten und drei Trapez-Topteile erhalten bei geeigneten Daten automatische Vorschläge. Getrennte Mitteltonkammern haben eigene Ziele.
+* **CAD innen** ist für alle 23 Bauformen verfügbar. Unter Zeichnung und Innenansicht folgen die Grafik und die Kennwerte. Die Kurve endet an der jeweiligen Modellgrenze. Der Zeiger zeigt Frequenz und Pegel an.
+* **FRD laden** zeigt eine eigene Messkurve. Beim W-Dipol erscheinen ohne Messung die Kanalvolumina. Die offene Schallwand hat keine Gehäusekammer.
+* **Handbuch und F1** erklären die Rechnung mit einem Doppelbandpass. Die bisherige Funktion zum Ändern der Tiefe bei fester Front heißt jetzt **Tiefe aus Litern**.
+
+Prüfe die tatsächliche Verdrängung der Einbauten und die Abstimmung am Prototyp. Die Vorschläge beruhen auf Rechenmodellen.
+
 ## 0.2.6 · 27.12.2026
 
 * **Gehäuse → Bauform** zeigt rechts die aktive Konstruktion. Alle 23 Gehäusearten stehen in einer durchsuchbaren Liste. Geschlossen und Bassreflex lassen sich im Standardprojekt wechseln. Manuell gesetzte Chassismitten bleiben erhalten. Die Größenautomatik darf bei Bedarf die Außenmaße ändern.

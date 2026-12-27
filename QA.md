@@ -1,4 +1,4 @@
-# CM LautsprecherCAD 0.2.6 · Prüfung vom 27.12.2026
+# CM LautsprecherCAD 0.2.7 · Prüfung vom 27.12.2026
 
 Die automatisierten Tests prüfen Rechenwege und Dateiformate. Die Beispiele sind ungemessene Entwürfe. Der jeweilige Windows-Lauf und die Veröffentlichung sind im [Buildprotokoll](https://github.com/ceromihalik-dev/CM-LautsprecherCAD/actions) getrennt ausgewiesen.
 
@@ -19,6 +19,13 @@ Die automatisierten Tests prüfen Rechenwege und Dateiformate. Die Beispiele sin
 | CAD innen | 32 Blickwinkel, sechs Montageflächen, Profile und Hüllkörper. Binäre und ASCII-STL, sechs Achsrichtungen, fehlerhafte Netze, Zuordnung und erneutes Laden im Browser, Entfernen und Abgrenzung zum CAD-Export geprüft. |
 | JBL GT² | Die drei verfügbaren Originaldatenblätter, alternative Schreibweisen, Bassberechnung, Eingabeprüfung und Schutz des Zuschnitts bei fehlendem Außenmaß. |
 | Desktop | Electron unter Linux mit Vorladeskript, freigegebenen und gesperrten URLs, Projekt-, Nesting-, ZIP- und PDF-Ausgabe. Lokale Updateprüfungen mit nachgebildeten GitHub-Antworten, Abbruch, falschem Hash, Datenverlustschutz und Neustartauftrag. |
+
+## Neue Prüfungen in 0.2.7
+
+* **Volumen** mit 21 Sonderformen, Mehrwegekammern, vier Reflexöffnungen, ein bis zehn Chassis, doppelten Außenkammern und offenen Kanälen. Vergleich der sechs PA-Reflexvorschläge mit der tatsächlichen neuen Abstimmung. Fehlerfälle für ungültige Ziele, fehlende T/S-Daten und Platzkonflikte.
+* **Oberfläche** in Chromium bei 1.366 × 768. Alle 23 Bauformen über Neu ausgewählt. Grafik unter Zeichnung und CAD, 22 Maßänderungen mit Rückgängig und Wiederholen sowie offene Schallwand ohne Kammer. Außerdem Dreiwege-, Vierwege- und Zehn-Chassis-Projekt, festes Fb, FRD-Datei, Volumen-CSV und Werkstattarchiv. Testdatei `tests/volume-ui.py`.
+* **CAD** für zehn weitere Konstruktionen mit 94 Platten, 60 Projektionen, elf Modelltransformationen und 51 Zubehörpositionen. Die bestehenden elf PA-Vorlagen wurden erneut geprüft.
+* **Kompatibilität** mit 16 Projekten aus 0.2.6 und sieben Projektvorlagen. Übergabe der 21 Sonderformen an CM Nesting 0.9.10. F1 mit 24 Kapiteln, PDF mit 26 Seiten.
 
 ## Neue Prüfungen in 0.2.6
 

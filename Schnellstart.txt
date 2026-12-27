@@ -1,4 +1,4 @@
-CM LautsprecherCAD 0.2.6
+CM LautsprecherCAD 0.2.7
 
 F1 öffnet die durchsuchbare Hilfe. Handbuch als PDF gibt alle Kapitel aus.
 Das Herzsymbol führt zum Entwicklerprofil, zu GitHub und zu PayPal.
@@ -8,6 +8,15 @@ Die Galerie über Neu enthält zusätzlich sieben Projektvorlagen.
 Zum Beispiel nach Achenbach, Jobst, Bandpass oder TD-194 suchen.
 Zwischen Geschlossen und Bassreflex wechselst du im bestehenden Projekt.
 Sichere deinen Entwurf vor dem Wechsel zu einer anderen Konstruktion.
+
+Volumen berechnen steht rechts direkt unter der Bauform.
+Die Bilanz gilt je Box. Einbauten und Verdrängung kontrollieren.
+Du kannst bei Bedarf eigene Literwerte eingeben und neu berechnen.
+Maße übernehmen ändert das Projekt. Strg+Z macht den Schritt rückgängig.
+Auch im Chassisdatenblatt kannst du Volumen berechnen.
+Unter CAD innen zeigt die Legende, was die Kurve beschreibt.
+FRD laden öffnet eine eigene Messkurve bis zur nächsten Projektänderung.
+Beispiel und Anleitung im Handbuch auf Seite 26.
 
 Bei PA links unter Bestückung auf Chassis wechseln klicken.
 Der Vorschlag für die Außenmaße prüft den Platz. Prüfe anschließend

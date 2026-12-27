@@ -1,5 +1,9 @@
 # CAD innen
 
+**CAD innen** steht in allen 23 Bauformen zur Verfügung. Beim Bandpass liegt das Chassis auf der Trennwand. Bei der Transmissionline zeigt die Seite die Umlenkung, bei den vier Hornprofilen zeigt die Draufsicht die Wangen. Der W-Dipol enthält zwei gespiegelte Chassis. **Vorne**, **Oben**, **Seite** und **Hinten** richten das Modell aus. Über **Iso** kehrst du zur räumlichen Ansicht zurück.
+
+Unter dem CAD-Fenster stehen [Volumen, Kurven und Messungen](volume.md). Die Montagefolge findest du unter **Bauplan**.
+
 ## PA-Gehäuse kontrollieren
 
 Unter **Neu** nach „Achenbach“ suchen und das gefaltete Basshorn auswählen. **CAD innen** liegt neben **Schnittmodell**. In der seitlichen Ansicht die Außenwände ausblenden und den Schallweg einschalten. Die gestrichelte Linie gibt den mittleren Weg im Modell an. Sie ist keine Strömungssimulation.

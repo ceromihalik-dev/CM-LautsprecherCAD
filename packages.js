@@ -46,7 +46,7 @@ function inventory(){
 }
 function pack(){
  if(r.errors.length)throw Error(r.errors[0]);
- const entries={...buyFiles(), 'Chassis.csv':inventory(),'Entwurf.cmls':projectDoc(),'Bauanleitung.html':reportHTML()};
+ const entries={...buyFiles(), 'Volumen.csv':volumeCSV(),'Chassis.csv':inventory(),'Entwurf.cmls':projectDoc(),'Bauanleitung.html':reportHTML()};
  if(p.form&&r.curve){entries['Simulation.csv']=shapeValues();entries['Kurven.txt']=r.curveLabel;}
  if(r.sim){entries['Simulation.csv']=curveCSV();entries['Kurven.txt']=series('bass').map((l,i)=>'Variante '+(i+1)+' · '+l.name).join('\r\n');}
  for(const [k,v] of Object.entries(cabinetFiles()))entries['Gehaeuse/'+k]=v;

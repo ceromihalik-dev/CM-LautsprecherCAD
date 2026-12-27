@@ -48,7 +48,7 @@ globalThis.GuideData=[
     <h3>Festes Luftvolumen</h3>
     <ol>
       <li>Trage unter <b>Einbauten</b> die Verdrängung von Chassis, Streben, Zubehör und Weiche in Litern ein. Platten und den innen liegenden Reflexkanal berücksichtigt das Programm selbst.</li>
-      <li>Wähle <b>Zielvolumen</b>. Kontrolliere die vorgeschlagene Außentiefe und bestätige mit <b>Tiefe übernehmen</b>.</li>
+      <li>Wähle <b>Tiefe aus Litern</b>. Kontrolliere die vorgeschlagene Außentiefe und bestätige mit <b>Tiefe übernehmen</b>.</li>
     </ol>
     <p>Mit aktiver Größenautomatik wächst bei weiteren Haupttreibern das angestrebte Nettovolumen proportional zur Stückzahl. Platzbedarf und Maßgrenzen können das Ergebnis verändern. Lies deshalb den tatsächlichen Literwert ab und korrigiere die Verdrängung für die zusätzliche Bestückung.</p>`
   },
@@ -102,7 +102,7 @@ globalThis.GuideData=[
   {
     title:'3D-Modelle laden und ausrichten',group:'Einbau und CAD',
     keywords:'CAD innen STEP STP STL ZIP 3D Modellverwaltung Hersteller automatisch herunterladen Hüllkörper Modell ersetzen Vorderseite Überstand Ansicht Iso',
-    html:`<p>Unter <b>CAD innen</b> drehst du die Standardbox oder eines der elf PA-Gehäuse mit der linken Maustaste und zoomst mit dem Mausrad. <b>Seite</b> zeigt die verfügbare Tiefe, <b>Hinten</b> die Rückwand und <b>Iso</b> die Ausgangsansicht. Ohne 3D-Datei siehst du eine vereinfachte Hülle aus den bekannten Maßen.</p>
+    html:`<p>Unter <b>CAD innen</b> drehst du jede der 23 Bauformen mit der linken Maustaste und zoomst mit dem Mausrad. <b>Seite</b> zeigt die verfügbare Tiefe, <b>Hinten</b> die Rückwand und <b>Iso</b> die Ausgangsansicht. Ohne 3D-Datei siehst du eine vereinfachte Hülle aus den bekannten Maßen.</p>
     <h3>Herstellermodelle</h3>
     <p>Die Windows-App lädt hinterlegte Modelle automatisch. In der <b>3D-Modellverwaltung</b> kannst du die Automatik abschalten, fehlende Modelle nachladen oder einen Artikel mit <b>Jetzt laden</b> vorziehen. Vergleiche bei ähnlich benannten Treibern auch die Impedanz.</p>
     <h3>Eigene Datei zuordnen</h3>
@@ -283,4 +283,14 @@ GuideData.push({
  <li>Wechsle zu <b>CAD innen</b>. Drehe das Modell mit der Maus und zoome mit dem Mausrad. Schalte die Außenwände aus. Unter <b>Seite</b> siehst du die Lage des Magneten. Der blau gestrichelte Schallweg lässt sich einblenden.</li></ol>
  <p>Der Vorschlag prüft die Geometrie. Die bisherige Verdrängung bleibt eingetragen. Passe sie an das neue Chassis an und überprüfe die Simulation. Mit <b>Strg+Z</b> nimmst du den Wechsel samt Maßänderung zurück.</p>
  <p>Bei Paaren in einer Doppelbox ersetzt du beide Tieftöner gemeinsam. Beim Topteil hat der Kompressionstreiber eine eigene Auswahlliste unter dem TD-194.</p>`
+});
+
+GuideData.push({
+ title:'Volumen berechnen und Kurven lesen',group:'Gehäuse und Simulation',
+ keywords:'Litervorschlag Volumenberechnung Volumen berechnen Nettovolumen Kammer Ziel Qtc Bassreflex Fb Frequenzgang FRD Messung CAD innen Bandpass',
+ html:`<p>Öffne rechts unter <b>Gehäuse</b> die Funktion <b>Volumen berechnen</b>. Oben steht die Bilanz für eine Box. Jede Zeile gilt für einen Raum. Bei „2 ×“ zählt die Summe beide Räume. Die Anzahl der Boxen betrifft nur den Materialbedarf.</p>
+ <ol><li><b>Geschlossen und Bassreflex.</b> Prüfe den Vorschlag oder gib dein Nettoziel je Kammer ein. Geschlossen ergibt sich das Ziel aus Qtc, Qts, Vas und der Chassisanzahl. Bei Bassreflex sucht das Programm einen Kompromiss aus Tiefgang, Pegelverlauf und Platzbedarf. Zum Festhalten der Abstimmung entferne den Haken bei „Fb automatisch abstimmen“.</li>
+ <li><b>Sonderformen.</b> Bei Bodenports und Trapez-Topteilen berechnet die Software eine Tiefe bei festem Kanal. Beim Bandpass kannst du die Ziele für A und B getrennt setzen. Beim Horn gibst du die Rückkammer vor. Bei H- und W-Dipolen kannst du die offenen Kanäle in Bruttolitern auslegen. Die offene Schallwand hat keine Kammer.</li>
+ <li>Klicke auf <b>Neu berechnen</b>. Vergleiche Ziel und Vorschlag. Das Chassis kann eine größere Kammer brauchen. Erst <b>Maße übernehmen</b> ändert den Entwurf. Strg+Z macht den Schritt rückgängig.</li></ol>
+ <p>Unter der Zeichnung und unter <b>CAD innen</b> zeigt die Legende, was die Kurve beschreibt. Mit der Maus liest du Werte ab. <b>FRD laden</b> zeigt eine eigene Messung mit Frequenz, Pegel und Phase im Bereich 10 bis 500 Hz. Sie ist auf ihr Maximum bezogen und gilt bis zur nächsten Projektänderung. Beim W-Dipol ersetzt sie die Kanalgrafik.</p>`
 });

@@ -1,12 +1,22 @@
-# CM LautsprecherCAD 0.2.6
+# CM LautsprecherCAD 0.2.7
 
 Deutschsprachige Planung von HiFi-, Kfz- und PA-Lautsprechern und Subwoofern. Die Anwendung läuft lokal und speichert das Projekt mit seinen Chassisdaten als `.cmls`.
 
 [Handbuch als PDF](docs/Handbuch.pdf) · [Windows-Setup und Offline-Datei](https://github.com/ceromihalik-dev/CM-LautsprecherCAD/releases/latest) · [Änderungen](CHANGELOG.md) · [Prüfungen](QA.md)
 
-[CAD innen und STEP-Modelle](cad.md) · [Datenbank und JBL GT²](drivers.md)
+[Volumen und Frequenzgang](volume.md) · [CAD innen und STEP-Modelle](cad.md) · [Datenbank und JBL GT²](drivers.md)
 
 ## Neuerungen
+
+* **Gehäuse → Volumen berechnen** zeigt Brutto, Abzüge und Netto je Kammer. Ein Diagramm und die neue Volumen.csv ergänzen die Werte. Du kannst Zielwerte eingeben, den Vorschlag prüfen und die Maße in einem Schritt übernehmen oder mit Strg+Z zurücknehmen.
+* **Chassisdatenblatt** vergleicht das Volumen für ein bis zehn gleiche Treiber. Geschlossene Boxen, Bassreflex, drei Bodenportvarianten und drei Trapez-Topteile erhalten bei geeigneten Daten automatische Vorschläge. Getrennte Mitteltonkammern haben eigene Ziele.
+* **CAD innen** ist für alle 23 Bauformen verfügbar. Unter Zeichnung und Innenansicht folgen die Grafik und die Kennwerte. Die Kurve endet an der jeweiligen Modellgrenze. Der Zeiger zeigt Frequenz und Pegel an.
+* **FRD laden** zeigt eine eigene Messkurve. Beim W-Dipol erscheinen ohne Messung die Kanalvolumina. Die offene Schallwand hat keine Gehäusekammer.
+* **Handbuch und F1** erklären die Rechnung mit einem Doppelbandpass. Die bisherige Funktion zum Ändern der Tiefe bei fester Front heißt jetzt **Tiefe aus Litern**.
+
+Prüfe die tatsächliche Verdrängung der Einbauten und die Abstimmung am Prototyp. Die Vorschläge beruhen auf Rechenmodellen.
+
+## Projekt und Bauform
 
 * **Gehäuse → Bauform** zeigt rechts die aktive Konstruktion. Alle 23 Gehäusearten stehen in einer durchsuchbaren Liste. Geschlossen und Bassreflex lassen sich im Standardprojekt wechseln. Manuell gesetzte Chassismitten bleiben erhalten. Die Größenautomatik darf bei Bedarf die Außenmaße ändern.
 * **Neu** öffnet die gemeinsame Galerie. Geschlossen und Bassreflex stehen oben. Zusammen mit 21 Sonderformen und sieben Projektvorlagen gibt es 30 Einträge. Suche nach Bauart, Chassis oder Referenz, etwa „Achenbach“. Über dem CAD-Fenster bleibt **Bauformen** als Schnellzugriff erhalten.
@@ -29,7 +39,7 @@ Die PA-Vorlagen sind eigene, veränderbare Entwürfe. Der kostenpflichtige Jobst
 
 ## Bedienung
 
-* **Hilfe und Handbuch** öffnet sich mit F1. Die Suche kombiniert Begriffe und markiert Treffer in 23 Kapiteln. Die PDF-Ausgabe enthält alle Kapitel und ein anklickbares Inhaltsverzeichnis.
+* **Hilfe und Handbuch** öffnet sich mit F1. Die Suche kombiniert Begriffe und markiert Treffer in 24 Kapiteln. Die PDF-Ausgabe enthält alle Kapitel und ein anklickbares Inhaltsverzeichnis.
 * **Windows-Dialoge** für Updates und Beenden folgen dem hellen oder dunklen Design. Speichern und schließen, Verwerfen oder Abbrechen sind direkt wählbar. Bei einem Speicherfehler bleibt der Entwurf offen.
 * **Über CM LautsprecherCAD** ist über das Herzsymbol erreichbar. Dort findest du C. Mihaliks Entwicklerprofil, das GitHub-Projekt und den PayPal-Spendenlink.
 * **CAD innen → STEP im Projekt prüfen** ermittelt Einbautiefe, Flansch, Durchbruch und Befestigungslöcher aus den lokal verfügbaren STEP-Modellen. Nach deiner Prüfung gelten die übernommenen Maße für die Kollisionsprüfung, die Baupläne und die Fertigungsdaten. Du kannst einzelne Bohrungen abwählen und den Vorbohrdurchmesser einstellen.
@@ -78,7 +88,7 @@ for file in test-*.cjs tests/update_test.cjs; do node "$file" || exit 1; done
 
 Die Browserprüfungen in `tests` verwenden Python Playwright mit Chromium. Optional lassen sich CHROME_BIN, CM_OUTPUT und CM_NESTING setzen. Für die zusätzliche Platinenprüfung dienen `node test-crossover.cjs --drc`, `node test-multi-filter.cjs --drc` und `node test-pcb-drivers.cjs --drc` mit KiCad CLI 10.
 
-Der [Buildablauf](.github/workflows/windows.yml) erstellt ein Windows-x64-Setup und prüft die Aktualisierung von 0.2.5 mit automatischem Neustart sowie Installation, Fensterstart und Deinstallation auf einem Windows-Runner. Bei einer Änderung von `release/version.txt` auf main veröffentlicht der Ablauf nach erfolgreichen Tests die stabile Version samt Prüfsummen. Ein manuell gestarteter Testlauf veröffentlicht nichts. Der Windows-Updater prüft Repository, Dateigröße und SHA-256 des GitHub-Artefakts. Die HTML-Datei hat keine Selbstaktualisierung.
+Der [Buildablauf](.github/workflows/windows.yml) erstellt ein Windows-x64-Setup und prüft die Aktualisierung von 0.2.6 mit automatischem Neustart sowie Installation, Fensterstart und Deinstallation auf einem Windows-Runner. Bei einer Änderung von `release/version.txt` auf main veröffentlicht der Ablauf nach erfolgreichen Tests die stabile Version samt Prüfsummen. Ein manuell gestarteter Testlauf veröffentlicht nichts. Der Windows-Updater prüft Repository, Dateigröße und SHA-256 des GitHub-Artefakts. Die HTML-Datei hat keine Selbstaktualisierung.
 
 ## Hilfe und Kontakt
 

@@ -26,9 +26,21 @@ const guideTips=[
  'Markiere beide Seiten jedes Rohlings. Probiere den Einbau des Treibers und den Weg zum späteren Ausbau vor dem Verleimen aus.',
  'Beide Membranen sollen die mittlere Kammer gleichzeitig verdichten. Prüfe die Bewegungsrichtung jedes Treibers einzeln.',
  'Drucke die Schallwandschablone in Originalgröße. Prüfe am Horn die Bohrungen, die Eckenradien und den Platz für den Flansch.',
- 'Die Ansicht verwendet Einbauhüllen, wenn kein 3D-Modell zugeordnet ist. Prüfe Flansch und Tiefe vor dem Fräsen am Originalteil.'
+ 'Die Ansicht verwendet Einbauhüllen, wenn kein 3D-Modell zugeordnet ist. Prüfe Flansch und Tiefe vor dem Fräsen am Originalteil.',
+ 'Auch im Chassisdatenblatt kannst du Volumen berechnen. Dort vergleichst du bis zu zehn gleiche Treiber ohne Vorgaben für die Gehäusemaße.'
 ];
 function guideArt(i){
+ if(i===23){
+  const q=shapePreset('pa218'),rows=Volume.balance(q);
+  const max=Math.max(...rows.map(v=>v.gross)),x=n=>325*n/max;
+  const bars=rows.map((v,j)=>'<g transform="translate(0 '+(69+62*j)+')">'+
+   '<text x="20" y="16">'+volLabel(v)+'</text><rect x="216" width="'+x(v.net)+'" height="22" fill="#14877b"/>'+
+   '<rect x="'+(216+x(v.net))+'" width="'+x(v.loss)+'" height="22" fill="#db8739"/>'+
+   '<rect x="'+(216+x(v.net+v.loss))+'" width="'+x(v.port)+'" height="22" fill="#276db0"/>'+
+   '<text x="685" y="16" text-anchor="end">'+volText(v.net)+' netto</text></g>').join('');
+  return '<div class="guideFigure"><svg viewBox="0 0 710 236" fill="#18384b" font-size="16"><text x="20" y="33" font-weight="bold" font-size="19">PA-Bandpass · 2 × 18″</text><text x="685" y="33" text-anchor="end">Netto je Box · '+volText(Volume.total(rows))+'</text>'+bars+
+   '<text x="20" y="205">Je Kammer</text><text x="216" y="205" fill="#14877b">■ Luft</text><text x="330" y="205" fill="#a45710">■ Einbauten</text><text x="481" y="205" fill="#276db0">■ Reflexrohre</text></svg></div>';
+ }
  if(i===22){
   const q=shapePreset('fold18');
   return '<div class="guideFigure">'+Cad3.render(q,Box.solve(q),{angle:52,pitch:14,route:true,skipMesh:true},670,410)+'</div>';

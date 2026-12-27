@@ -83,7 +83,14 @@ globalThis.LineForms=(()=>{
   return s+'</svg>';
  }
  function invalid(errors,tips){
-  return {panels:[],errors,tips,stats:[],steps:[],svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 180" width="100%"><rect width="620" height="180" fill="white"/><text x="310" y="95" font-size="17" text-anchor="middle" fill="#933913">Bitte Maße und Chassis prüfen.</text></svg>',scad:''};
+  return {panels:[],volumes:[],errors,tips,stats:[],steps:[],svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 180" width="100%"><rect width="620" height="180" fill="white"/><text x="310" y="95" font-size="17" text-anchor="middle" fill="#933913">Bitte Maße und Chassis prüfen.</text></svg>',scad:''};
+ }
+ const grossOnly=(name,kind,gross)=>({name,kind,qty:1,gross,loss:0,port:0,net:null});
+ function hornVolumes(rear,air){
+  return {
+   volumes:[grossOnly('Rückkammer','chamber',rear),grossOnly('Hornweg','path',air)],
+   volumeNote:'Die Rückkammer ist brutto angegeben. Treiber und Einbauten sind noch nicht abgezogen. Der Hornweg reicht vom Hals bis zum Mund.'
+  };
  }
  const tl={
   name:'Transmissionline',
@@ -103,12 +110,13 @@ globalThis.LineForms=(()=>{
    const segments=[[bend-y,iw*a],[t+(a+back)/2,iw*g],[bend-mouth,iw*back],[t+back/2,iw*s]];
    const length=o+segments.reduce((n,[v])=>n+v,0);
    const f0=343000/(4*length);
+   const gross=iw*((a+back)*ih+t*g)/1e6;
    const {curve,curveLabel,curveMax,info}=acoustics(segments,z.lossDB,Math.max(iw,a,back,g,s),o);
    panels.unshift(front(o,'Front'),panel('Rückwand',iw,ih-s),panel('Leitbrett',iw,ih-g));
    const scad=base+plate(0,y)+cube(t,d-t,t,iw,t,ih-s)+cube(t,t+a,t+g,iw,t,ih-g);
    const stats=[['Mittellinie',unit(length/1000,'m',3)],['Viertelwelle',unit(f0,'Hz')],['3. / 5. Harmonische',num(3*f0)+' / '+unit(5*f0,'Hz')],
     ['Querschnitt vorn',unit(iw*a/100,'cm²')],['Rückkanal',unit(iw*back/100,'cm²')],['Auslass',unit(iw*s/100,'cm²')],
-    ['Kanalvolumen brutto',unit(iw*((a+back)*ih+t*g)/1e6,'l')],['Quergrenze ca.',unit(curveMax,'Hz',0)]];
+    ['Kanalvolumen brutto',unit(gross,'l')],['Quergrenze ca.',unit(curveMax,'Hz',0)]];
    if(b.sd)stats.push(['Eingang / Sd',num(iw*a/(100*b.sd),2)+' ×']);
    tips.push(info,'Die Viertelwelle gilt für eine gleichförmige Leitung ohne Mündungskorrektur. Änderungen von Querschnitt und Bedämpfung verschieben die Resonanzen. Direktschall der Membran und Raumeinfluss fehlen.');
    if(Math.min(a,back)*.8>Math.min(g,s))tips.push('Umlenkung oder Auslass verengen den Kanal deutlich. Strömungsgeräusche am Prototyp prüfen.');
@@ -127,7 +135,9 @@ globalThis.LineForms=(()=>{
       route([[u,t],[u,bend],[v,bend],[v,mouth],[d,mouth]]);
       tag(0,y,1);tag(u,h*.48,2);tag(d/2,bend,3);tag(v,h*.48,4);tag(d,mouth,5);
     });
-   return {errors,tips,panels,steps,svg,scad,stats,curve,curveLabel,curveMax};
+   return {errors,tips,panels,steps,svg,scad,stats,curve,curveLabel,curveMax,
+    volumes:[grossOnly('Leitung','path',gross)],
+    volumeNote:'Beide Kanäle und die Umlenkung bilden eine durchgehende Leitung. Treiber und Einbauten sind noch nicht abgezogen.'};
   }
  };
  function hornCabinet(p,fields){
@@ -169,9 +179,10 @@ globalThis.LineForms=(()=>{
    const cheek=[[t,0],[u,0],[v,length],[v-projected,length],[t+wedgeWidth,wedgeLength],[t,wedgeLength]];
    const prism=pts=>'translate([0,0,'+mm(t)+']) linear_extrude(height='+mm(ih)+') polygon(points='+JSON.stringify(pts.map(q=>q.map(mm)))+');\n';
    const scad=base+plate(length,h/2)+cube(t,d-t,t,iw,t,ih)+prism(cheek)+prism(cheek.map(([x,y])=>[w-x,y]).reverse());
+   const rearL=iw*ih*rear/1e6,hornL=(throat+mouth)*ih*length/2e6;
    const stats=[['Hornlänge',unit(length)],['Halsfläche',unit(throat*ih/100,'cm²')],['Mundfläche',unit(mouth*ih/100,'cm²')],
     ['Flächenverhältnis',num(mouth/throat,2)+' ×'],['Öffnungswinkel',num(2*angle,2)+'°'],
-    ['Rückkammer brutto',unit(iw*ih*rear/1e6,'l')],['Luft im Horn',unit((throat+mouth)*ih*length/2e6,'l')],['Quergrenze ca.',unit(curveMax,'Hz',0)]];
+    ['Rückkammer brutto',unit(rearL,'l')],['Luft im Horn',unit(hornL,'l')],['Quergrenze ca.',unit(curveMax,'Hz',0)]];
    if(b.sd)stats.push(['Halsfläche / Sd',num(throat*ih/(100*b.sd),2)+' ×']);
    tips.push(info,'Gerades Horn mit linear wachsender Breite und konstanter Höhe. Die Kurve gilt für 64 Rohrabschnitte bei vorgegebenem Halsvolumenstrom. Der tatsächliche Treiber, die Halskammer vor der Membran und die geschlossene Rückkammer beeinflussen die Anregung und sind in dieser Kurve nicht enthalten.');
    if(angle>30)tips.push('Großer Öffnungswinkel. Die ebene Wellenausbreitung ist hier nur eine grobe Näherung.');
@@ -193,7 +204,7 @@ globalThis.LineForms=(()=>{
       box(p,(w-b.outer)/2,4,b.outer,'#344e64');
       route([[length,w/2],[0,w/2]]);tag(0,w/2,1);tag(length,w/2,2);tag(p+rear/2,w*.2,3);
     });
-   return {errors,tips,panels,steps,svg,scad,stats,curve,curveLabel,curveMax};
+   return {errors,tips,panels,steps,svg,scad,stats,curve,curveLabel,curveMax,cheek,length,...hornVolumes(rearL,hornL)};
   }
  };
  // Axial distance starts at the throat. Width is the full opening, constant
@@ -271,9 +282,10 @@ globalThis.LineForms=(()=>{
     for(let j=0;j<steps;j++)pipes.push([dx/steps,ih*(open[i]+(open[i+1]-open[i])*(j+.5)/steps)]);
    }
    const {curve,curveLabel,curveMax,info}=acoustics(pipes,z.lossDB,Math.max(ih,mouth));
+   const rearL=iw*ih*rear/1e6,hornL=volume/1e6;
    const stats=[['Hornlänge',unit(length)],['Halsfläche',unit(throat*ih/100,'cm²')],['Mundfläche',unit(mouth*ih/100,'cm²')],
     ['Flächenverhältnis',num(mouth/throat,2)+' ×'],['Winkel je Seite am Mund',num(deg(angle.at(-1)),2)+'°'],
-    ['Rückkammer brutto',unit(iw*ih*rear/1e6,'l')],['Luft im Horn',unit(volume/1e6,'l')],['Quergrenze ca.',unit(curveMax,'Hz',0)]];
+    ['Rückkammer brutto',unit(rearL,'l')],['Luft im Horn',unit(hornL,'l')],['Quergrenze ca.',unit(curveMax,'Hz',0)]];
    if(b.sd)stats.push(['Halsfläche / Sd',num(throat*ih/(100*b.sd),2)+' ×']);
    tips.push(info,'Die Kurve folgt den geraden Brettsegmenten bei konstanter Innenhöhe. Treiber, Rückkammer und Volumen vor der Membran sind im Modell nicht enthalten.');
    if(Math.max(...angle)>pi/6)tips.push('Große Aufweitung. Die ebene Wellenausbreitung ist hier nur eine grobe Näherung.');
@@ -296,7 +308,7 @@ globalThis.LineForms=(()=>{
      box(p,(w-b.outer)/2,4,b.outer,'#344e64');
      route([[length,w/2],[0,w/2]]);tag(0,w/2,1);tag(length,w/2,2);tag(p+rear/2,w*.2,3);
     });
-   return {errors,tips,panels,steps,svg,scad,stats,curve,curveLabel,curveMax,hornTable};
+   return {errors,tips,panels,steps,svg,scad,stats,curve,curveLabel,curveMax,hornTable,polygons,length,...hornVolumes(rearL,hornL)};
   }};
  }
  const hornexp=hornVariant('hornexp','Exponentialhorn');

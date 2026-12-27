@@ -24,7 +24,7 @@ globalThis.FloorForms=(()=>{
   function solve(p){
    const {w,h,d,t,bass:b,form:f}=p;
    const errors=[],steps=[],tips=[],stats=[];
-   const r={errors,steps,tips,stats,panels:[],curve:null,curveLabel:'Bassreflex · relativer Kleinsignalpegel in dB',svg:'',scad:''};
+   const r={errors,steps,tips,stats,panels:[],volumes:[],curve:null,curveLabel:'Bassreflex · relativer Kleinsignalpegel in dB',svg:'',scad:''};
    if((p.count??n)!==n||!b||b.role==='Hochton'||p.tweet||p.extra?.length||pair&&p.wire&&p.wire!=='Parallel')
     errors.push(pair?'Zwei gleiche Tieftöner parallel verwenden.':'Einen Tieftöner für den Bodenport wählen.');
    if(![w,h,d,t].every(a=>Number.isFinite(a)&&a>0)||Math.min(w,h,d)<=2*t)
@@ -60,6 +60,11 @@ globalThis.FloorForms=(()=>{
    const area=n*portW*P,deq=Math.sqrt(4*portW*P/pi),effectiveL=L+.732*deq;
    const fb=net>0?343000/(2*pi)*Math.sqrt(area/(net*1e6*effectiveL)):null;
    if(!fb)errors.push('Kein positives Restvolumen. Einbauten und Maße prüfen.');
+   else{
+    r.volumes=[{name:'Basskammer',kind:'chamber',qty:1,gross,loss:f.loss+braceLoss,port:0,net,fb}];
+    r.volumeNote='Der Bodenkanal und sein Brett liegen außerhalb des Bruttovolumens.'+
+     (pair?' Beide Treiber teilen eine Kammer. Die Frontstrebe zählt zu den Einbauten.':'');
+   }
    const baseY=(yA+yB)/2,baseZ=(z0+z1)/2;
    // u is measured from the driver axis up along the baffle, v into the box.
    const yz=(u,v)=>[baseY+u*s+v*c,baseZ+u*c-v*s];

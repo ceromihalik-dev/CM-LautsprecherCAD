@@ -111,7 +111,7 @@ function shapeCurve(){
 }
 function shapeCenter(){
  const plans=tab==='plans',sim=tab==='sim';
- return '<div class="page"><div class="bigtitle"><h2>'+esc(Forms.defs[p.form.id].name)+'</h2>'+(Forms.drivers[p.form.id]?button('inside','box','CAD innen','normal small'):button('shapes','layers','Bauformen','normal small'))+'</div>'+
+ return '<div class="page"><div class="bigtitle"><h2>'+esc(Forms.defs[p.form.id].name)+'</h2>'+button('inside','box','CAD innen','normal small')+'</div>'+
  (r.errors.length?callout(esc(r.errors.join(' ')),true):'')+
  (sim?shapeCurve():'')+
  (!plans?'<div class="sheet">'+shapeDraw()+'</div>':'')+

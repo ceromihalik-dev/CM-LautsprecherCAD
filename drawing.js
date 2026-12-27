@@ -144,17 +144,20 @@ function enclosure(p,r,view,W=700,H=460,uid='m'){
  }
  return {svg:html+'</svg>',ox,oy,k};
 }
-function chart(series,{mini=false,wide=false,delay=false,print=false,W=650,H=250,id='plot'}={}){
+function chart(series,{mini=false,wide=false,delay=false,print=false,W=650,H=250,id='plot',start=10,end=wide?20000:500,adaptive=false}={}){
  const x0=mini?36:48,x1=W-21,y0=mini?10:17,y1=H-(mini?24:32);
- const ymin=delay?0:mini?-24:-36,ymax=delay?Math.ceil(Math.max(10,...Array.from({length:200},(_,i)=>Math.max(...series.map(a=>a.fn(10*50**(i/199))))))/5)*5:6;
+ const ceiling=adaptive?Math.max(6,6*Math.ceil((1+Math.max(...Array.from({length:421},(_,i)=>series[0].fn(start*(end/start)**(i/420)))))/6)):6;
+ const ymin=delay?0:mini?-24:-36,ymax=delay?Math.ceil(Math.max(10,...Array.from({length:200},(_,i)=>Math.max(...series.map(a=>a.fn(10*50**(i/199))))))/5)*5:ceiling;
  const ink=print?'#415464':'var(--muted)',grid=print?'#d8dee5':'var(--line)';
- const end=wide?20000:500,xf=f=>x0+(x1-x0)*Math.log(f/10)/Math.log(end/10),yf=g=>y1-(y1-y0)*(g-ymin)/(ymax-ymin);
+ const xf=f=>x0+(x1-x0)*Math.log(f/start)/Math.log(end/start),yf=g=>y1-(y1-y0)*(g-ymin)/(ymax-ymin);
  let h='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" data-chart="'+id+'" width="100%" height="100%" font-family="Mono,monospace" font-size="'+(mini?10:11)+'" fill="'+ink+'">';
- for(const fr of (wide?[10,20,50,100,200,500,1000,2000,5000,10000,20000]:[10,20,30,50,80,120,200,300,500])){
+ const ticks=wide?[10,20,50,100,200,500,1000,2000,5000,10000,20000]:[10,20,30,50,80,120,200,300,500];
+ for(const fr of new Set([start,...ticks,end])){
+  if(fr<start||fr>end||fr>start&&xf(fr)-x0<32||fr<end&&x1-xf(fr)<32)continue;
   const x=xf(fr);
-  h+='<path d="M'+x+' '+y0+'V'+y1+'" stroke="'+grid+'"/><text text-anchor="middle" x="'+x+'" y="'+(y1+17)+'">'+(fr>=1000?fr/1000+'k':fr)+'</text>';
+  h+='<path d="M'+x+' '+y0+'V'+y1+'" stroke="'+grid+'"/><text text-anchor="middle" x="'+x+'" y="'+(y1+17)+'">'+(fr>=1000?fr/1000+'k':fmt(fr,1))+'</text>';
  }
- for(let i=ymax;i>=ymin-.001;i-=delay?ymax/5:6){
+ for(let i=ymax;i>=ymin-.001;i-=delay?ymax/5:adaptive&&ymax>12?12:6){
   const y=yf(i);h+='<path d="M'+x0+' '+y+'H'+x1+'" stroke="'+(i===0?ink:grid)+'"/><text x="'+(x0-8)+'" y="'+(y+3.5)+'" text-anchor="end">'+fmt(i,1)+'</text>';
  }
  if(!delay)h+='<path d="M'+x0+' '+yf(-3)+'H'+x1+'" stroke="'+ink+'" opacity=".65" stroke-dasharray="4 5"/>';
@@ -162,7 +165,7 @@ function chart(series,{mini=false,wide=false,delay=false,print=false,W=650,H=250
  for(const [j,l] of series.entries()){
   let path='';
   for(let i=0;i<=420;i++){
-   const fr=10*(end/10)**(i/420);path+=(i?'L':'M')+xf(fr).toFixed(2)+' '+yf(l.fn(fr)).toFixed(2);
+   const fr=start*(end/start)**(i/420);path+=(i?'L':'M')+xf(fr).toFixed(2)+' '+yf(l.fn(fr)).toFixed(2);
   }
   if(j===0&&!print)h+='<path d="'+path+' V'+y1+' H'+x0+'Z" fill="'+l.color+'" opacity=".075"/>';
   h+='<path d="'+path+'" stroke="'+l.color+'" stroke-width="'+(j?1.8:2.4)+'" '+(l.dash?'stroke-dasharray="5 4"':'')+' fill="none"/>';

@@ -571,5 +571,5 @@ for (kante = trennboeden)
     result['Gehaeuse.stl']=stl(p,panels);
     return result;
   }
-  globalThis.Plans=Object.freeze({files});
+  globalThis.Plans=Object.freeze({files,csv});
 })();

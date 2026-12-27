@@ -58,7 +58,12 @@ globalThis.Cad3=(()=>{
   return items;
  }
  function render(p,r,view={},W=700,H=460){
-  const {w,h,d,t}=p,rad=Math.PI/180;
+  const {w,h,t}=p,rad=Math.PI/180;
+  const scene=p.form?PaCad.scene(p,r):null;
+  if(scene&&!scene.boards.length)return '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img"><text x="50%" y="50%" text-anchor="middle" fill="#728396">Gehäusemaße prüfen</text></svg>';
+  // A single baffle has no cabinet depth. Frame the actual rear projection
+  // instead of the unused project depth, which would clip deep magnets.
+  const d=p.form?.id==='open'?scene.items.reduce((z,a)=>Math.max(z,a.D),t):p.d;
   const a=(view.angle??32)*rad,b=(view.pitch??18)*rad;
   const c=Math.cos(a),s=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
   const dx=w*Math.abs(c)+d*Math.abs(s),dy=h*Math.abs(cb)+(w*Math.abs(s)+d*Math.abs(c))*Math.abs(sb);
@@ -74,8 +79,6 @@ globalThis.Cad3=(()=>{
   const mid=(q1,q2)=>q1.map((v,i)=>(v+q2[i])/2);
   // Faces are translucent and depth sorted. Including both skins makes the
   // wall thickness and chamber clearances visible from behind, too.
-  const scene=p.form?PaCad.scene(p,r):null;
-  if(scene&&!scene.boards.length)return '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img"><text x="50%" y="50%" text-anchor="middle" fill="#728396">Gehäusemaße prüfen</text></svg>';
   function block(x,y,z,A,B,C,color,alpha,stroke,sw){
    const P=[[x,y,z],[x+A,y,z],[x+A,y+B,z],[x,y+B,z]];
    P.push(...P.map(q=>add(q,Z,C)));
@@ -88,7 +91,8 @@ globalThis.Cad3=(()=>{
    for(const board of scene.boards){
     if(board.shell&&view.hideShell)continue;
     const P=board.points,color=board.shell?frame:gold;
-    const faces=[[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];
+    const faces=P.length===6?[[0,1,2],[3,4,5],[0,1,4,3],[1,2,5,4],[2,0,3,5]]:
+     [[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];
     for(const ids of faces){
      const q=ids.map(i=>P[i]);
      const face=polygon(q,color,board.shell?.022:.127,board.shell?.42:.82,board.shell?.77:1.04);
@@ -299,7 +303,7 @@ globalThis.Cad3=(()=>{
    }else body.push('color("'+a.color+'",0.63) '+block(W,H,0,D));
    if(body.length)solids.push(tr+'{ // Nr. '+(i+1)+' · '+a.profile+'\n    '+body.join('\n    ')+'\n  }');
   }
-  // PA shapes carry their own exact cabinet SCAD file. Never substitute
+  // Special shapes carry their own cabinet SCAD file. Never substitute
   // a generic box. The CSV and SVG use the assembled coordinate frame.
   const positions='\uFEFF'+rows.map(row=>row.map(cell).join(';')).join('\r\n')+'\r\n';
   if(p.form)return {'Einbaumasse.csv':positions};

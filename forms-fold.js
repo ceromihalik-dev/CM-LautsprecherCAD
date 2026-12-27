@@ -30,7 +30,7 @@ globalThis.FoldForms=(()=>{
   cone:['Konusluft zusätzlich','l',0,150,0],
   attenuation:['Leitungsdämpfung','dB/m',.1,12,.8]
  };
- const bad=msg=>({errors:[msg],tips:[],steps:[],panels:[],stats:[],scad:'',svg:''});
+ const bad=msg=>({errors:[msg],tips:[],steps:[],panels:[],volumes:[],stats:[],scad:'',svg:''});
  // Normalized radiation impedance of an equivalent circular piston in a
  // baffle. Integral representation of 1-J1(2ka)/ka + i H1(2ka)/ka.
  const quad=Array.from({length:49},(_,i)=>{
@@ -199,6 +199,16 @@ globalThis.FoldForms=(()=>{
   cut(B,[B[0],top],railHeight,t);cut(A,[A[0],top],railHeight,t);
   if(stations.some((q,i)=>q.area<iw*15||i&&q.run<=stations[i-1].run+.001))return bad('Faltung verengt den Schallweg zu stark. Innenmaße prüfen.');
   const length=stations.at(-1).run,first=stations[0].area,last=stations.at(-1).area;
+  // Follow the inside faces from the throat to the mouth plane at M1.
+  // M2 consists of two rails stopping at M1, so their widths sum to iw-t.
+  const passage=[throat,H,U,I,Z,O,[A[0],top],A,B,C,F,D];
+  const hornL=(area(passage)*iw-area(web)*t-area(rail)*(iw-t))/1e6;
+  const volumes=[
+   {name:'Rückkammer',kind:'chamber',qty:1,gross:volume,loss:f.taken,port:0,net},
+   {name:'Vorkammer ca.',kind:'chamber',qty:1,gross:air,loss:0,port:0,net:null},
+   {name:'Hornweg',kind:'path',qty:1,gross:hornL,loss:0,port:0,net:null}
+  ];
+  const volumeNote='Die Vorkammer umfasst den Raum bis zum Hals, den Ausschnitt und die angegebene Konusluft. Der Hornweg endet am Mittelsteg. Beide Stegtypen sind abgezogen.';
   const curve=response(stations,bass,air,net,f.attenuation);
   const curveMax=343000/(2*Math.max(iw,ih));
   const curveLabel='Mundpegel relativ zum freien Treiber bei Fs · dB';
@@ -225,7 +235,7 @@ globalThis.FoldForms=(()=>{
    ...foldObstacles.filter(a=>a.name==='F3'||a.name.startsWith('M'))
   ];
   const scad=assembly(p,combined,driver,n);
-  return {panels,stats,tips,errors:[],steps,svg,scad,curve,curveMax,curveLabel,
+  return {panels,stats,tips,errors:[],steps,svg,scad,curve,curveMax,curveLabel,volumes,volumeNote,
    foldTable,foldCorners,foldObstacles,foldStations:stations,
    fold:{volume,net,front:air,vent,length,span,driver,axis:u}};
  }

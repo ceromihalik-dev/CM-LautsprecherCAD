@@ -126,3 +126,65 @@
 #shapeMatches{color:var(--muted);font-size:12px;padding:0 4px}
 @media(max-width:950px){#formList{max-height:185px}}
 @media(max-width:710px){#formList{max-height:45vh}.formBrowser .shapeTile{scroll-margin-top:68px}.formBrowser .shapeTabs button{padding:0 7px}}
+/* One drawing area, frequency plot and footer for all cabinet families. */
+button.calcVolume{margin-top:9px;color:var(--accent);border:1px solid var(--line2);background:var(--tint)}
+button.calcVolume:hover{border-color:var(--accent);background:var(--active)}
+#scene.cutScene{padding:0 12px 12px;background:var(--desk)}
+.cutScene .band{padding:9px 0}
+.cutScene h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#scene .shapeArt{min-height:0;flex:1;position:relative;border:1px solid var(--line)}
+#scene .shapeArt svg{position:absolute;inset:0;width:100%;height:100%;max-height:none}
+.formIssue{padding:4px 0 8px;overflow:hidden}
+.formIssue button{max-width:100%;color:var(--red)}
+.formIssue span,.stats small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip,.stats,.cadLegend{flex-shrink:0}
+.strip .legend{gap:4px 12px}
+#middle .cadLegend{padding:7px;gap:4px 12px;background:var(--panel)}
+#middle .strip .heading h2{font-size:13px}
+@media(max-height:820px){
+ #middle .cadLegend{font-size:11px;padding:4px}
+ #middle .strip{padding:4px 12px 6px}
+ #middle .stats{padding-block:7px}
+ #middle .band{padding-block:6px}
+ #middle .scene-foot{padding-block:2px 6px}
+}
+@media(max-width:1210px){
+ .stats div{padding:0 4px}
+ .stats b{font-size:13px}
+ .stats small{font-size:11px}
+}
+.volInputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;align-items:end}
+.volBody table{width:100%;margin:8px 0}
+.volBody td,.volBody th{text-align:right;font-size:13px;padding:7px 10px}
+.volBody td:first-child,.volBody th:first-child,.volBody #volOut td:last-child,.volBody #volOut th:last-child{text-align:left}
+.volBody td:not(:last-child),.volBody th{white-space:nowrap}
+.volBody td b,.volBars b{font-weight:normal;color:var(--green);font-family:Mono,monospace}
+.volBody td small{display:block;color:var(--muted)}
+.volBody .note{margin:8px 0}
+.volBody .divider{margin:14px 0}
+.volBody .heading{margin-bottom:6px}
+.volResult{margin:14px 0 8px;padding:12px;border-radius:7px;background:var(--tint);font:14px Mono,monospace}
+.volResult b{font:700 14px DM,sans-serif;color:var(--accent);margin-right:12px}
+.volActions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;padding:10px 0 0;background:var(--panel);position:sticky;bottom:0}
+.volBars{margin:12px 0;display:grid;gap:7px;font-size:12px;line-height:1.4}
+.volBars>div{display:grid;grid-template-columns:minmax(125px,1fr) 3fr minmax(128px,1fr);align-items:center;gap:12px}
+.volBars b{text-align:right}
+.vTrack{display:flex;height:10px;border-radius:3px;overflow:hidden;background:var(--sub)}
+.vTrack .usable{background:#1b9f8b}
+.vTrack .tube{background:var(--blue)}
+.vTrack .taken{background:#db8739}
+.vTrack .air{background:var(--measure)}
+#driverLitres:not(:empty){margin:12px 0}
+#driverLitres .fields{margin-bottom:12px}
+.readTools{display:flex;align-items:center;gap:12px}
+.readTools button{min-height:26px}
+.readName{max-width:38%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.volActions{padding-bottom:8px;border-top:1px solid var(--line)}
+.volBody .inline{gap:7px}
+@media(max-width:1120px){.readTools{gap:5px}.readTools button{padding-inline:3px}}
+.volKey{display:flex;justify-content:center;gap:15px;margin-bottom:8px;font-size:12px;color:var(--muted)}
+.volKey span:before{content:'';display:inline-block;width:11px;height:7px;margin-right:5px;border-radius:2px;background:#1b9f8b}
+.volKey span:nth-child(2):before{background:#db8739}
+.volKey span:nth-child(3):before{background:var(--blue)}
+.volKey span:nth-child(4):before{background:var(--measure)}
+.volBody .volBars{margin-bottom:6px}

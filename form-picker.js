@@ -92,10 +92,10 @@ function switchBase(id){
 }
 function formControl(){
  const id=activeForm();
- const more=p.form||tab==='inside'||tab==='accessory'?button('shapes','layers','Übersicht','link'):button('target','target','Zielvolumen','link');
+ const more=p.form||tab==='inside'||tab==='accessory'?button('shapes','layers','Übersicht','link'):button('target','target','Tiefe aus Litern','link');
  return '<section class="formControl">'+topRow('Gehäuse',more)+
  '<button type="button" class="formCurrent" data-do="chooseForm" aria-expanded="false" aria-controls="formOptions" title="Bauform wechseln">'+shapeIcon(id)+
- '<span><small>Bauform</small><b>'+esc(formName(id))+'</b></span>'+icon('chevron')+'</button><div id="formOptions" hidden></div></section>';
+ '<span><small>Bauform</small><b>'+esc(formName(id))+'</b></span>'+icon('chevron')+'</button><div id="formOptions" hidden></div>'+button('volume','target','Volumen berechnen','full calcVolume')+'</section>';
 }
 function dismissFormList(focus=false){
  const el=$('formOptions');if(!el||el.hidden)return;

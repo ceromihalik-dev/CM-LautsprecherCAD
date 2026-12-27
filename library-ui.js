@@ -121,6 +121,7 @@ function dataSheet(d,idx=null,group=null){
  const other=all().map((q,i)=>({q,i})).filter(({q})=>normal(q.brand)===normal(d.brand)&&normal(q.model)===normal(d.model)&&q.source!==d.source&&(!slot||slot==='ht'&&q.role==='Hochton'||slot==='lf'&&q.role!=='Hochton'||slot.startsWith('e')));
  show(d.brand+' '+d.model,summary([['Chassistyp',esc(d.role)],...Object.entries(Box.attributes).map(([k,t])=>[t,num(d[k],4)])])+
  '<div class="divider"></div>'+(info?'<h3>'+info+'</h3>':'')+(d.note?note(esc(d.note)):'')+note(esc(d.source||'Eigene Eingabe'))+
+ (d.role!=='Hochton'?button('driverLitres','target','Volumen berechnen','normal btns')+'<div id="driverLitres"></div>':'')+
  (fixed?'':button('cadDetail','box','CAD & 3D','normal btns'))+
  button('supplierDriver','external','Bezugsquellen','normal btns')+
  (known?button('source','external','Originalquelle öffnen','link btns'):'')+

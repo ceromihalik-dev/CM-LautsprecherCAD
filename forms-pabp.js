@@ -64,7 +64,7 @@ globalThis.PABPForms=(()=>{
   function solve(p){
    const {w,h,d,t,form:f,bass:c}=p;
    const errors=[],tips=[],stats=[],steps=[],ports=[],paObstacles=[];
-   const r={panels:[],errors,tips,stats,steps,ports,paObstacles,curve:null,curveLabel:'Bandpass · relativer Summenpegel, auf 10 bis 500 Hz normiert',svg:'',scad:''};
+   const r={panels:[],volumes:[],errors,tips,stats,steps,ports,paObstacles,curve:null,curveLabel:'Bandpass · relativer Summenpegel, auf 10 bis 500 Hz normiert',svg:'',scad:''};
    if(!c||!['Bass','Subwoofer','Breitband'].includes(c.role)||p.count!==n||p.tweet||p.extra?.length){
     errors.push(n===2?'Zwei identische Tieftöner verwenden.':'Genau einen Tieftöner verwenden.');return r;
    }
@@ -81,6 +81,10 @@ globalThis.PABPForms=(()=>{
    // Plane is the face on which the driver flange rests. Sign points towards B.
    const walls=[...(n===2?[{x:left-t,plane:left,sign:-1}]:[]),{x:right,plane:right,sign:1}];
    Object.assign(r,{front:A,rear:B,paLayout:{left,right,walls}});
+   if(A.net>0&&B.net>0)r.volumes=[A,B].map(({gross,loss,net,displaced,fb},i)=>({
+    name:i?'B · Magnetseite':'A · Membranseite',kind:'chamber',qty:i?n:1,gross,loss,port:displaced,net,...(fb?{fb}:{})
+   }));
+   if(n===2)r.volumeNote='Beide Treiber nutzen gemeinsam Kammer A. Die Werte für B gelten je Außenkammer.';
    const dims=[c.outer,c.depth,c.cut].every(v=>Number.isFinite(v)&&v>0);
    const travel=Math.max(32,(c.mount?.offset||16)+(c.xmax||0)+5);
    if(!dims)errors.push('Außenmaß, Ausschnitt und Tiefe des Chassis ergänzen.');

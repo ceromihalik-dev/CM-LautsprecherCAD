@@ -29,7 +29,7 @@ globalThis.TopForms=(()=>{
    'Diese Vorlage trennt den Hochton ab 1.500 Hz mit 12 dB/Okt. Die elektrische Weiche liefert Startwerte. Pegelabgleich, Impedanz und akustische Flanken an der fertigen Box messen.',
    'Das Modell schätzt ausschließlich den Bass. Rohrabstände, Verluste und stehende Wellen können die reale Abstimmung verändern.'
   ];
-  const bad=()=>({errors,tips,steps:[],panels:[],stats:[],scad:'',svg:'',curve:null});
+  const bad=()=>({errors,tips,steps:[],panels:[],volumes:[],stats:[],scad:'',svg:'',curve:null});
   if(!(b?.outer&&b.cut&&b.depth))errors.push('Für das Topteil werden Durchbruch, Korbmaß und Tiefe des Tieftöners benötigt.');
   if(!Forms.hornDriver(tw))errors.push('Passenden Beyma-Treiber für das TD-194 wählen.');
   if(p.freq<1500||p.order!==2)errors.push('Mindestens 1.500 Hz und eine Weiche zweiter Ordnung einstellen.');
@@ -90,7 +90,8 @@ globalThis.TopForms=(()=>{
    'translate(['+(w/2-88.5)+',-1,'+(h-t-hy-88.5)+']) cube([177,'+(t+2)+',177]);',
    ...holes.slice(1).map(a=>'translate(['+mm(a.x+k)+','+(t+1)+','+mm(h-t-a.y)+']) rotate([90,0,0]) cylinder(d='+a.d+',h='+(t+2)+');'),'}'].join('\n');
   const svg=art({w,h,d,t,H,k,front,mid,ly,hy,holes,b,caps,left,right,frontFace,backFace,R,angle});
-  return {panels,top,topTable,ports,errors,tips,stats,steps,scad,svg,curve:ts?.db||null,curveLabel:'Bass des Trapez-Topteils · relativ in dB, ohne Weiche und Hochtonhorn'};
+  const volumes=[{name:'Basskammer',kind:'chamber',qty:1,gross,loss,port:pv,net,fb}];
+  return {panels,top,topTable,ports,volumes,errors,tips,stats,steps,scad,svg,curve:ts?.db||null,curveLabel:'Bass des Trapez-Topteils · relativ in dB, ohne Weiche und Hochtonhorn'};
  }
  function art(v){
   const {w,h,d,t,H,k,front,mid,ly,hy,holes,b,caps,left,right,frontFace,backFace,R,angle}=v;

@@ -61,7 +61,7 @@ globalThis.BPForms=(()=>{
    function solve(p){
      const {w,h,d,t,form:a,bass:b}=p;
      const errors=[],tips=[],stats=[],steps=[];
-     const r={panels:[],errors,tips,stats,steps,curve:null,curveLabel:'Bandpass · relativ zum Maximum von 10 bis 500 Hz',svg:'',scad:''};
+     const r={panels:[],volumes:[],errors,tips,stats,steps,curve:null,curveLabel:'Bandpass · relativ zum Maximum von 10 bis 500 Hz',svg:'',scad:''};
      if(!b||b.role==='Hochton'||(p.count!=null&&p.count!==1)||p.tweet||p.extra?.length)
        errors.push('Für den Bandpass genau einen Tief- oder Breitbandtreiber verwenden.');
      if(!a||![w,h,d,t].every(v=>Number.isFinite(v)&&v>0)||Object.entries(fields).some(([k,[,,lo,hi]])=>!Number.isFinite(a[k])||a[k]<lo||a[k]>hi)){
@@ -76,6 +76,9 @@ globalThis.BPForms=(()=>{
      const rear=six?port(a.rearD,a.rearL,a.wall,h-t-R*.32,t,gr,a.rearLoss):{gross:gr,loss:a.rearLoss,net:gr-a.rearLoss,fb:null,displaced:0};
      const ports=six?[front,rear]:[front];
      r.front=front;r.rear=rear;r.split=split;
+     if(front.net>0&&rear.net>0)r.volumes=[front,rear].map(({gross,loss,net,displaced,fb},i)=>({
+       name:i?'B · Kammer unten':'A · Kammer oben',kind:'chamber',qty:1,gross,loss,port:displaced,net,...(fb?{fb}:{})
+     }));
      const dated=!!(b?.outer&&b.cut&&b.depth),onlyMissingDims=!dated&&errors.length===0;
      if(!dated)errors.push('Für den Trennboden Außenmaß, Ausschnitt und Einbautiefe ergänzen.');
      if(dated){

@@ -49,16 +49,29 @@ function cadPaint(){
  if($('cadAngles'))$('cadAngles').textContent=fmt((insideView.angle%360+360)%360,0)+'° / '+fmt(insideView.pitch,0)+'° · '+fmt(100*insideView.zoom,0)+' %';
 }
 function insidePage(){
+ const wood=p.form?.id==='open'?['#7192ab','Schallwand']:['#bb8b42',p.form?'Innenbretter':'Trennboden'];
+ const legend=[['#18aea1','Chassis'],['#e0872c','Magnet'],['#337dc7','Rohr'],['#9966c7','Zubehör'],wood];
+ if(PaCad.hasRoute(p))legend.push(['#1590ca','Schallweg']);
  return '<div id="scene"><div class="band"><div class="mode">'+button('cadHome','box','Iso')+button('cadSide','','Seite')+button('cadBack','','Hinten')+'</div><div class="tools">'+ib('cadLess','minus','Verkleinern')+ib('cadMore','add','Vergrößern')+'</div></div>'+
  '<div id="cadViewport"></div><div class="scene-foot"><span>'+icon('mouse')+'Ziehen zum Drehen · Mausrad zum Zoomen</span><span id="cadAngles"></span></div></div>'+
- '<div class="cadLegend">'+[['#18aea1','Chassis'],['#e0872c','Magnet'],['#337dc7','Rohr'],['#9966c7','Zubehör'],['#bb8b42',p.form?'Innenbretter':'Trennboden'],...(r.fold?[['#1590ca','Schallweg']]:[])].map(([c,label])=>'<span><b style="color:'+c+'">●</b> '+label+'</span>').join('')+'</div>';
+ '<div class="cadLegend">'+legend.map(([c,label])=>'<span><b style="color:'+c+'">●</b> '+label+'</span>').join('')+'</div>';
+}
+function cadFormNote(id){
+ if(r.top)return note('TD-194 · Ausschnitt 177 × 177 mm. Der Kompressionstreiber sitzt 145 mm hinter der Schallwand.');
+ if(r.fold)return note('V4 trägt das Chassis auf der Kammerseite. Unter „Seite“ siehst du die Lage zur Faltung.');
+ if(r.paLayout)return note('Die Membranen zeigen zur Kammer A. „Oben“ zeigt die Lage zwischen den Rohren.');
+ if(id==='tl')return note('„Seite“ zeigt die Umlenkung unter dem Leitbrett und den hinteren Auslass.');
+ if(id.startsWith('horn'))return note('„Oben“ zeigt die Wangen und die Gehrungen. Das Chassis sitzt auf der Rückseite der Treiberplatte.');
+ if(id==='wdipole')return note('Die Membranen zeigen zum Mittelkanal. „Oben“ zeigt die beiden äußeren Kanäle.');
+ if(id==='bp4'||id==='bp6')return note('Das Chassis sitzt auf dem Trennboden. Die Membran zeigt nach oben.');
+ return '';
 }
 function paCabinetControls(){
  if(!p.form)return '';
  const toggle=(id,on,text)=>'<div class="adapt"><label><input id="'+id+'" type="checkbox" '+(on?'checked':'')+'> '+text+'</label></div>';
  return '<div class="row">'+button('cadFront',null,'Vorne','normal full')+button('cadTop',null,'Oben','normal full')+'</div>'+
-  toggle('cadShell',!insideView.hideShell,'Außenwände anzeigen')+(r.fold?toggle('cadRoute',insideView.route,'Schallweg anzeigen'):'')+
-  (r.top?note('TD-194 · Ausschnitt 177 × 177 mm. Der Kompressionstreiber sitzt 145 mm hinter der Schallwand.'):r.fold?note('V4 trägt das Chassis auf der Kammerseite. Unter „Seite“ siehst du die Lage zur Faltung.'):r.paLayout?note('Die Membranen zeigen zur Kammer A. „Oben“ zeigt die Lage zwischen den Rohren.'):'');
+  toggle('cadShell',!insideView.hideShell,p.form.id==='open'?'Schallwand anzeigen':'Außenwände anzeigen')+
+  (PaCad.hasRoute(p)?toggle('cadRoute',insideView.route,'Schallweg anzeigen'):'')+cadFormNote(p.form.id);
 }
 function insideSettings(){
  return '<section>'+topRow('CAD innen')+paCabinetControls()+note('Transparente Ansicht für die Montage. Außenringe, Öffnungen und Tiefen folgen den Eingabemaßen. Korbübergänge sind vereinfacht.')+

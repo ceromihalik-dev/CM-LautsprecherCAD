@@ -137,7 +137,7 @@ globalThis.OpenForms=(()=>{
   const flat=id==='open',wd=id==='wdipole',fields=types[id].fields;
   const {w,h,t,bass:b}=p,d=flat?t:p.d,f=p.form||{};
   const panels=[],errors=[],tips=[],steps=[],stats=[],solids=[],motors=[];
-  const fail=()=>({panels:[],errors,tips,steps:[],stats:[],scad:'',
+  const fail=()=>({panels:[],volumes:[],errors,tips,steps:[],stats:[],scad:'',
    svg:header+'<text x="480" y="221" font-family="sans-serif" font-size="21" fill="#8c4026" text-anchor="middle">Maße und Chassis prüfen</text></svg>'});
   if((p.count!=null&&p.count!==(wd?2:1))||p.tweet||p.extra?.length)
    errors.push(wd?'Der W-Dipol benötigt genau zwei gleiche Chassis.':'Diese Bauform benötigt genau ein Chassis.');
@@ -177,6 +177,12 @@ globalThis.OpenForms=(()=>{
    for(const x of [0,w-t])block(x,0,t,t,d,bh);
   }
   const result={panels,errors,tips,stats,steps};
+  const channel=(name,width,depth,qty=1)=>({name,kind:'open',qty,gross:width*bh*depth/1e6,loss:0,port:0,net:null});
+  result.volumes=flat?[]:wd?
+   [channel('Mittelkanal vorn',gap,d-t),channel('Außenkanal hinten',bay,d-t,2)]:
+   [channel('Kanal vorn',bw,front),channel('Kanal hinten',bw,d-front-t)];
+  result.volumeNote=flat?'Die offene Schallwand hat keine Gehäusekammer.':
+   'Die Kanäle sind offen. Angegeben ist ihr geometrisches Volumen vor dem Einbau der Chassis.';
   if(wd){
    const mid=(w-gap)/2;
    panel('Vorderer Verschluss',bay,bh,2);panel('Hinterer Verschluss',gap,bh);

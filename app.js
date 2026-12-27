@@ -45,7 +45,7 @@ function show(title,html,wide=false){
  if(!modal.open)modal.showModal();modal.scrollTop=0;
 }
 function setProject(v,d=false){
- cadReset();faceId='back';partSel=-1;partDrag=null;clearLab();measuredSet=null;p=structuredClone(v);dirty=d;tab='model';historyStack=[];redoStack=[];refSim=null;view=viewDefault();modal.close();backup=null;render(true);
+ cabinetReading=null;cadReset();faceId='back';partSel=-1;partDrag=null;clearLab();measuredSet=null;p=structuredClone(v);dirty=d;tab='model';historyStack=[];redoStack=[];refSim=null;view=viewDefault();modal.close();backup=null;render(true);
 }
 function changed(mut){
  const prev=structuredClone(p);mut();
@@ -53,6 +53,7 @@ function changed(mut){
  render();
 }
 function calc(){
+ if(cabinetReading&&cabinetReading.doc!==projectDoc())cabinetReading=null;
  r=Box.solve(p);
  if(Box.groups(p).some(g=>g.driver.brand==='Purifi'&&g.driver.model==='PTT1.3T04-HAG-01'))
   r.tips.unshift('WG104 · Ø 81 mm Durchbruch prüfen. Die Stufe Ø 93 mm und die bündige Frontmontage separat nach Zeichnung ergänzen.');
@@ -64,7 +65,7 @@ function head(){
  refresh('nav',button('new','new','Neu')+button('open','folder','Öffnen')+button('save','save','Speichern','','Projekt speichern · Strg+S')+
  '<span class="sep"></span>'+button('updates','rotate',autoState?.phase==='download'?autoState.progress+' %':'Updates')+
  ib('theme',document.documentElement.classList.contains('light')?'moon':'sun','Design wechseln')+ib('help','help','Hilfe und Handbuch · F1')+ib('about','heart','Entwickler und Spenden')+button('export','download','Exportieren','export'));
- refresh('ribbon',(p.form?[['model','box','Schnittmodell'],...(Forms.drivers[p.form.id]?[['inside','box','CAD innen']]:[]),['sim','wave','Simulation'],...(p.tweet?[['weiche','cross','Frequenzweiche'],['pcb','chip','Platine']]:[]),['plans','layers','Bauplan']]:[['model','box','3D-Modell'],['inside','box','CAD innen'],['front','ruler','Schallwand'],['sim','wave','Simulation'],['weiche','cross','Frequenzweiche'],['pcb','chip','Platine'],['plans','layers','Bauplan']]).map(([key,i,t])=>button(key,i,t,tab===key?'on':'')).join('')+
+ refresh('ribbon',(p.form?[['model','box','Schnittmodell'],['inside','box','CAD innen'],['sim','wave','Simulation'],...(p.tweet?[['weiche','cross','Frequenzweiche'],['pcb','chip','Platine']]:[]),['plans','layers','Bauplan']]:[['model','box','3D-Modell'],['inside','box','CAD innen'],['front','ruler','Schallwand'],['sim','wave','Simulation'],['weiche','cross','Frequenzweiche'],['pcb','chip','Platine'],['plans','layers','Bauplan']]).map(([key,i,t])=>button(key,i,t,tab===key?'on':'')).join('')+
  '<span class="sep"></span>'+button('accessory','layers','Zubehör',tab==='accessory'?'on':'')+button('shapes','layers','Bauformen')+button('catalog','library','Chassis')+button('nest','nest','CM Nesting')+
  '<div class="spacer"></div>'+button('undo','undo','','icon','Rückgängig · Strg+Z',!historyStack.length)+button('redo','undo','','icon flip','Wiederholen · Strg+Y',!redoStack.length));
 }
@@ -114,6 +115,7 @@ const seriesMap={};
 function series(mode){
  const key=mode==='delay'?'delay':'db';
  if(mode==='filters')return ['Tiefpass','Hochpass'].map((name,i)=>({name,fn:f=>x.response(f)[i],color:i?'var(--green)':'var(--accent)'}));
+ if(p.form&&mode==='bass')return r.curve&&curveEnd()>10?[{name:r.curveLabel,fn:r.curve,color:'var(--accent)'}]:[];
  if(!r.sim)return [];
  const s=[{name:p.type,fn:r.sim[key],color:'var(--accent)'}];
  if(r.sealed)s.push({name:'Geschlossen',fn:r.sealed[key],color:'var(--blue)',dash:true});
@@ -121,20 +123,21 @@ function series(mode){
  return s;
 }
 function graph(mode='bass',mini=false){
- const s=series(mode);if(!s.length)return note('Keine Kurve verfügbar. Hauptchassis, Parameter und Volumen prüfen.');
+ const s=series(mode);if(!s.length)return readingHeading('Frequenzgang')+note('Keine Kurve verfügbar. Hauptchassis, Parameter und Volumen prüfen.');
  seriesMap[mode]=s;
- const title=mode==='filters'?'Filterzweige · dB':mode==='delay'?'Gruppenlaufzeit · ms':'Bassfrequenzgang · dB';
- return '<div class="heading"><h3>'+title+'</h3>'+(mini?button('sim','expand','Simulation','link'):'<span class="muted">Hz</span>')+'</div>'+
+ const title=p.form&&mode==='bass'?'Frequenzgang · dB':mode==='filters'?'Filterzweige · dB':mode==='delay'?'Gruppenlaufzeit · ms':'Bassfrequenzgang · dB';
+ return (mini?readingHeading(title):'<div class="heading"><h3>'+title+'</h3><span class="muted">Hz</span></div>')+
  '<div class="plot" data-plot="'+mode+'" data-mini="'+(+mini)+'"></div><div class="legend">'+s.map(l=>'<span><i style="background:'+l.color+'"></i>'+esc(l.name)+'</span>').join('')+'<span class="spacer"></span><span class="muted">Hz</span></div>';
 }
 function center(){
- if(tab==='inside')return insidePage();
+ if(tab==='inside')return insidePage()+modelStrip();
+ if(p.form&&tab==='model')return sectionScene()+modelStrip();
  if(tab==='accessory')return accessoryCenter();
  if(p.form&&!(p.tweet&&['weiche','pcb'].includes(tab)))return shapeCenter();
  if(isMW()&&['sim','weiche','pcb'].includes(tab))return multiPage();
  if(tab==='front'||tab==='model')return '<div id="scene"><div class="band"><div class="mode">'+button('model','box','3D',!view.front?'on':'')+button('front','ruler','Front',view.front?'on':'')+button('split','layers','Zerlegt',view.explode&&!view.front?'on':'')+'</div><div class="tools">'+ib('dims','ruler','Maße einblenden',view.dims)+ib('fit','fit','Ansicht einpassen')+'</div></div>'+
  '<div id="model" class="'+(view.front?'flat':'')+'"></div><div class="scene-foot"><span>'+icon('mouse')+(view.front?'Kreise verschieben':'Ziehen zum Drehen · Mausrad zum Zoomen')+'</span><div class="zoom">'+ib('minus','minus','Verkleinern')+'<span id="zoomVal">'+fmt(100*view.zoom,0)+' %</span>'+ib('plus','add','Vergrößern')+'</div></div></div>'+
- '<div class="strip">'+graph('bass',true)+'</div>'+stats();
+ modelStrip();
  if(tab==='sim')return '<div class="page">'+(p.extra?.length?callout('Nur der Hauptweg wird simuliert. Zusatzchassis benötigen eine akustische Trennung. Verdrängung einschließlich der separaten Kammern eingeben.'):'')+'<div class="bigtitle"><h2>Simulation</h2>'+button('curveCSV','download','Rechenwerte als CSV','normal small','Berechnete Punkte als CSV')+'</div><div class="sheet">'+graph()+'</div><div class="sheet">'+graph('delay')+'</div>'+
  '<div class="sheet">'+topRow('Kleinsignalmodell')+note('Relativer Pegel bezogen auf den Durchlassbereich. Die gestrichelte Horizontale markiert −3 dB. Die Kurve enthält weder den Raum noch die Frequenzweiche, Schallwandbeugung, Maximalpegel oder Verzerrungen.')+
  (r.sim?'<div style="height:14px"></div>'+summary([['f₃',num(r.sim.f3,2,' Hz')],...(r.br?[['Verlustgüte QL',num(p.ql,2)],['f₃ ohne Kanal, Öffnung zu',num(r.sealed?.f3,2,' Hz')]]:[['Resonanz Fc',num(r.sim.fc,2,' Hz')],['Systemgüte Qtc',num(r.sim.qc,3)]]),['Pegel bei 40 Hz',num(r.sim.db(40),2,' dB')],['Laufzeit bei 40 Hz',num(r.sim.delay(40),2,' ms')]]):'')+'</div></div>'+stats();
@@ -175,12 +178,14 @@ function plots(){
  for(const el of document.querySelectorAll('.plot')){
   const id=el.dataset.plot,mini=el.dataset.mini==='1',s=seriesMap[id],wide=id==='filters',delay=id==='delay';
   const W=el.clientWidth,H=el.clientHeight;
-  el.innerHTML=chart(s,{id,W,H,delay,mini,wide});
+  const start=id==='cabinetFRD'?cabinetReading.start:10;
+  const end=id==='cabinetFRD'?cabinetReading.end:wide?20000:id==='bass'&&p.form?curveEnd():500;
+  el.innerHTML=chart(s,{id,W,H,delay,mini,wide,start,end,adaptive:id==='bass'&&!!p.form});
   const cursor=el.querySelector('.cursor');
   el.onpointermove=e=>{
    const X=e.clientX-el.getBoundingClientRect().left,x0=mini?36:48,x1=W-21;
    if(X<x0||X>x1){cursor.innerHTML='';return;}
-   const f=10*(wide?2000:50)**((X-x0)/(x1-x0));
+   const f=start*(end/start)**((X-x0)/(x1-x0));
    let content=num(f,1,' Hz')+'   '+s.map(l=>num(l.fn(f),1)).join(' / ')+(delay?' ms':' dB');
    const ww=content.length*6.8+20,left=Math.max(2,Math.min(W-ww-2,X+8));
    cursor.innerHTML='<path d="M'+X+' 8 V'+(H-25)+'" stroke="var(--title)" stroke-dasharray="3 3"/><rect x="'+left+'" y="0" width="'+ww+'" height="23" fill="var(--title)" rx="4"/><text x="'+(left+8)+'" y="16" fill="var(--nav)" font-size="11">'+content+'</text>';
@@ -325,6 +330,12 @@ async function act(a){
  if(['inside','accessory','model','front','plans','weiche','pcb','sim'].includes(op))return switchTab(op);
  if(['save','pdf','zip','nest','cad','crossZip','curveCSV'].includes(op))return output(op);
  switch(op){
+  case 'cabinetFile':$('cabinetFile').click();break;
+  case 'cabinetSwitch':if(cabinetReading){cabinetReading.show=!cabinetReading.show;render();}break;
+  case 'cabinetForget':cabinetReading=null;render();break;
+  case 'volume':volumeDialog();break;
+  case 'driverLitres':driverLitres(staged);break;
+  case 'litresCSV':await saveData(cleanName()+'-Volumen.csv',volumeCSV());break;
   case 'close':modal.close();break;
   case 'title':$('title').select();break;
   case 'new':shapeDialog(true);break;

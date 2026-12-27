@@ -1,8 +1,8 @@
 # Chassiskatalog
 
-Version 0.2.6 enthält 1.317 Profile von 66 Marken. Für die PA-Topteile sind neben dem CD-11Fe auch [Beyma CD-11Nd](https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-compression-driver-CD-11Nd.pdf) und [Beyma CD10Nd](https://www.beyma.com/speakers/Fichas_Tecnicas/CD10Nd.pdf) mit 8 Ω hinterlegt. Die drei PA-Topteile verwenden zusätzlich das TD-194 als Hornvorsatz. Links zu den Maßblättern stehen in den Chassisdetails und den Kapiteln zu den Bauformen.
+Version 0.2.7 enthält 1.317 Profile von 66 Marken. Für die PA-Topteile sind neben dem CD-11Fe auch [Beyma CD-11Nd](https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-compression-driver-CD-11Nd.pdf) und [Beyma CD10Nd](https://www.beyma.com/speakers/Fichas_Tecnicas/CD10Nd.pdf) mit 8 Ω hinterlegt. Die drei PA-Topteile verwenden zusätzlich das TD-194 als Hornvorsatz. Links zu den Maßblättern stehen in den Chassisdetails und den Kapiteln zu den Bauformen.
 
-| Bestand | 0.2.0 | 0.2.6 | Zuwachs |
+| Bestand | 0.2.0 | 0.2.7 | Zuwachs |
 | --- | ---: | ---: | ---: |
 | Profile | 947 | 1.317 | 370 |
 | Marken | 64 | 66 | 2 |
