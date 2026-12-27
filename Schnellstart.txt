@@ -1,0 +1,23 @@
+CM LautsprecherCAD 0.2.1
+
+Öffne unter Neu eine Vorlage oder lade eine .cmls-Datei.
+Ändere die Bestückung über Chassis und die Stückzahl über + und −.
+Gleiche Chassis eines Wegs teilen sich den Ausgang der Frequenzweiche.
+Bei 2 × 2 liegen zwei Stränge parallel, mit je zwei Chassis in Reihe.
+
+Unter Schallwand ändern die Pfeile die Reihenfolge. Zum Verschieben eines
+einzelnen Chassis direkt in die Frontansicht greifen oder X und Y eingeben.
+Bei drei und vier Wegen wandern die Kammern mit. Die automatische Weiche
+liefert Startwerte. Messe vor der Fertigung alle Wege im Gehäuse.
+
+Unter Zubehör eine Fläche wählen und die Teile auf das Holz ziehen.
+Passe Ausschnitte und Einbaumaße ans Original an. Der Regler Einbauten
+berücksichtigt die von dir eingegebene Verdrängung in Litern.
+
+Unter Exportieren findest du die Werkstattdateien und den Einkauf.
+Die Bezugsquellen unterscheiden Artikelbeispiele und Händlersuchen.
+Verfügbarkeit und Passung prüfen. Werkstattpläne auf Plausibilität prüfen.
+
+Strg+S speichert das Projekt. Strg+O öffnet eine Datei.
+Mit Strg+Z machst du Änderungen rückgängig. F1 öffnet die Hilfe.
+Das installierte Windows-Programm prüft Updates über GitHub.

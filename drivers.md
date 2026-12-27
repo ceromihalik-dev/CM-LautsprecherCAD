@@ -1,0 +1,61 @@
+# Chassiskatalog
+
+Version 0.2.1 enthält 1.301 Profile von 66 Marken. Neu sind Davis Acoustics und Vifa. Gegenüber 0.2.0 kamen 354 Profile hinzu, davon 93 aus Herstellerunterlagen und 261 aus Archiven.
+
+| Bestand | 0.2.0 | 0.2.1 | Zuwachs |
+| --- | ---: | ---: | ---: |
+| Profile | 947 | 1.301 | 354 |
+| Marken | 64 | 66 | 2 |
+| Verschiedene Kombinationen aus Marke und Modell | 915 | 1.269 | 354 |
+| Mit Fs, Qts und Vas | 832 | 1.057 | 225 |
+| Davon als Hauptweg wählbar | 831 | 998 | 167 |
+| Mit Außenmaß, Ausschnitt und Tiefe | 828 | 1.182 | 354 |
+| Mit beiden Feldgruppen | 726 | 951 | 225 |
+
+Quellen zu einer Modellbezeichnung können sich bei der Impedanz oder Revision unterscheiden. Der Katalog umfasst auch ältere Philips-Chassis und einzelne neuere Messungen daran. Eine lückenlose Historie seit 1990 und die Lieferbarkeit sind offen.
+
+## Suchen und vergleichen
+
+Die linke Liste ist nach Marke sortiert, die Modelle innerhalb einer Marke in natürlicher Zahlenfolge. Das Suchfeld durchsucht Hersteller, Modell, Typ und Publikation. Bindestriche und Leerzeichen sind unerheblich. Aktive Filter werden kombiniert. Der runde Pfeil setzt die Suche zurück. Beim Ersetzen des Hochtöners werden nur Hochtöner angeboten.
+
+* 606 Herstellerprofile stammen aus Produktdaten, Katalogen und Datenblättern. Manche Originaldatenblätter liegen auf Archivseiten.
+* 400 Testprofile umfassen 96 KLANG+TON-Datensätze, 40 ausdrücklich CAR & HIFI zugeordnete Profile, 259 weitere HiFiTest-Einträge aus dem Car-HiFi-Bereich und fünf private Einzelmessungen. Die Monatsangaben bei HiFiTest können das Datum der Online-Veröffentlichung bezeichnen. Es wurden öffentlich verfügbare Auszüge und Testseiten ausgewertet. Das ist kein vollständiges Heftarchiv.
+* 295 Archivprofile stammen aus Händlerkatalogen, Fremddatenbanken oder wiedergegebenen Messungen. Für den Bau die konkrete Variante prüfen.
+* Für den Hauptweg schließt die Auswahl Hochtöner aus. Die Filter prüfen die Anwesenheit der Daten, keine akustische Eignung oder Fertigungstoleranz.
+* CARPOWER hat 34 Datensätze, JBL 124, Kenwood 29 und Philips 90. Bei Philips enthalten zehn Profile alle drei Grundparameter. Bei 85 liegen die drei Montagemaße vor.
+
+Der Klick auf ein Modell zeigt Werte und Quellenlink. Verschiedene Quellen bleiben getrennt. Beim CARPOWER SONIC-10MK2 stehen im Datenblatt Fs 33 Hz und Vas 20 l. Der Test nennt 42 Hz und 10,4 l. Auch die Ausschnitte unterscheiden sich. Der Quellenvergleich in den Details erlaubt den Wechsel. Vor dem Fräsen am Exemplar nachmessen. Messwerte und Herstellerangaben sind nicht automatisch auf dieselbe Serie oder Spulenschaltung übertragbar.
+
+## Bezugsquellen
+
+Für jedes Modell gibt es eine Händlersuche. Bei einem Teil der Chassis führt ein zusätzlicher Link direkt zur Artikelseite. Prüfe Modellzusatz, Impedanz und Lieferbarkeit vor der Bestellung. Bei älteren Chassis können die Angebote gebrauchte Exemplare oder Restbestände betreffen.
+
+## Ausgewählte Belege
+
+* [Davis Acoustics, Händlerarchiv](https://lautsprechershop.de/chassis/zy1_davis.htm)
+* [Vifa 13 WN 125/8, Datenblatt](https://www.lautsprechershop.de/pdf/vifa/13wn125.pdf#page=1)
+* [CARPOWER SONIC MK2, Tabelle auf Seite 2](https://elektronikjk.pl/elektroakustyka/glosniki/glosniki/SONC-12MK2.pdf#page=2) und [CAR & HIFI bei HiFiTest](https://www.hifitest.de/test/car-hifi-subwoofer-chassis/carpower-sonic-10mk2-5383)
+* [CAR & HIFI 6/2017, Helix Q](https://www.audiotec-fischer.de/media/pdf/52/8a/5e/2017-06-Car-Hifi-Einzeltest-HELIX-Q-Subwoofer.pdf#page=2)
+* [JBL Professional, Thiele/Small-Parameter](https://jblpro.com/en/site_elements/thiele-small-parameter-list-for-jbl-professional-cone-transducers)
+* [Kenwood KFC-W3012](https://www.kenwood.de/car/lautsprecher/kompo/KFC-W3012/?view=details)
+* [Historischer Philips-Katalog](https://hifi-scandinavia.dk/wp-content/uploads/2018/02/Philips-Loudspeakers-and-Crossovers-19701980.pdf)
+* [KLANG+TON 2/2017, Visaton BG 20](https://www.hifisound.de/out/media/pdf.php?r=wDQ6C2mmkMZe1zcW5oqiy2pYCxh4aAKVH3gCnSOq5FSMmdAT7o2pNEsgbaM3Ei04b3emWRGes%2FnT62%2FzJsudfg%3D%3D.pdf#page=1)
+
+## Vor dem Bau
+
+* Modellzusatz, Impedanz und Datenblattrevision mit deinem Chassis vergleichen. Ein älteres Exemplar kann trotz identischer Bezeichnung andere Werte haben.
+* Die Rolle ist eine Planungshilfe. Tiefmitteltöner laufen unter Bass, Koaxiallautsprecher mit gemeinsamem Anschluss wie der Audison APX unter Breitband. Die Einordnung sagt nichts über eine zulässige Trennfrequenz aus.
+* Außenmaß und Einbautiefe dienen der Platzplanung. Wenn nur die Gesamttiefe vorlag, steht sie als konservativer Wert in `depth`. Das betrifft insbesondere B&C, Beyma, Celestion, Eminence, FaitalPRO und RCF. Bei Audison und Hertz wurden A, B und D verwendet, bei überstehenden Befestigungslaschen der größere Platzbedarf A3. Vor dem Fräsen die tatsächlichen Laschen, Anschlussfahnen und Lüftungsöffnungen beachten. Schraubkreis, Senkung und Frästoleranzen sind separat zu prüfen.
+* Die Trennfrequenz am Herstellerdatenblatt und an Messungen auf der fertigen Schallwand prüfen. Für den MONACOR DT-107 empfiehlt der Hersteller beispielsweise 3000 Hz bei 12 dB pro Oktave. Die Nennimpedanz beschreibt die reale Impedanzkurve nur grob.
+
+## Datenformat
+
+Jeder Eintrag enthält Hersteller `brand`, Modell `model`, Rolle `role`, Nennimpedanz `ohm` in Ω, Freiluftresonanz `fs` in Hz, Gesamtgüte `qts`, Äquivalentvolumen `vas` in Litern, effektive Membranfläche `sd` in cm², Hub `xmax` in mm je Richtung laut Hersteller, Außenmaß `outer`, Schallwandausschnitt `cut` für Frontmontage und Tiefe `depth` in mm sowie die Quelle `source`. Hersteller definieren Xmax unterschiedlich. Ein fehlender Wert bleibt `null`. Er darf bei der Berechnung nicht als Nullwert eingesetzt werden.
+
+Die zusätzlichen Felder `kind`, `publication` und `note` kennzeichnen Quellentyp, Fundstelle und Hinweise. Pro Eintrag gibt es eine HTTPS-Quelle. Eigene Varianten können lokal als JSON gesichert werden. Die CSV-Ausgabe verwendet UTF-8, Semikolon und Dezimalkomma. Im CSV-Export werden Zeilenumbrüche und Semikola in Textfeldern durch Leerzeichen ersetzt. Für verlustfreie Sicherungen JSON wählen. Bei Importen bleiben die integrierten Datensätze erhalten.
+
+## Prüfung und Grenzen
+
+Die Prüfungen kontrollieren zulässige Werte, positive vorhandene Felder, Verhältnis von Ausschnitt und Außenmaß sowie numerische Verarbeitung. Sie ersetzen weder eine unabhängige Messung der Chassis noch einen Probeaufbau. An einigen Komponentensystemen beziehen sich die Messdaten allein auf den Tieftöner. Bei nicht runden Körben gibt die Anwendung nur kreisförmige Durchbrüche aus. Die Hinweise im Einzelfall beachten.
+
+Beim Hertz ML 1650.3 weicht die Gesamtgüte auf der Produktseite vom technischen Datenblatt 16.A ab. Hier gilt die Angabe des Datenblatts, Qts = 0,47. Sie stimmt gerundet mit den dort ausgewiesenen Werten Qes = 0,52 und Qms = 5,3 überein. Das Modell ML 2500.3 ist wegen widersprüchlicher Güteangaben vorerst ausgenommen.

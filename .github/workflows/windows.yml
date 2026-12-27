@@ -32,7 +32,15 @@ jobs:
           node test-chambers.cjs
           node test-multi-filter.cjs
           node test-multi.cjs
+          node test-forms-bp.cjs
+          node test-forms-line.cjs
+          node test-forms-open.cjs
           node test-exports.cjs
+          node test-accessories.cjs
+          node test-accessory-cad.cjs
+          node test-wiring.cjs
+          node test-stack.cjs
+          node test-buy.cjs
           node test-crossover.cjs
           node test-measured.cjs
           node tests/update_test.cjs

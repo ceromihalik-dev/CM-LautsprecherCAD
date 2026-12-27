@@ -1,0 +1,31 @@
+# Zubehöröffnungen in CAD und Zuschnitt
+
+Die Zeichnungen enthalten die tatsächlichen Durchbrüche für Griffschalen, Anschlussterminals und weitere Einbauten. Die Außenmaße der Flansche dienen der Platzkontrolle. Für die Fräskontur gelten die Ausschnittmaße. Alle Maße in mm.
+
+## Platten richtig ausrichten
+
+Markiere die Ober- und Vorderkanten, bevor du die Platten umdrehst oder zusammenbaust. Die Koordinaten beziehen sich auf die einzelne Platte vor der Montage und vor der Drehung in CM Nesting.
+
+| Gehäuseplatte | X ab | Y ab |
+| --- | --- | --- |
+| Front | links bei Blick auf die Front | oben |
+| Rückwand | links bei Blick von hinten | oben |
+| Linke Seite | Hinterkante | oben |
+| Rechte Seite | Vorderkante | oben |
+| Boden und Deckel | linke Gehäuseseite | Vorderkante |
+
+Bei den sieben Sonderbauformen gelten die lokalen Achsen der jeweiligen Plattenzeichnung. Eine identische Platte mit mehreren Exemplaren erhält denselben Durchbruch auf jedem Exemplar. Vor dem Fräsen die Lage an beiden Seiten prüfen.
+
+## Ausgabedateien
+
+- **DXF und SVG** enthalten Kreise und scharfkantige Rechtecke in Nennmaßen. DXF verwendet die Ebenen INNEN und AUSSEN und zählt die Y-Koordinate von unten. Die DXF-Koordinate ist daher Plattenhöhe minus Y der zugehörigen Tabellenzeile. Das Werkzeug und die Radien der Innenecken im CAM festlegen.
+- **Projekt.cmnest** enthält alle Konturen und Stückzahlen einschließlich des Zubehörs. Die beiden Seiten sowie Boden und Deckel sind in Standard- und Mehrwegeprojekten mit Zubehör getrennte Bauteile.
+- **Zubehoer.csv** enthält Mittelpunkte, Form, Ausschnitt, Flanschmaße, Tiefe und Mengen. **Ausschnitte.csv** enthält zusätzlich Chassis- und Rohröffnungen. Die Kreise sind durch Durchmesser und die Rechtecke durch Breite und Höhe beschrieben.
+- **Gehaeuse.scad und Gehaeuse.stl** enthalten bei rechteckigen Standard- und Mehrwegeprojekten alle sechs Außenplatten mit ihren Durchbrüchen und gegebenenfalls die Trennböden. Die Gehäusemodelle zeigen die Öffnungen. Die Einbauteile selbst sind nicht modelliert.
+- **Plattensatz.scad** zeigt bei Sonderbauformen mit Zubehör alle Platten und Rohlinge einer Box nebeneinander. Die Montage ergibt sich aus der Schnittzeichnung. In dieser Kombination entfällt die montierte 3D-Ausgabe. Schrägen und Gehrungen an Rohlingen separat herstellen.
+
+Vor der Fertigung die Öffnungen am Originalteil prüfen und an Restmaterial testen. Kabel, Steckverbinder, Dichtungen und die tatsächliche Verdrängung der Einbauten berücksichtigen.
+
+## Prüfung im Quellprojekt
+
+`node test-accessory-cad.cjs` prüft die Öffnungen an allen sechs Außenplatten, Gehäuse mit Trennböden und alle sieben Sonderbauformen. Der Test kontrolliert zusätzlich den geschlossenen Kantenverlauf und das Materialvolumen der beiden montierten STL-Modelle. Ein optionaler Zielordner als Argument schreibt die erzeugten Dateien zur Kontrolle.

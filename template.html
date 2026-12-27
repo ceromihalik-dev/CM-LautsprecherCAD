@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CM LautsprecherCAD</title>
+<style>%%STYLE%%</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="brand"><svg viewBox="0 0 34 34" width="32" height="32"><rect width="34" height="34" rx="8" fill="#ffac55"/><g fill="#1c2025"><circle cx="17" cy="6.4" r="2.7"/><circle cx="17" cy="20" r="3.1"/></g><circle cx="17" cy="20" r="8" fill="none" stroke="#1c2025" stroke-width="4"/></svg><strong>CM LautsprecherCAD</strong><button id="about" data-do="about">%%VERSION%%</button></div>
+ <div class="project"><i data-i="folder"></i><input id="title" maxlength="70" aria-label="Projektname" title="Projektname ändern"><button id="titleEdit" class="icon" data-do="title" title="Projektname ändern"><i data-i="edit"></i></button></div>
+ <nav id="nav"></nav>
+</header>
+<div id="ribbon"></div>
+<div id="workspace">
+ <aside id="left"></aside>
+ <main id="middle"></main>
+ <aside id="right"></aside>
+</div>
+<footer id="status"></footer>
+</div>
+<dialog id="modal"></dialog>
+<div id="paper"></div><div id="toast" role="status" hidden></div>
+<input type="file" id="projectFile" accept=".cmls,.json" hidden>
+<input type="file" id="catalogFile" accept=".json,.csv" hidden>
+<script>%%SCRIPTS%%</script>
+</body></html>

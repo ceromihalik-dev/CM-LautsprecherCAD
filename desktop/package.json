@@ -1,0 +1,16 @@
+{
+  "name": "cm-lautsprechercad",
+  "productName": "CM LautsprecherCAD",
+  "description": "Lautsprecher, Gehäusekonstruktion und Frequenzweichen",
+  "version": "0.2.1",
+  "main": "main.cjs",
+  "author": {
+    "name": "C. Mihalik",
+    "url": "https://github.com/ceromihalik-dev"
+  },
+  "homepage": "https://github.com/ceromihalik-dev/CM-LautsprecherCAD",
+  "funding": {
+    "type": "paypal",
+    "url": "https://www.paypal.com/donate/?hosted_button_id=Y39Q96VMSJWG2"
+  }
+}

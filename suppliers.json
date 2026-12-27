@@ -1,0 +1,2378 @@
+[
+  {
+    "brand": "MONACOR",
+    "model": "SPH-170",
+    "url": "https://www.hifisound.de/de/lautsprecher-selbstbau/lautsprecher-chassis/monacor-sph-170-polypropylen.html",
+    "ohm": 8
+  },
+  {
+    "brand": "MONACOR",
+    "model": "DT-107",
+    "url": "https://www.soundimports.eu/de/monacor-dt-107.html",
+    "ohm": 8
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SPH-300KE",
+    "url": "https://mpk-showtechnik.de/de/MONACOR-SPH-300KE-Top-Hi-Fi-Tieftoener-120-W-8-O/MSPH-300KE",
+    "ohm": 8
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SPH-220HQ",
+    "url": "https://www.conrad.de/de/p/monacor-sph-220hq-8-zoll-20-32-cm-tieftoener-100-w-8-2-wege-system-1332688.html",
+    "ohm": 8
+  },
+  {
+    "brand": "MONACOR",
+    "model": "MSH-115HQ",
+    "url": "https://www.conrad.de/de/p/monacor-msh-115hq-4-zoll-11-6-cm-mitteltoener-50-w-8-1332240.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Audison",
+    "model": "APS 8 R",
+    "url": "https://www.caraudio24.de/Subwoofer/Audison/Audison-Prima-APS-8-R-20-cm-Passiv-Subwoofer-mit-500-Watt-RMS-250-Watt%3A%3A45079.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Hertz",
+    "model": "CS 300 S4",
+    "url": "https://www.hifigarage.de/hertz-cs-300-s4.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Celestion",
+    "model": "TF1220",
+    "url": "https://www.tubeampdoctor.com/celestion-tf1220-12-150w-8ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "ALPHA-6A",
+    "url": "https://eminence.com/products/alpha_6a",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "ALPHA-8A",
+    "url": "https://eminence.com/products/alpha_8a",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "ALPHA-10A",
+    "url": "https://eminence.com/products/alpha_10a",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "BETA-6A",
+    "url": "https://eminence.com/products/beta_6a",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "BETA-8A",
+    "url": "https://eminence.com/products/beta_8a",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "BETA-10A",
+    "url": "https://eminence.com/products/beta_10a",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "BETA-12A",
+    "url": "https://eminence.com/products/beta_12a",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "BETA-15A",
+    "url": "https://eminence.com/products/beta_15a",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "DELTA PRO-15A",
+    "url": "https://eminence.com/products/delta_pro_15a",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "DELTA-12A",
+    "url": "https://eminence.com/products/delta_12a",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "DELTA-12LFA",
+    "url": "https://eminence.com/products/delta_12lfa",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "DELTA-15A",
+    "url": "https://eminence.com/products/delta_15a",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "DELTALITE II 2512",
+    "url": "https://eminence.com/products/deltalite_ii_2512",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "KAPPA PRO-12A",
+    "url": "https://eminence.com/products/kappa_pro_12a",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "KAPPA PRO-15A",
+    "url": "https://eminence.com/products/kappa_pro_15a",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "KAPPA-12A",
+    "url": "https://eminence.com/products/kappa_12a",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "KAPPA-15A",
+    "url": "https://eminence.com/products/kappa_15a",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "KAPPA-15LFA",
+    "url": "https://eminence.com/products/kappa_15lfa",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "KAPPALITE 3012LF",
+    "url": "https://eminence.com/products/kappalite_3012lf",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "KAPPALITE 3015LF",
+    "url": "https://eminence.com/products/kappalite_3015lf",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "KILOMAX PRO-18A",
+    "url": "https://eminence.com/products/kilomax_pro_18a",
+    "ohm": 8
+  },
+  {
+    "brand": "Eminence",
+    "model": "LAB 12",
+    "url": "https://eminence.com/products/lab_12",
+    "ohm": 6
+  },
+  {
+    "brand": "Eminence",
+    "model": "LAB 12C",
+    "url": "https://eminence.com/products/lab_12c",
+    "ohm": 4
+  },
+  {
+    "brand": "Eminence",
+    "model": "LAB 15",
+    "url": "https://eminence.com/products/lab_15",
+    "ohm": 6
+  },
+  {
+    "brand": "Visaton",
+    "model": "AL 130",
+    "url": "https://www.visaton.de/de/produkte/chassis/tiefmitteltoener/al-130-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "AL 170",
+    "url": "https://www.visaton.de/de/produkte/chassis/tieftoener/al-170-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "AL 200",
+    "url": "https://www.visaton.de/de/produkte/chassis/tieftoener/al-200-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "B 80",
+    "url": "https://www.visaton.de/de/produkte/chassis/breitband-systeme/b-80-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "BG 13 P",
+    "url": "https://visaton.de/de/produkte/chassis/breitband-systeme/bg-13-p-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "BG 17",
+    "url": "https://www.visaton.de/de/produkte/chassis/breitband-systeme/bg-17-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "BG 20",
+    "url": "https://www.visaton.de/de/produkte/chassis/breitband-systeme/bg-20-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "FR 10",
+    "url": "https://www.visaton.de/index.php/de/produkte/chassis/breitband-systeme/fr-10-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "FR 12",
+    "url": "https://visaton.de/index.php/de/produkte/chassis/breitband-systeme/fr-12-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "FRS 7",
+    "url": "https://visaton.de/de/produkte/chassis/breitband-systeme/frs-7-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "FRS 8",
+    "url": "https://www.visaton.de/index.php/de/produkte/chassis/breitband-systeme/frs-8-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "FRS 8 M",
+    "url": "https://visaton.de/index.php/de/produkte/chassis/breitband-systeme/frs-8-m-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "KT 100 V",
+    "url": "https://visaton.de/de/produkte/chassis/tieftoener/kt-100-v-4-ohm",
+    "ohm": 4
+  },
+  {
+    "brand": "Visaton",
+    "model": "TI 100",
+    "url": "https://visaton.de/de/produkte/chassis/tiefmitteltoener/ti-100-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "TIW 200 XS",
+    "url": "https://www.visaton.de/de/produkte/chassis/tieftoener/tiw-200-xs-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "TIW 250 XS",
+    "url": "https://www.visaton.de/de/produkte/chassis/tieftoener/tiw-250-xs-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "TIW 300",
+    "url": "https://www.visaton.de/de/produkte/chassis/tieftoener/tiw-300-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 100 S",
+    "url": "https://www.visaton.de/de/produkte/chassis/tiefmitteltoener/w-100-s-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 100 X",
+    "url": "https://visaton.de/de/produkte/w-100-x-2-x-4-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 130 S",
+    "url": "https://www.visaton.de/de/produkte/chassis/tiefmitteltoener/w-130-s-4-ohm",
+    "ohm": 4
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 130 S",
+    "url": "https://www.visaton.de/de/produkte/chassis/tiefmitteltoener/w-130-s-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 130 X",
+    "url": "https://visaton.de/de/produkte/chassis/tieftoener/w-130-x-2-x-4-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 170",
+    "url": "https://www.visaton.de/index.php/de/produkte/chassis/tieftoener/w-170-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 170 S",
+    "url": "https://www.visaton.de/de/produkte/chassis/tieftoener/w-170-s-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 200",
+    "url": "https://www.visaton.de/de/produkte/chassis/tieftoener/w-200-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 200 S",
+    "url": "https://www.visaton.de/de/produkte/chassis/tieftoener/w-200-s-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 250",
+    "url": "https://www.visaton.de/index.php/de/produkte/chassis/tieftoener/w-250-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 250 S",
+    "url": "https://www.visaton.de/de/produkte/chassis/tieftoener/w-250-s-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 300",
+    "url": "https://www.visaton.de/de/produkte/chassis/tieftoener/w-300-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "WS 17 E",
+    "url": "https://www.visaton.de/de/produkte/chassis/tieftoener/ws-17-e-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "WS 20 E",
+    "url": "https://visaton.de/de/produkte/chassis/tieftoener/ws-20-e-8-ohm",
+    "ohm": 8
+  },
+  {
+    "brand": "MONACOR",
+    "model": "DT-99",
+    "url": "https://www.hifisound.de/de/Lautsprecher-Selbstbau/Lautsprecher-Chassis/Hochtoener/Kalotten-Hochtoener/Monacor-DT-99-Seidengewebe-8-Ohm.html",
+    "ohm": 8
+  },
+  {
+    "brand": "MONACOR",
+    "model": "DT-140",
+    "url": "https://www.hifisound.de/de/Lautsprecher-Selbstbau/Lautsprecher-Chassis/Hochtoener/Kalotten-Hochtoener/Monacor-DT-140-Gewebe-Kalotte.html",
+    "ohm": 4
+  },
+  {
+    "brand": "MONACOR",
+    "model": "MSH-116/4",
+    "url": "https://www.hifisound.de/de/Lautsprecher-Selbstbau/Lautsprecher-Chassis/Monacor-MSH-116-4-Papier-Beschichtet.html",
+    "ohm": 4
+  },
+  {
+    "brand": "MONACOR",
+    "model": "MSH-115HQ",
+    "url": "https://www.hifisound.de/de/lautsprecher-selbstbau/monacor-msh-115-hq-mitteltoener-papier-beschichtet.html",
+    "ohm": 8
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SP-8/150PRO",
+    "url": "https://www.hifisound.de/de/Lautsprecher-Selbstbau/Lautsprecher-Chassis/Monacor-SP-8-150PRO-PA-Kompakt-Tieftoener-Subwoofer-150-W-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SPH-170C",
+    "url": "https://www.hifisound.de/de/Lautsprecher-Selbstbau/Lautsprecher-Chassis/Tief-Mitteltoener/Monacor-SPH-170-C-Carbon.html",
+    "ohm": 8
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SPH-175HQ",
+    "url": "https://www.hifisound.de/de/Lautsprecher-Selbstbau/Lautsprecher-Chassis/Tief-Mitteltoener/Monacor-SPH-175-HQ-Papier-beschichtet.html",
+    "ohm": 8
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SPH-220HQ",
+    "url": "https://www.hifisound.de/de/lautsprecher-selbstbau/lautsprecher-chassis/tieftoener/monacor-sph-220-hq-papier-beschichtet.html",
+    "ohm": 8
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SPH-225C",
+    "url": "https://www.hifisound.de/de/Lautsprecher-Selbstbau/Lautsprecher-Chassis/Tieftoener/Monacor-SPH-225-C-Carbon.html",
+    "ohm": 8
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SPX-31M",
+    "url": "https://www.hifisound.de/de/Lautsprecher-Selbstbau/Lautsprecher-Chassis/Monacor-SPX-31M-Breitband.html",
+    "ohm": 8
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SPX-32M",
+    "url": "https://www.hifisound.de/de/Lautsprecher-Selbstbau/Lautsprecher-Chassis/Monacor-SPX-32M-Breitband.html",
+    "ohm": 8
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SPX-200WP",
+    "url": "https://www.hifisound.de/de/Lautsprecher-Selbstbau/Monacor-SPX-200-WP-Breitband.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 150 X",
+    "ohm": 4,
+    "url": "https://www.visaton.de/de/produkte/chassis/neuheiten/w-150-x-4-ohm"
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "RS180-8",
+    "url": "https://www.soundimports.eu/de/dayton-audio-rs180-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "JBL",
+    "model": "2226H",
+    "url": "https://www.thomann.de/de/jbl_2226h_tieftoener.htm",
+    "ohm": 8
+  },
+  {
+    "brand": "Kenwood",
+    "model": "KFC-PS3017W",
+    "url": "https://www.caraudio24.de/Subwoofer/Kenwood/Kenwood-KFC-PS3017W-30-cm-Passiv-Subwoofer-mit-2000-Watt-RMS-400-Watt%3A%3A49931.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "DC25T-8",
+    "url": "https://www.soundimports.eu/de/dayton-audio-dc25t-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "CF50N-4",
+    "url": "https://www.soundimports.eu/de/dayton-audio-cf50n-4.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "CX120-8",
+    "url": "https://www.soundimports.eu/de/dayton-audio-cx120-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "DA175-8",
+    "url": "https://www.soundimports.eu/de/dayton-audio-da175-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "DC28F-8",
+    "url": "https://www.soundimports.eu/de/dayton-audio-dc28f-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "DC28FT-8",
+    "url": "https://www.soundimports.eu/de/dayton-audio-dc28ft-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "DMA45-8",
+    "url": "https://www.soundimports.eu/de/dayton-audio-dma45-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "DMA70-8",
+    "url": "https://www.soundimports.eu/de/dayton-audio-dma70-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "DMA105-8",
+    "url": "https://www.soundimports.eu/de/dayton-audio-dma105-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "ND20FA-6",
+    "url": "https://www.soundimports.eu/de/dayton-audio-nd20fa-6.html",
+    "ohm": 6
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "DSA175-8",
+    "url": "https://www.soundimports.eu/de/dayton-audio-dsa175-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "ND28F-6",
+    "url": "https://www.soundimports.eu/de/dayton-audio-nd28f-6.html",
+    "ohm": 6
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "ND65-4",
+    "url": "https://www.soundimports.eu/de/dayton-audio-nd65-4.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "ND65-8",
+    "url": "https://www.soundimports.eu/de/dayton-audio-nd65-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "ND90-4",
+    "url": "https://www.soundimports.eu/de/dayton-audio-nd90-4.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "ND90-8",
+    "url": "https://www.soundimports.eu/de/dayton-audio-nd90-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "ND91-4",
+    "url": "https://www.soundimports.eu/de/dayton-audio-nd91-4.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "ND91-8",
+    "url": "https://www.soundimports.eu/de/dayton-audio-nd91-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "PA165-8",
+    "url": "https://www.soundimports.eu/de/dayton-audio-pa165-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "RS75-4",
+    "url": "https://www.soundimports.eu/de/dayton-audio-rs75-4.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "PS180-8",
+    "url": "https://www.soundimports.eu/de/dayton-audio-ps180-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "PS220-8",
+    "url": "https://www.soundimports.eu/de/dayton-audio-ps220-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "RS75T-8",
+    "url": "https://www.soundimports.eu/de/dayton-audio-rs75t-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "RS100-4",
+    "url": "https://www.soundimports.eu/de/dayton-audio-rs100-4.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "RS100-8",
+    "url": "https://www.soundimports.eu/de/dayton-audio-rs100-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "RSS315HF-4",
+    "url": "https://www.soundimports.eu/de/dayton-audio-rss315hf-4.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "SIG180-4",
+    "url": "https://www.soundimports.eu/de/dayton-audio-sig180-4.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "RS225-8",
+    "url": "https://www.soundimports.eu/de/dayton-audio-rs225-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "RSS210HO-4",
+    "url": "https://www.soundimports.eu/de/dayton-audio-rss210ho-4.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "SIG225-4",
+    "url": "https://www.soundimports.eu/de/dayton-audio-sig225-4.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Dayton Audio",
+    "model": "SIG270-4",
+    "url": "https://www.soundimports.eu/de/dayton-audio-sig270-4.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Visaton",
+    "model": "AL 200",
+    "url": "https://www.soundimports.eu/de/visaton-al-200.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "AL 130",
+    "url": "https://www.soundimports.eu/de/visaton-al-130.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "AL 170",
+    "url": "https://www.soundimports.eu/de/visaton-al-170.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "BF 30 R",
+    "url": "https://www.soundimports.eu/de/visaton-bf-30-r-4.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Visaton",
+    "model": "BF 32 S WP",
+    "url": "https://www.soundimports.eu/de/visaton-bf-32-s-wp-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "B 80",
+    "url": "https://www.soundimports.eu/de/visaton-b-80.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "BF 32 S",
+    "url": "https://www.soundimports.eu/de/visaton-bf-32-s-4.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Visaton",
+    "model": "BG 20",
+    "url": "https://www.soundimports.eu/de/visaton-bg-20.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "BG 17",
+    "url": "https://www.soundimports.eu/de/bg-17-breitbandlautsprecher.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "DSM 25 FFL",
+    "url": "https://www.soundimports.eu/de/visaton-dsm-25-ffl.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "DSM 50 FFL",
+    "url": "https://www.soundimports.eu/de/visaton-dsm-50-ffl.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "DT 94 4 Ω",
+    "url": "https://www.soundimports.eu/de/visaton-dt-94-4.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Visaton",
+    "model": "DT 94 8 Ω",
+    "url": "https://www.soundimports.eu/de/visaton-dt-94-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "FR 10",
+    "url": "https://www.soundimports.eu/de/visaton-fr-10-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "FR 131.30",
+    "url": "https://www.soundimports.eu/de/visaton-fr-13130-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "FRS 8",
+    "url": "https://www.soundimports.eu/de/visaton-frs-8-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "FRS 7",
+    "url": "https://www.soundimports.eu/de/visaton-frs-7-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "FRS 8 M",
+    "url": "https://www.soundimports.eu/de/visaton-frs-8-m.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "G 20 SC",
+    "url": "https://www.soundimports.eu/de/visaton-g-20-sc.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "G 50 FFL",
+    "url": "https://www.soundimports.eu/de/visaton-g-50-ffl.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "KE 25 SC",
+    "url": "https://www.soundimports.eu/de/visaton-ke-25-sc.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "KT 100 V",
+    "url": "https://www.soundimports.eu/de/visaton-kt-100-v.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Visaton",
+    "model": "G 25 FFL",
+    "url": "https://www.soundimports.eu/de/visaton-g-25-ffl.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "PAM 13",
+    "url": "https://www.soundimports.eu/de/visaton-pam-13.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "SC 5",
+    "url": "https://www.soundimports.eu/en/visaton-sc-5.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "SC 13",
+    "url": "https://www.soundimports.eu/de/visaton-sc-13.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "TI 100",
+    "url": "https://www.soundimports.eu/de/visaton-ti-100.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "SC 10 N",
+    "url": "https://www.soundimports.eu/de/visaton-sc-10-n.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "TIW 200 XS",
+    "url": "https://www.soundimports.eu/de/visaton-tiw-200-xs.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "TIW 300",
+    "url": "https://www.soundimports.eu/de/visaton-tiw-300.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 100 S",
+    "url": "https://www.soundimports.eu/de/visaton-w-100-s-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "TIW 250 XS",
+    "url": "https://www.soundimports.eu/de/visaton-tiw-250-xs.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "TW 6 NG",
+    "url": "https://www.soundimports.eu/de/visaton-tw-6-ng.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 130 X",
+    "url": "https://www.soundimports.eu/de/visaton-w-130-x.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 100 X",
+    "url": "https://www.soundimports.eu/de/visaton-w-100-x.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 150 X",
+    "url": "https://www.soundimports.eu/de/visaton-w-150-x-4.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 170 S",
+    "url": "https://www.soundimports.eu/de/visaton-w-170-s-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 200",
+    "url": "https://www.soundimports.eu/de/visaton-w-200-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 170",
+    "url": "https://www.soundimports.eu/de/visaton-w-170.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 200 S",
+    "url": "https://www.soundimports.eu/de/visaton-w-200-s-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 250",
+    "url": "https://www.soundimports.eu/de/visaton-w-250-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 250 S",
+    "url": "https://www.soundimports.eu/de/visaton-w-250-s-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 300",
+    "url": "https://www.soundimports.eu/de/visaton-w-300.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "WS 17 E",
+    "url": "https://www.soundimports.eu/de/visaton-ws-17-e.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "WS 20 E",
+    "url": "https://www.soundimports.eu/de/visaton-ws-20-e-8.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "WS 13 E",
+    "url": "https://www.soundimports.eu/de/visaton-ws-13-e.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Kenwood",
+    "model": "KFC-PS2517W",
+    "url": "https://www.caraudio24.de/Subwoofer/Kenwood/Kenwood-KFC-PS2517W-25-cm-Passiv-Subwoofer-mit-1300-Watt-RMS-250-Watt%3A%3A49932.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Kenwood",
+    "model": "KFC-XS1704",
+    "url": "https://www.caraudio24.de/Lautsprecher/Kenwood/Kenwood-KFC-XS1704-17-cm-Komponenten-Lautsprecher-mit-180-Watt-RMS-45-Watt%3A%3A49929.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Kenwood",
+    "model": "KFC-WPS1000F",
+    "url": "https://www.caraudio24.de/Subwoofer/Kenwood/Kenwood-KFC-WPS1000F-25-cm-Passiv-Subwoofer-mit-1000-Watt-RMS-250-Watt%3A%3A16003.html",
+    "ohm": 4
+  },
+  {
+    "brand": "JBL",
+    "model": "GT5-12",
+    "url": "https://www.caraudioplus.co.uk/JBL_GT5-12",
+    "ohm": 4
+  },
+  {
+    "brand": "JBL",
+    "model": "GTO 629",
+    "url": "https://www.mediamarkt.de/de/product/_jbl-gto-629-1564754.html",
+    "ohm": 3
+  },
+  {
+    "brand": "CARPOWER",
+    "model": "BLACKBASS-10",
+    "url": "https://www.speakers4you.de/car-hifi/subwoofer/650/monacor-carpower-blackbass-10?c=8",
+    "ohm": 8
+  },
+  {
+    "brand": "CARPOWER",
+    "model": "BLACKBASS-12",
+    "url": "https://www.speakers4you.de/car-hifi/subwoofer/651/blackbass-12",
+    "ohm": 8
+  },
+  {
+    "brand": "CARPOWER",
+    "model": "CRB-25HQ",
+    "url": "https://www.speakers4you.de/car-hifi/subwoofer/652/crb-25hq?c=8",
+    "ohm": 4
+  },
+  {
+    "brand": "CARPOWER",
+    "model": "MS-100CHQ",
+    "url": "https://www.audiophonics.fr/en/midrange-midbass-full-range/medium-high-end-speakers-ms-100chq-the-pair-p-1315.html",
+    "ohm": 4
+  },
+  {
+    "brand": "CARPOWER",
+    "model": "PREDATOR-6/4",
+    "url": "https://www.audiophonics.fr/en/woofer/bass-speakers-predator-6-4-180w-the-pair-p-1290.html",
+    "ohm": 4
+  },
+  {
+    "brand": "CARPOWER",
+    "model": "PULSAR-10",
+    "url": "https://www.boomaudio.de/carpower-pulsar-10-tieftoener",
+    "ohm": 4
+  },
+  {
+    "brand": "CARPOWER",
+    "model": "RAPTOR-12MK2",
+    "url": "https://www.boomaudio.de/carpower-raptor-12-mk2-tieftoener",
+    "ohm": 4
+  },
+  {
+    "brand": "CARPOWER",
+    "model": "RAPTOR-15MK2",
+    "url": "https://www.boomaudio.de/carpower-raptor-15-mk2-tieftoener",
+    "ohm": 4
+  },
+  {
+    "brand": "CARPOWER",
+    "model": "SONIC-12",
+    "url": "https://www.joke-systems.com/SONIC-12-Carpower-Subwoofer-350W-ABVERKAUF/100535",
+    "ohm": 4
+  },
+  {
+    "brand": "CARPOWER",
+    "model": "SP-167C",
+    "url": "https://www.joke-systems.com/SP-167C-Car-Hi-Fi-Tiefmitteltoener-50W-4-Ohm-ABVERKAUF/104702",
+    "ohm": 4
+  },
+  {
+    "brand": "CARPOWER",
+    "model": "SP-252C",
+    "url": "https://www.mobile-club-sounds.de/SP-252C",
+    "ohm": 4
+  },
+  {
+    "brand": "JBL",
+    "model": "GTO 329",
+    "url": "https://www.crutchfield.com/p_109GTO329/JBL-GTO329.html",
+    "ohm": 3
+  },
+  {
+    "brand": "JBL",
+    "model": "GTO1014D",
+    "url": "https://www.crutchfield.com/p_109GT1014D/JBL-GTO1014D.html",
+    "ohm": 2
+  },
+  {
+    "brand": "Kenwood",
+    "model": "KFC-W3012",
+    "url": "https://www.crutchfield.com/p_113W3012/Kenwood-KFC-W3012.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Kenwood",
+    "model": "KFC-W3011",
+    "url": "https://www.crutchfield.com/p_113W3011/Kenwood-KFC-W3011.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Kenwood",
+    "model": "KFC-W3010",
+    "url": "https://www.crutchfield.com/p_113W3010/Kenwood-KFC-W3010.html",
+    "ohm": 4
+  },
+  {
+    "brand": "JBL",
+    "model": "GTO1214D",
+    "url": "https://www.crutchfield.com/p_109GT1214D/JBL-GTO1214D.html",
+    "ohm": 2
+  },
+  {
+    "brand": "Kenwood",
+    "model": "KFC-P707",
+    "url": "https://www.crutchfield.com/p_113KFCP707/Kenwood-KFC-P707.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Kenwood",
+    "model": "KFC-P708",
+    "url": "https://www.crutchfield.com/p_113KFCP708/Kenwood-KFC-P708.html",
+    "ohm": 3
+  },
+  {
+    "brand": "Philips",
+    "model": "AD0210/Sq8",
+    "url": "https://radio-antigua.com/en/hifi-valves-nos/27174-ad0210-sq8-philips-speaker-nos.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Philips",
+    "model": "AD0160/T8",
+    "url": "https://hifi-scandinavia.dk/vare/philips-ad0160-t8-2-x-vintage-dome-tweeters/",
+    "ohm": 8
+  },
+  {
+    "brand": "Philips",
+    "model": "9710/M8",
+    "url": "https://www.sicken.ch/pi/Fullrange-Coaxial/philips-ad9710-m8-242225748101-gebraucht.html",
+    "ohm": 8
+  },
+  {
+    "brand": "Kenwood",
+    "model": "KFC-W2510",
+    "url": "https://www.crutchfield.com/p_113W2510/Kenwood-KFC-W2510.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Kenwood",
+    "model": "KFC-W2511",
+    "url": "https://www.crutchfield.com/p_113W2511/Kenwood-KFC-W2511.html",
+    "ohm": 4
+  },
+  {
+    "brand": "Philips",
+    "model": "AD0211/Sq4",
+    "url": "https://www.sicken.ch/pi/en/Mitteltoener/philips-mitteltonkalotte-ad1.html",
+    "ohm": 4
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "4NDF34",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/bc_4ndf34_8_ohms.htm"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "5MDN38",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/bc_5mdn38_8_ohms.htm"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "5NDL38",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/bc_5ndl38_8_ohms.htm"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "8PE21",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/bc_8pe21_8_ohms.htm"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "10CL51",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/bc_10cl51_8_ohms.htm"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "12SW115",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/bc_12sw115_8_ohms.htm"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "15DS115",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/bc_15ds115_8_ohms.htm"
+  },
+  {
+    "brand": "Celestion",
+    "model": "TF0615",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/celestion_tf0615.htm"
+  },
+  {
+    "brand": "MONACOR",
+    "model": "DT-19SU",
+    "ohm": 8,
+    "url": "https://www.conrad.de/de/p/monacor-dt-19su-hochton-kalotte-50-w-8-1331543.html"
+  },
+  {
+    "brand": "MONACOR",
+    "model": "DT-25N",
+    "ohm": 8,
+    "url": "https://www.conrad.de/de/p/monacor-dt-25n-hochton-kalotte-40-w-8-1331546.html"
+  },
+  {
+    "brand": "MONACOR",
+    "model": "DT-300",
+    "ohm": 8,
+    "url": "https://www.conrad.de/de/p/monacor-dt-300-hochton-kalotte-50-w-8-1331549.html"
+  },
+  {
+    "brand": "MONACOR",
+    "model": "DTM-104/4",
+    "ohm": 4,
+    "url": "https://www.conrad.de/de/p/monacor-dtm-104-4-hochton-kalotte-45-w-4-1331554.html"
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SP-6/100PA",
+    "ohm": 8,
+    "url": "https://www.conrad.de/de/p/monacor-sp-6-100pa-6-5-zoll-16-51-cm-mitteltoener-100-w-8-1332616.html"
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SP-6/150PA",
+    "ohm": 8,
+    "url": "https://www.conrad.de/de/p/monacor-sp-6-150pa-6-5-zoll-16-51-cm-mitteltoener-150-w-8-1332619.html"
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SP-8/150PA",
+    "ohm": 8,
+    "url": "https://www.reichelt.de/de/de/shop/produkt/tiefmitteltoener_sp-8_150pa_150_w_8_ohm-325881"
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SP-10/250PRO",
+    "ohm": 8,
+    "url": "https://www.reichelt.de/de/de/shop/produkt/tieftoener_subwoofer_sp-10_250pro_250_w_8_ohm-324891"
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SP-12/200PA",
+    "ohm": 8,
+    "url": "https://www.reichelt.de/de/de/shop/produkt/tiefmitteltoener_sp-12_200pa_200_w_8_ohm-325848"
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SP-60/8",
+    "ohm": 8,
+    "url": "https://www.conrad.de/de/p/monacor-sp-60-8-4-zoll-10-16-cm-tiefmitteltoener-30-w-8-1332625.html"
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SP-302PA",
+    "ohm": 8,
+    "url": "https://www.conrad.de/de/p/monacor-sp-302pa-12-zoll-30-3-cm-tieftoener-100-w-8-1332591.html"
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SPH-174KE",
+    "ohm": 8,
+    "url": "https://www.reichelt.de/de/de/shop/produkt/tiefmitteltoener_sph-174ke_50_w_8_ohm-324669"
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SPM-116/8",
+    "ohm": 8,
+    "url": "https://www.conrad.de/de/p/monacor-spm-116-8-4-zoll-11-5-cm-tieftoener-40-w-8-1332713.html"
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SPM-200X/4",
+    "ohm": 4,
+    "url": "https://www.reichelt.de/de/de/shop/produkt/breitbandlautsprecher_spm-200x_4_30_w_4_ohm-326053"
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SPX-30M",
+    "ohm": 8,
+    "url": "https://www.conrad.de/de/p/monacor-spx-30m-3-zoll-9-3-cm-breitbaender-20-w-8-1332733.html"
+  },
+  {
+    "brand": "Peerless",
+    "model": "BC25SC06-04",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/peerless-by-tymphany-bc25sc06-04.html"
+  },
+  {
+    "brand": "Peerless",
+    "model": "BC25TG15-04",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/peerless-by-tymphany-bc25tg15-04.html"
+  },
+  {
+    "brand": "Peerless",
+    "model": "D27TG35-06",
+    "ohm": 6,
+    "url": "https://www.soundimports.eu/de/peerless-by-tymphany-d27tg35-06.html"
+  },
+  {
+    "brand": "Peerless",
+    "model": "DX20BF00-04",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/peerless-by-tymphany-dx20bf00-04.html"
+  },
+  {
+    "brand": "Peerless",
+    "model": "DX25TG59-04",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/peerless-by-tymphany-dx25tg59-04.html"
+  },
+  {
+    "brand": "Peerless",
+    "model": "NE25VTS-04",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/peerless-by-tymphany-ne25vts-04.html"
+  },
+  {
+    "brand": "Peerless",
+    "model": "NE65W-04",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/peerless-by-tymphany-ne65w-04.html"
+  },
+  {
+    "brand": "Peerless",
+    "model": "NE85W-04",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/peerless-by-tymphany-ne85w-04.html"
+  },
+  {
+    "brand": "Peerless",
+    "model": "XT19TD00-04",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/peerless-by-tymphany-xt19td00-04.html"
+  },
+  {
+    "brand": "Peerless",
+    "model": "XT25TG30-04",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/peerless-by-tymphany-xt25tg30-04.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI MD60N-6",
+    "ohm": 6,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-satori-md60n-6.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29B",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/en/sb-acoustics-tw29b.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29BN",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-tw29bn.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29BNWG-4",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-tw29bnwg-4.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29BNWG-8",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-tw29bnwg-8.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29DN-8",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-tw29dn-8.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29R",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-tw29r.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29RN",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-tw29rn.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29RN-8",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-tw29rn-8.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29TXN-B",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-tw29txn-b.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29TXN-B-8",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-satori-tw29txn-b-8.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB12CACS25-4",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-sb12cacs25-4.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB12CACS25-8",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-sb12cacs25-8.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB12MNRX25-4",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-sb12mnrx25-4.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB12NRX25-4",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-sb12nrx25-4.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB12NRX25-8",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-sb12nrx25-8.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB12NRXF25-4",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-sb12nrxf25-4.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB12NRXF25-8",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-sb12nrxf25-8.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB16FRPC25-7",
+    "ohm": 7,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-sb16frpc25-7.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB19ST-C000-4",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-sb19st-c000-4.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB20FRPC30-8",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-sb20frpc30-8.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB21RDC-C000-4",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/en/sb-acoustics-sb21rdc-c000-4.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB21SDC-C000-4",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-sb21sdc-c000-4.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB26ADC-C000-4",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-sb26adc-c000-4.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB26ST-C000-5",
+    "ohm": 5,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-sb26st-c000-5.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB26STAC-C000-4",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-sb26stac-c000-4.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB26STCN-C000-4",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-sb26stcn-c000-4.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB29BAC-C000-4",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-sb29bac-c000-4.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB29RDNC-C000-4",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-sb29rdnc-c000-4.html"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB29SDAC-C000-4",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/sb-acoustics-sb29sdac-c000-4.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "12M/4631G00",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-12m-4631g00.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "12MU/4731T00",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-12mu-4731t00.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "12MU/8731T00",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/scan-speak-12mu-8731t00.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "15M/4531K00",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-15m4531k00.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "15W/8534T00",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/scan-speak-15w-8534t00.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "15WU/8741T00",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/scan-speak-15wu-8741t00.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "18M/4631T00",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-18m4631t00.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "18M/8631T00",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/scan-speak-18m8631t00.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "18W/8542-10",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/scan-speak-18w8542-10.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2008/852100",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/en/scan-speak-d2008852100.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2010/852100",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/scan-speak-d2010852100.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2604/830000",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-d2604830000.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2604/833000",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-d2604-833000.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2606/920000",
+    "ohm": 6,
+    "url": "https://www.soundimports.eu/de/scan-speak-d2606-920000.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2606/922000",
+    "ohm": 6,
+    "url": "https://www.soundimports.eu/de/scan-speak-d2606-922000.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2608/913000",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/scan-speak-d2608-913000.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2904/710002",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-d2904-710002.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2904/710003",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-d2904-710003.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2904/980000",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-d2904-980000.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2905/930000",
+    "ohm": 6,
+    "url": "https://www.soundimports.eu/de/scan-speak-d2905930000.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2905/950000",
+    "ohm": 6,
+    "url": "https://www.soundimports.eu/de/scan-speak-d2905-950000.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2905/970000",
+    "ohm": 6,
+    "url": "https://www.soundimports.eu/en/scan-speak-d2905-970000.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2905/990000",
+    "ohm": 6,
+    "url": "https://www.soundimports.eu/de/scan-speak-d2905-990000.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D3004/602010",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-d3004-602010.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D3004/606200",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-d3004606200.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D3004/660000",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-d3004-660000.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D3004/662000",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-d3004-662000.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D3404/552000",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-d3404-552000.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D7608/920010",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/scan-speak-d7608-920010.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "Ellipticor 18WE/4542T00",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-18we-4542t00.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "R2004/602000",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-r2004-602000.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "R2604/832000",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-r2604-832000.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "R2604/833000",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-r2604-833000.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "R2904/700000",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-r2904-700000.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "R2904/700005",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-r2904-700005.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "R2904/700009",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-r2904-700009.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "R3004/602000",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/en/r3004-602000.html"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "R3004/662000",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/scan-speak-r3004-662000.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "19TFF1 (H0737)",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/seas-19tff1.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "22TAF/G (H1283)",
+    "ohm": 6,
+    "url": "https://www.soundimports.eu/de/seas-22taf-g.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "22TFF (1280)",
+    "ohm": 6,
+    "url": "https://www.soundimports.eu/de/seas-22tff.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "27TAFNC/D (H1397)",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/en/seas-27tafnc-d.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "27TBC/G (H1147)",
+    "ohm": 6,
+    "url": "https://www.soundimports.eu/de/seas-27tbc-g.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "27TBCD/GB-DXT (H1499)",
+    "ohm": 6,
+    "url": "https://www.soundimports.eu/en/seas-27tbcd-gb-dxt.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "27TBFC/G (H1212)",
+    "ohm": 6,
+    "url": "https://www.soundimports.eu/en/seas-27tbfc-g.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "27TDC (H1149)",
+    "ohm": 6,
+    "url": "https://www.soundimports.eu/de/seas-27tdc.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "27TDFC (H1189)",
+    "ohm": 6,
+    "url": "https://www.soundimports.eu/de/seas-27tdfc.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "27TFF (H0831)",
+    "ohm": 6,
+    "url": "https://www.soundimports.eu/de/seas-27tff.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "27TFFC (H0881)",
+    "ohm": 6,
+    "url": "https://www.soundimports.eu/de/seas-27tffc.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "27TFFNC/CG (H1406)",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/en/seas-27tffnc-cg.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "27TFFNC/G (H1396-04)",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/seas-27tffnc-g.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "29TFF/W (H1318)",
+    "ohm": 6,
+    "url": "https://www.soundimports.eu/de/seas-29tff-w.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "Excel W16NX003",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/seas-w16nx003.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "Excel W18EX003",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/seas-w18ex003.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "Excel W19NX001",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/seas-w19nx001.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "Excel W22NX001",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/seas-w22nx001.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "MCA12RC (H1304)",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/seas-mca12rc.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "MCA15RCY (H1262)",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/seas-mca15rcy.html"
+  },
+  {
+    "brand": "SEAS",
+    "model": "MU10RB-SL (H1658-04)",
+    "ohm": 4,
+    "url": "https://www.soundimports.eu/de/seas-mu10rb-sl.html"
+  },
+  {
+    "brand": "Tang Band",
+    "model": "W4-1320SIF",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/tang-band-w4-1320sif.html"
+  },
+  {
+    "brand": "Tang Band",
+    "model": "W4-1337SDF",
+    "ohm": 8,
+    "url": "https://www.soundimports.eu/de/tang-band-w4-1337sdf.html"
+  },
+  {
+    "brand": "Celestion",
+    "model": "CF0617M",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/celestion_cf0617m.htm"
+  },
+  {
+    "brand": "Celestion",
+    "model": "FTR15-3070C",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/celestion_ftr15_3070c.htm"
+  },
+  {
+    "brand": "Celestion",
+    "model": "TF0510",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/celestion_tf0510.htm"
+  },
+  {
+    "brand": "Celestion",
+    "model": "TF0818",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/celestion_tf0818.htm"
+  },
+  {
+    "brand": "Celestion",
+    "model": "TF0818MR",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/celestion_tf0818mr.htm"
+  },
+  {
+    "brand": "Celestion",
+    "model": "TF1020",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/celestion_tf1020.htm"
+  },
+  {
+    "brand": "Celestion",
+    "model": "TF1225",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/celestion_tf1225.htm"
+  },
+  {
+    "brand": "Celestion",
+    "model": "TF1230S",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/celestion_tf1230s.htm"
+  },
+  {
+    "brand": "Celestion",
+    "model": "TF1525",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/celestion_tf1525.htm"
+  },
+  {
+    "brand": "Celestion",
+    "model": "TF1530",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/celestion_tf1530.htm"
+  },
+  {
+    "brand": "Eminence",
+    "model": "OMEGA PRO-18A",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/eminence_omega_pro_18.htm"
+  },
+  {
+    "brand": "FaitalPRO",
+    "model": "4FE32",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/faitalpro_4fe32_8_ohms.htm"
+  },
+  {
+    "brand": "FaitalPRO",
+    "model": "5FE120",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/faitalpro_5fe120_8_ohms.htm"
+  },
+  {
+    "brand": "FaitalPRO",
+    "model": "6FE200",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/faitalpro_6fe200_8_ohms.htm"
+  },
+  {
+    "brand": "FaitalPRO",
+    "model": "8FE200",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/faitalpro_8fe200_8_ohms.htm"
+  },
+  {
+    "brand": "FaitalPRO",
+    "model": "8PR200",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/faitalpro_8pr200_8_ohms.htm"
+  },
+  {
+    "brand": "FaitalPRO",
+    "model": "10FE200",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/faitalpro_10fe200_8_ohms.htm"
+  },
+  {
+    "brand": "FaitalPRO",
+    "model": "12PR300",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/faitalpro_12pr300_8_ohms.htm"
+  },
+  {
+    "brand": "FaitalPRO",
+    "model": "15PR400",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/faitalpro_15pr400_8_ohms.htm"
+  },
+  {
+    "brand": "FaitalPRO",
+    "model": "15XL1400",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/faitalpro_15xl1400_8_ohms.htm"
+  },
+  {
+    "brand": "FaitalPRO",
+    "model": "18HP1030",
+    "ohm": 8,
+    "url": "https://www.thomann.de/de/faitalpro_18hp1030_8_ohms.htm"
+  },
+  {
+    "brand": "Morel",
+    "model": "CAT 298",
+    "ohm": 8,
+    "url": "https://www.hifisound.de/de/Lautsprecher-Selbstbau/Lautsprecher-Chassis/Morel-CAT-298-Acuflex.html"
+  },
+  {
+    "brand": "Morel",
+    "model": "CAT 308",
+    "ohm": 8,
+    "url": "https://www.hifisound.de/de/lautsprecher-selbstbau/lautsprecher-chassis/hochtoener/morel-cat-308-acuflex.html"
+  },
+  {
+    "brand": "Morel",
+    "model": "CAT 328-104",
+    "ohm": 8,
+    "url": "https://www.hifisound.de/de/lautsprecher-selbstbau/lautsprecher-chassis/morel-cat-328-104-gewebe-hochtoener.html"
+  },
+  {
+    "brand": "Morel",
+    "model": "CAT 328-110",
+    "ohm": 8,
+    "url": "https://www.hifisound.de/de/lautsprecher-selbstbau/lautsprecher-chassis/hochtoener/kalotten-hochtoener/morel-cat-328-110-gewebe-hochtoener.html"
+  },
+  {
+    "brand": "Morel",
+    "model": "CAT 378",
+    "ohm": 8,
+    "url": "https://www.hifisound.de/de/Lautsprecher-Selbstbau/Lautsprecher-Chassis/Hochtoener/Kalotten-Hochtoener/Morel-CAT-378-Acuflex.html"
+  },
+  {
+    "brand": "Morel",
+    "model": "CAT 408",
+    "ohm": 8,
+    "url": "https://www.hifisound.de/de/Lautsprecher-Selbstbau/Morel-CAT-408-Acuflex.html"
+  },
+  {
+    "brand": "Morel",
+    "model": "EM 1308",
+    "ohm": 8,
+    "url": "https://www.hifisound.de/de/Lautsprecher-Selbstbau/Lautsprecher-Chassis/Mitteltoener/Morel-EM-1308-Acuflex.html"
+  },
+  {
+    "brand": "Morel",
+    "model": "ET 338",
+    "ohm": 8,
+    "url": "https://www.hifisound.de/Do-it-yourself-Products/Speaker-Drivers/Tweeter/Morel-ET-338-Price-per-pair.html"
+  },
+  {
+    "brand": "Morel",
+    "model": "ET 338-104",
+    "ohm": 8,
+    "url": "https://www.hifisound.de/de/lautsprecher-selbstbau/lautsprecher-chassis/morel-et-338-104-acuflex-paarpreis.html"
+  },
+  {
+    "brand": "Morel",
+    "model": "ET 448",
+    "ohm": 8,
+    "url": "https://www.hifisound.de/de/Lautsprecher-Selbstbau/Lautsprecher-Chassis/Hochtoener/Kalotten-Hochtoener/Morel-ET-448-Acuflex.html"
+  },
+  {
+    "brand": "Morel",
+    "model": "SCM 634",
+    "ohm": 4,
+    "url": "https://www.hifisound.de/de/Lautsprecher-Selbstbau/Lautsprecher-Chassis/Mitteltoener/Morel-SCM-634-Neodym.html"
+  },
+  {
+    "label": "Griffschale",
+    "shop": "Thomann",
+    "title": "Adam Hall 3403 · Kunststoffgriffschale",
+    "url": "https://www.thomann.de/de/adam_hall_3403_griffschale.htm"
+  },
+  {
+    "label": "Anschlussterminal",
+    "shop": "Conrad",
+    "title": "Lyndahl LKPA070SW · Lautsprecherterminal",
+    "url": "https://www.conrad.de/de/p/lyndahl-lautsprecherterminal-lkpa070sw-1-st-2754490.html"
+  },
+  {
+    "label": "Speakon-Buchse",
+    "shop": "Reichelt",
+    "title": "Neutrik NL4MPXX · speakON-Flanschbuchse",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/neutrik-speakon-buchse_flansch_faston_4_8mm-298726"
+  },
+  {
+    "label": "Stativflansch",
+    "shop": "Thomann",
+    "title": "Adam Hall SM 700 · Einbauflansch 35 mm",
+    "url": "https://www.thomann.de/de/adam_hall_sm_700.htm"
+  },
+  {
+    "label": "Lüftung",
+    "shop": "Conrad",
+    "title": "Schneider Electric NSYCAG92LPF · Lüftungsgitter",
+    "url": "https://www.conrad.de/de/p/schneider-electric-nsycag92lpf-montagezubehoer-b-x-h-x-t-117-x-137-x-13-mm-piece-1-st-1866060.html"
+  },
+  {
+    "label": "Kabeldurchführung",
+    "shop": "Reichelt",
+    "title": "Schneider Electric IMT37303 · Kabeldurchführung ISO M19",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/kabeldurchfuehrung_iso_m19_7_10_mm_grau-395139"
+  },
+  {
+    "value": "1 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Folienkondensator MKT-A 1,0 µF, 250 V",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/folienkondensator_mkt-a_1_0_f_250_v-344334"
+  },
+  {
+    "value": "1.5 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Folienkondensator MKT-A 1,5 µF, 250 V",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/folienkondensator_mkt-a_1_5_f_250_v-344335"
+  },
+  {
+    "value": "2.2 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Folienkondensator MKT-A 2,2 µF, 250 V",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/folienkondensator_mkt-a_2_2_f_250_v-344336"
+  },
+  {
+    "value": "3.3 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Folienkondensator MKT-A 3,3 µF, 250 V",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/folienkondensator_mkt-a_3_3_f_250_v-344337"
+  },
+  {
+    "value": "4.7 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Folienkondensator MKT-A 4,7 µF, 250 V",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/folienkondensator_mkt-a_4_7_f_250_v-344338"
+  },
+  {
+    "value": "5.6 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Folienkondensator MKT-A 5,6 µF, 250 V",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/folienkondensator_mkt-a_5_6_f_250_v-344339"
+  },
+  {
+    "value": "6.8 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Folienkondensator MKT-A 6,8 µF, 250 V",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/folienkondensator_mkt-a_6_8_f_250_v-344340"
+  },
+  {
+    "value": "8.2 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Folienkondensator MKT-A 8,2 µF, 250 V",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/folienkondensator_mkt-a_8_2_f_250_v-344341"
+  },
+  {
+    "value": "10 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Folienkondensator MKT-A 10 µF, 250 V",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/folienkondensator_mkt-a_10_f_250_v-344342"
+  },
+  {
+    "value": "15 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Folienkondensator MKT-A 15 µF, 250 V",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/folienkondensator_mkt-a_15_f_250_v-344343"
+  },
+  {
+    "value": "22 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Folienkondensator MKT-A 22 µF, 250 V",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/folienkondensator_mkt-a_22_f_250_v-344344"
+  },
+  {
+    "value": "47 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Folienkondensator MKT-A 47 µF, 250 V",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/folienkondensator_mkt-a_47_f_250_v-344346"
+  },
+  {
+    "value": "56 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Folienkondensator MKT-A 56 µF, 250 V",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/folienkondensator_mkt-a_56_f_250_v-344347"
+  },
+  {
+    "value": "68 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Folienkondensator MKT-A 68 µF, 250 V",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/folienkondensator_mkt-a_68_f_250_v-344348"
+  },
+  {
+    "value": "82 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Folienkondensator MKT-A 82 µF, 100 V",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/folienkondensator_mkt-a_82_f_100_v-344349"
+  },
+  {
+    "value": "100 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Folienkondensator MKT-A 100 µF, 100 V",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/folienkondensator_mkt-a_100_f_100_v-344350"
+  },
+  {
+    "value": "33 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Folienkondensator MKT-A 33 µF, 250 V",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/folienkondensator_mkt-a_33_f_250_v-344345"
+  },
+  {
+    "value": "1 mH",
+    "shop": "Reichelt",
+    "title": "VISATON SP-Spule / 1,0 mH / 1,0 mm",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/visaton_sp-spule_1_0_mh_1_0_mm-33658"
+  },
+  {
+    "value": "0.27 mH",
+    "shop": "Reichelt",
+    "title": "MONACOR Luftspule, 0,27 mH, Ø 0,85 mm",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/luftspule_0_27_mh_0_85_mm-437340"
+  },
+  {
+    "value": "0.15 mH",
+    "shop": "Reichelt",
+    "title": "VISATON SP-Spule / 0,15 mH / 0,6 mm",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/visaton_sp-spule_0_15_mh_0_6_mm-55222"
+  },
+  {
+    "value": "0.47 mH",
+    "shop": "Reichelt",
+    "title": "VISATON SP-Spule / 0,47 mH / 1,0 mm",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/visaton_sp-spule_0_47_mh_1_0_mm-33727"
+  },
+  {
+    "value": "1.8 mH",
+    "shop": "Reichelt",
+    "title": "MONACOR Luftspule, 1,8 mH, Ø 1,0 mm",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/luftspule_1_8_mh_1_0_mm-437333"
+  },
+  {
+    "value": "1.5 mH",
+    "shop": "Reichelt",
+    "title": "VISATON SP-Spule / 1,5 mH / 1,0 mm",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/visaton_sp-spule_1_5_mh_1_0_mm-33630"
+  },
+  {
+    "value": "0.82 mH",
+    "shop": "Reichelt",
+    "title": "MONACOR Luftspule, 0,82 mH, Ø 1,2 mm",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/luftspule_0_82_mh_1_2_mm-437876"
+  },
+  {
+    "value": "0.18 mH",
+    "shop": "Reichelt",
+    "title": "MONACOR Luftspule, 0,18 mH, Ø 0,85 mm",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/luftspule_0_18_mh_0_85_mm-437331"
+  },
+  {
+    "value": "0.22 mH",
+    "shop": "Reichelt",
+    "title": "MONACOR Luftspule, 0,22 mH, Ø 0,85 mm",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/luftspule_0_22_mh_0_85_mm-437336"
+  },
+  {
+    "value": "0.33 mH",
+    "shop": "Reichelt",
+    "title": "MONACOR Luftspule, 0,33 mH, Ø 0,85 mm",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/luftspule_0_33_mh_0_85_mm-437343"
+  },
+  {
+    "value": "0.39 mH",
+    "shop": "Reichelt",
+    "title": "MONACOR Luftspule, 0,39 mH, Ø 0,85 mm",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/luftspule_0_39_mh_0_85_mm-437347"
+  },
+  {
+    "value": "0.56 mH",
+    "shop": "Reichelt",
+    "title": "MONACOR Luftspule, 0,56 mH, Ø 0,85 mm",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/luftspule_0_56_mh_0_85_mm-437872"
+  },
+  {
+    "value": "0.68 mH",
+    "shop": "Reichelt",
+    "title": "MONACOR Luftspule, 0,68 mH, Ø 0,85 mm",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/luftspule_0_68_mh_0_85_mm-437875"
+  },
+  {
+    "value": "1.2 mH",
+    "shop": "Reichelt",
+    "title": "MONACOR Luftspule, 1,2 mH, Ø 1,0 mm",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/luftspule_1_2_mh_1_0_mm-437323"
+  },
+  {
+    "value": "2.2 mH",
+    "shop": "Reichelt",
+    "title": "MONACOR Luftspule, 2,2 mH, Ø 1,0 mm",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/luftspule_2_2_mh_1_0_mm-437338"
+  },
+  {
+    "value": "3.3 mH",
+    "shop": "Reichelt",
+    "title": "MONACOR Luftspule, 3,3 mH, Ø 1,2 mm",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/luftspule_3_3_mh_1_2_mm-437344"
+  },
+  {
+    "value": "4.7 mH",
+    "shop": "Reichelt",
+    "title": "VISATON LR-Spule / 4,7 mH",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/visaton_lr-spule_4_7_mh-22547"
+  },
+  {
+    "value": "3.9 mH",
+    "shop": "Reichelt",
+    "title": "MONACOR Trafokernspule, 3,9 mH",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/trafokernspule_3_9_mh-437310"
+  },
+  {
+    "value": "2.7 mH",
+    "shop": "Reichelt",
+    "title": "MONACOR Trafokernspule, 2,7 mH",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/trafokernspule_2_7_mh-437308"
+  },
+  {
+    "value": "8.2 mH",
+    "shop": "Reichelt",
+    "title": "MONACOR Trafokernspule, 8,2 mH",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/trafokernspule_8_2_mh-437312"
+  },
+  {
+    "url": "https://www.reichelt.de/de/de/shop/produkt/visaton_kn-spule_15_0mh-33487",
+    "value": "15 mH",
+    "title": "VISATON KN-Spule 15 mH",
+    "shop": "Reichelt"
+  },
+  {
+    "url": "https://blackdotaudio.eu/cewka-powietrzna-jantzen-audio-0-6mh---0-41ohm---dr-1mm---sr-33-dl-25mm,88,5934.html",
+    "value": "0.6 mH",
+    "title": "Jantzen Luftspule 0,6 mH · Ø 33 mm · 0,41 Ω",
+    "shop": "Black Dot Audio"
+  },
+  {
+    "url": "https://blackdotaudio.eu/cewka-powietrzna-jantzen-audio-0-75mh---0-59ohm---dr-0-8mm---sr-36-dl-15mm,87,5749.html",
+    "value": "0.75 mH",
+    "title": "Jantzen Luftspule 0,75 mH · Ø 36 mm · 0,59 Ω",
+    "shop": "Black Dot Audio"
+  },
+  {
+    "value": "150 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Tonfrequenzelko, 150 µF, 63 V · bipolar",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/tonfrequenzelko_150_f_63_v-60757"
+  },
+  {
+    "value": "220 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Tonfrequenzelko, 220 µF, 63 V · bipolar",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/tonfrequenzelko_220_f_63_v-69103"
+  },
+  {
+    "value": "330 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Tonfrequenzelko, 330 µF, 63 V · bipolar",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/tonfrequenzelko_330_f_63_v-33488"
+  },
+  {
+    "value": "470 µF",
+    "shop": "Reichelt",
+    "title": "Visaton Tonfrequenzelko, 470 µF, 63 V · bipolar",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/tonfrequenzelko_470_f_63_v-344333"
+  },
+  {
+    "material": "Kabel",
+    "shop": "Pollin",
+    "title": "Purelink OFC 2 × 1,5 mm² · 15 m",
+    "url": "https://www.pollin.de/p/purelink-lautsprecherkabel-2x1-5-mm2-15-m-transparent-ofc-641373"
+  },
+  {
+    "material": "Kabel",
+    "shop": "TME",
+    "title": "Goobay 15115 OFC 2 × 1,5 mm² · weiß",
+    "url": "https://www.tme.eu/de/details/sc-cu2x1.50-wh025/lautsprecherleitungen/goobay/15115/"
+  },
+  {
+    "material": "Dämmung",
+    "shop": "Reichelt",
+    "title": "Visaton Dämpfungsmaterial · Polyester",
+    "url": "https://www.reichelt.de/de/de/shop/produkt/visaton_daempfungsmaterial_polyester-22415"
+  },
+  {
+    "material": "Rohr",
+    "shop": "Conrad",
+    "title": "Visaton 5214 · 147 mm · Beispiel, Rohr neu abstimmen",
+    "url": "https://www.conrad.de/de/p/visaton-5214-bassreflexrohr-147-mm-342610.html"
+  }
+]

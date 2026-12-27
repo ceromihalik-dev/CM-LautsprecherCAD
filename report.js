@@ -1,0 +1,230 @@
+/* A4-Werkstattmappe für den Druckdialog und das eigenständige HTML. */
+globalThis.baseReport=function baseReport(p,r,x){
+ 'use strict';
+ if(p.form)return shapeReport();
+ const css=`<style>
+@page{size:A4 portrait;margin:0}
+.lsc-sheet,.lsc-sheet *{box-sizing:border-box}
+.lsc-sheet{--ink:#172e40;--sea:#006b68;--edge:#bfced4;display:block;position:relative;width:210mm;height:296mm;margin:0 auto;padding:12mm 15mm 16mm;background:#fff;color:var(--ink);font:10pt/1.38 Arial,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color-scheme:light;break-inside:avoid;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;text-align:left}
+.lsc-sheet:last-child{break-after:auto}
+.lsc-sheet .r-meta,.lsc-sheet .r-foot{display:flex;align-items:center;justify-content:space-between;font-size:8.5pt;font-weight:bold;gap:4mm}
+.lsc-sheet .r-meta{border-top:1mm solid var(--ink);padding-top:2.4mm}
+.lsc-sheet .r-brand{display:flex;align-items:center;gap:2mm}
+.lsc-sheet .r-brand svg{width:6.5mm;height:6.5mm}
+.lsc-sheet .r-foot{position:absolute;bottom:9mm;left:15mm;right:15mm;border-top:.25mm solid var(--edge);padding-top:2.4mm;color:#46606d;font-size:8pt}
+.lsc-sheet .r-trim{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lsc-sheet .r-tag{color:var(--sea);letter-spacing:.33mm;text-transform:uppercase;font-weight:bold;font-size:8pt;white-space:nowrap}
+.lsc-sheet h1,.lsc-sheet h2,.lsc-sheet h3,.lsc-sheet p{color:var(--ink);margin:0;padding:0;line-height:inherit;overflow-wrap:anywhere}
+.lsc-sheet h1{font-size:21pt;line-height:1.13;letter-spacing:-.24mm;margin:5mm 0 2mm}
+.lsc-sheet h2{font-size:12pt;font-weight:700;line-height:1.2;margin:5.5mm 0 2.4mm}
+.lsc-sheet h3{font-size:10pt;margin:0 0 .7mm}
+.lsc-sheet .r-sub{font-size:9.5pt;color:#405d6b;margin:1.5mm 0 4mm}
+.lsc-sheet .r-small{font-size:8.5pt;color:#425969;margin:2.5mm 0 0}
+.lsc-sheet a{color:var(--sea);text-decoration:underline;text-underline-offset:.4mm}
+.lsc-sheet .r-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:.28mm solid var(--edge);background:#f3f7f8;margin:4mm 0}
+.lsc-sheet .r-stats>div{padding:3mm 3.5mm;color:#465c69;font-size:8.5pt}
+.lsc-sheet .r-stats>div+div{border-left:.25mm solid var(--edge)}
+.lsc-sheet .r-stats b{display:block;color:var(--ink);font-size:13pt;line-height:1.3;margin-top:.7mm}
+.lsc-sheet .r-stats>div:first-child b{color:var(--sea)}
+.lsc-sheet .r-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7mm}
+.lsc-sheet .r-art{display:block;width:100%;margin:1mm 0 0}
+.lsc-sheet .r-art>svg{display:block;width:100%;height:100%;max-width:none;max-height:none;pointer-events:none}
+.lsc-sheet table{display:table;width:100%;border:0;border-collapse:collapse;table-layout:auto;font:9.4pt/1.22 Arial,sans-serif;color:var(--ink);margin:0;background:#fff}
+.lsc-sheet th,.lsc-sheet td{padding:2mm 2.2mm;border:0;border-bottom:.22mm solid #d5dfe3;text-align:right;font-size:inherit;color:var(--ink);white-space:normal;vertical-align:middle;background:transparent}
+.lsc-sheet tr:nth-child(even) td{background:#f4f7f8}
+.lsc-sheet th{font-weight:bold;font-size:8.5pt;background:#e1ebee;color:#264957}
+.lsc-sheet th:first-child,.lsc-sheet td:first-child{text-align:left;font-weight:bold}
+.lsc-sheet .r-left td:last-child,.lsc-sheet .r-left th:last-child{text-align:left}
+.lsc-sheet .r-tight th,.lsc-sheet .r-tight td{padding:1.4mm 2mm;font-size:9pt}
+.lsc-sheet .r-tip{border-left:1mm solid #d0963e;background:#fcf7ed;padding:3mm 4mm;margin:4mm 0 0;font-size:9.5pt;color:#493718;overflow-wrap:anywhere}
+.lsc-sheet .r-step{display:grid;grid-template-columns:9mm 1fr;gap:2mm;border-top:.22mm solid var(--edge);padding:3mm 0}
+.lsc-sheet .r-step>b{color:var(--sea);font-size:12pt}
+.lsc-sheet .r-key{display:flex;gap:6mm;flex-wrap:wrap;font-size:9pt;margin:1.5mm 0 3mm}
+.lsc-sheet .r-key b{color:var(--sea)}
+.lsc-sheet .r-key span{color:#295da7}
+.lsc-sheet .r-url{font-size:8.2pt;overflow-wrap:anywhere;margin-top:1.5mm;color:#3b5c69}
+@media screen{.lsc-sheet{box-shadow:0 2px 18px #0002;margin:5mm auto}}
+</style>`;
+ const mw=!!p.multi,extra=!!p.extra?.length,b=p.bass,t=extra?null:p.tweet,n=p.count,N=p.boxes,sim=r.sim;
+ const val=(v,unit='',digits=2)=>Number.isFinite(v)?fmt(v,digits)+(unit?' '+unit:''):'k. A.';
+ const dims=(...a)=>a.map(v=>fmt(v,3)).join(' × ')+' mm';
+ const art=(svg,height)=>`<div class="r-art" style="height:${height}mm">${svg}</div>`;
+ const stats=rows=>'<div class="r-stats">'+rows.map(([k,v])=>'<div>'+esc(k)+'<b>'+esc(v)+'</b></div>').join('')+'</div>';
+ const table=(headers,rows,cls='')=>`<table class="${cls}"><thead><tr>${headers.map(c=>'<th>'+esc(c)+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')}</tbody></table>`;
+ const tip=s=>'<div class="r-tip">'+esc(s)+'</div>';
+ const sub=s=>'<p class="r-sub">'+esc(s)+'</p>';
+ const fine=s=>'<p class="r-small">'+esc(s)+'</p>';
+ const driverName=a=>a.brand+' '+a.model;
+ const pageList=[];
+ const add=(category,title,content)=>pageList.push({category,title,content});
+ const drawing=(front,W,H,uid)=>{
+   const m=enclosure(p,r,{front,zoom:1,angle:31,pitch:16,explode:false,plain:true,dims:true},W,H,'rpt'+uid);
+   if(!front)return m.svg;
+   // Kurze Indexmarken lassen die Schnittkante sichtbar, auch bei engen Gruppen.
+   return m.svg.replace(/>(\d+) · Ø [^<]+<\/text>/g,'>$1</text>');
+ };
+ const dimTitle=dims(p.w,p.h,p.d);
+ const perBox=N===1?'1 Box':N+' Boxen';
+ const view=p.title.trim()||'Lautsprecher';
+ const area=r.surface;
+ const bore=r.entries.map((e,i)=>[i+1,e.kind==='br'?'Reflexrohr':e.kind==='tw'?'Hochton':e.kind==='extra'?'Zusatz':b.role,fmt(e.x,3),fmt(e.y,3),fmt(e.d,3),fmt(e.outer,3),fmt(e.depth,3)]);
+ const source=a=>{
+   let text=String(a.source||'').trim();
+   if(!text)return 'Keine Quellenangabe. Vor dem Bau am Original prüfen.';
+   try{
+     const u=new URL(text);
+     if(u.protocol==='https:'||u.protocol==='http:'){
+       return '<a rel="noopener noreferrer" target="_blank" href="'+esc(u.href)+'">'+esc(text.length>154?u.hostname+' · vollständigen Datensatz öffnen':text)+'</a>';
+     }
+   }catch{}
+   return esc(text.length>154?text.slice(0,150)+' …':text);
+ };
+ const modelNote=r.errors.length?'Maße gesperrt. '+r.errors.join(' '):'Vor dem Zuschnitt am Original messen. Die Zeichnungen dienen der Orientierung. Maßgeblich sind die Tabellen und die CAD-Konturen.';
+ add('Übersicht','Gehäuse und Zuschnitt',
+   sub(view+' · '+p.mode+' · '+p.type+' · '+perBox)+
+   stats([[mw?'Bass netto je Box':'Nettovolumen je Box',val(r.net,'l')],['Plattenstärke',val(p.t,'mm',3)],['Fläche gesamt, brutto',val(area,'m²',3)]])+
+   art(drawing(false,565,365,'A'),p.accessories?.length?61:mw?79:91)+
+   '<h2>Platten für '+esc(perBox)+'</h2>'+
+   table(['Bauteil','Breite mm','Höhe mm','Je Box','Gesamt'],r.panels.map(q=>[q.name,fmt(q.w,3),fmt(q.h,3),q.qty,q.qty*N]))+
+   fine(p.material+' · '+dimTitle+' außen (B × H × T). Die Fläche enthält alle Platten je Box vor dem Ausschneiden, ohne Sägefuge oder Verschnitt.')+
+   '<h2>Zuschnitt vorbereiten</h2><p>Öffne Projekt.cmnest in CM Nesting und stelle Plattenformat, Drehung und Werkzeugabstand ein. Kontrolliere die '+N*r.panels.reduce((s,q)=>s+q.qty,0)+' Teile. Markiere Innenflächen und Oberkanten, bevor du die Öffnungen herstellst.</p>'+tip(modelNote));
+ // Maßskizze im Horizontalschnitt. Die zwei Seiten stehen zwischen den Stirnplatten.
+ function plan(){
+   const w=p.w,d=p.d,s=p.t,k=Math.min(232/w,242/d),W=k*w,D=k*d,T=k*s,X=(346-W)/2+7,Y=(328-D)/2-5;
+   const box=(x,y,w,h,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="#26485c" stroke-width="1.25"/>`;
+   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 346 348" fill="#26485c" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">
+   <g transform="translate(${X} ${Y})">${box(0,0,W,T,'#a4bbc8')}${box(0,D-T,W,T,'#edc28b')}${box(0,T,T,D-2*T,'#daE5eb')}${box(W-T,T,T,D-2*T,'#daE5eb')}
+   <path d="M0 -7V-27 M${W} -7V-27 M0 -22H${W} M-4 -18l8 -8 M${W-4} -18l8 -8 M-7 0H-30 M-7 ${D}H-30 M-24 0V${D} M-28 4l8 -8 M-28 ${D+4}l8 -8" fill="none" stroke="#69808d"/>
+   <text x="${W/2}" y="-28">${fmt(w,3)} mm</text>
+   <text transform="translate(-31 ${D/2}) rotate(-90)">${fmt(d,3)} mm</text>
+   <text x="${W/2}" y="${D+21}" fill="#845423" font-weight="bold">Front</text>
+   </g></svg>`;
+ }
+ const long=bore.length>6;
+ const edge=Math.min(...r.entries.map(e=>Math.min(e.x,p.w-e.x,e.y,p.h-e.y)-e.d/2-p.t));
+ const free=Math.min(...r.entries.map(e=>p.d-p.t-e.depth));
+ const opt=r.tips.filter(q=>!q.startsWith('Bauteile erst')).slice(0,2).join(' ');
+ const simpleSources=!extra&&[b,t].filter(Boolean).every(a=>driverName(a).length<74&&String(a.source||'').length<=145);
+ add('Werkstatt','Schallwand und Plattenstöße',
+   sub('Alle Maße in mm. Den Mittelpunkt jeder Öffnung von links (X) und von oben (Y) anzeichnen. Blick auf die Außenseite.')+
+   '<div class="r-pair"><div><h3>Frontansicht</h3>'+art(drawing(true,346,348,'B'),bore.length>10?54:long?74:87)+'</div><div><h3>Draufsicht ohne Deckel</h3>'+art(plan(),bore.length>10?54:long?74:87)+'</div></div>'+
+   fine('Grün markiert den Durchbruch, Grau den Außenrand. Die gestrichelte Linie zeigt den Innenraum. Die Draufsicht zeigt die Plattenstöße ohne Ausschnitte.')+
+   '<h2>Öffnungen je Box</h2>'+
+   table(['Nr.','Einbau','X','Y','Schnitt Ø','Außen Ø','Tiefe¹'],bore,'r-tight')+
+   fine('¹ Einbautiefe laut Eingabe. Beim Rohr ist die gesamte Länge ab der Vorderfläche angegeben. Die Schallwand ist '+fmt(p.t,3)+' mm stark.')+
+   (r.br?tip('Reflexrohr je Box mit '+fmt(p.port)+' mm Innen-Ø, '+fmt(p.wall)+' mm Wand und '+fmt(r.L)+' mm Länge. Abstand am inneren Ende bis zur Rückwand '+fmt(p.d-p.t-r.L)+' mm. Flansch und Einpassung am tatsächlichen Rohr prüfen.'):tip('Für das geschlossene Gehäuse die Einbauteile umlaufend abdichten. Ein Anschlussterminal mit passendem Ausschnitt an der Rückwand gesondert einplanen.'))+
+   (long?'':stats([['Frontdiagonale',val(Math.hypot(p.w,p.h),'mm')],['Kleinster Steg innen',val(edge,'mm')],['Resttiefe min.',val(free,'mm')]])+
+     fine('Miss die Diagonalen der Front zur Winkelkontrolle. Der innere Steg reicht von der Schnittkante bis zur nächsten angrenzenden Platte. Die Resttiefe ist der freie Abstand zur Rückwand ohne Kabel.')));
+ const sourceRows=[b,...(t?[t]:[])];
+ const details=sourceRows.map((a,i)=>'<p class="r-url"><b>'+esc((i?N*(p.tweetCount||1):n*N)+' × '+driverName(a)+(a.kind?' · '+a.kind:''))+'</b><br>'+source(a)+'</p>').join('');
+ const curves=sim?[{fn:sim.db,color:'#006b68'},...(r.sealed?[{fn:r.sealed.db,color:'#295da7',dash:true}]:[])]:[];
+ const hub=b.sd&&b.xmax?('Theoretisches Verschiebevolumen je Box '+val(n*b.sd*b.xmax/10,'cm³')+' bei '+val(b.xmax,'mm')+' einseitigem Xmax. '):'Sd oder Xmax fehlt. Das Verschiebevolumen bleibt offen. ';
+ add('Akustik','Bassverlauf und Chassisdaten',
+   sub('Kleinsignalmodell einer Box · relativer Pegel in dB über der Frequenz in Hz')+
+   (sim?art(chart(curves,{print:true,W:670,H:226,id:'rptLF'}),60)+'<div class="r-key"><b>'+esc(p.type)+'</b>'+(r.sealed?'<span>Blau gestrichelt · geschlossen bei gleichen Außenmaßen</span>':'')+'<div>Fein gestrichelt · −3 dB</div></div>':tip('Für die Berechnung fehlen Fs, Qts oder Vas. Prüfe Chassisdaten und Nettovolumen.'))+
+   stats([['Grenzfrequenz f₃',val(sim?.f3,'Hz')],[r.br?'Abstimmung Fb':'Resonanz Fc',val(r.br?p.fb:sim?.fc,'Hz')],[r.br?'Verlustgüte Ql':'Systemgüte Qtc',val(r.br?p.ql:sim?.qc,'',3)]])+
+   '<p>'+(mw?'Basskammer innen ':'Innenmaße ')+dims(r.iw,mw?r.chambers[0].height:r.ih,r.id)+'. Aus '+val(r.gross,'l')+' Bruttovolumen abzüglich '+val(p.loss,'l')+' für Einbauten'+(r.br?' und '+val(r.pv,'l')+' für das Rohr':'')+' ergeben sich '+val(r.net,'l')+' netto.</p>'+
+   '<h2>'+(extra?'Hauptweg für ':'Chassis für ')+esc(perBox)+'</h2>'+
+   table(['Typ','Stück','Ω','Fs Hz','Qts','Vas l','Sd cm²','Xmax mm'],sourceRows.map((a,i)=>[a.role,i?N*(p.tweetCount||1):n*N,val(a.ohm),val(a.fs),val(a.qts,'',4),val(a.vas,'',3),val(a.sd),val(a.xmax)]),'r-tight')+
+   details+fine('k. A. bezeichnet einen fehlenden Wert. Maße und Revision mit dem Datenblatt der vorliegenden Variante abgleichen.')+
+   tip(hub+'Die Kurve zeigt weder den Membranhub bei Betriebsleistung noch den maximalen Schalldruck. Raum, Schallwand und Weiche sind darin nicht enthalten.'+(r.br?' Unterhalb von Fb die Auslenkung besonders prüfen.':''))+
+   (simpleSources&&opt?'<h2>Am Entwurf prüfen</h2><p>'+esc(opt)+'</p>':simpleSources&&sim?
+     '<h2>Einzelwerte im Modell</h2>'+table(['Frequenz',...['20 Hz','31,5 Hz','50 Hz','80 Hz','125 Hz']],[
+       ['Pegel in dB',...[20,31.5,50,80,125].map(f=>val(sim.db(f)))],
+       ['Gruppenlaufzeit in ms',...[20,31.5,50,80,125].map(f=>val(sim.delay(f)))]
+     ],'r-tight'):''));
+ const lead=t?'J2 der Weiche':'den Verstärkerausgang';
+ const wire=p.wire.includes('×')?'Schalte '+p.wire.split(' × ')[0]+' Stränge parallel, mit je '+p.wire.split(' × ')[1]+' Chassis in Reihe.':n===1?'Verbinde Plus mit Plus und Minus mit Minus am Tieftonchassis.':p.wire==='Reihe'?'Verbinde Ausgang + mit + am ersten Chassis. Führe jeweils − zum + des nächsten Chassis und das letzte − zum Ausgang −.':p.wire==='2 × 2'?'Schalte je zwei Chassis in Reihe, jeweils − des ersten an + des zweiten. Verbinde die beiden freien Pluspole mit Ausgang + und beide freien Minuspole mit Ausgang −.':'Verbinde alle Pluspole gemeinsam mit Ausgang + und alle Minuspole gemeinsam mit Ausgang −.';
+ const items=[
+   ['Maße und Bauteile prüfen', 'Miss die Plattenstärke nach. Teste jeden Ausschnitt in Restmaterial. Plane Kabeldurchführung, Anschlussfeld, Befestigungslöcher und eventuelle Korbversenkungen nach den Originalteilen.'],
+   ['Gehäuse trocken zusammensetzen','Stelle die Seiten über die volle Höhe. Setze Boden und Deckel dazwischen. Die Front und die Rückwand überdecken alle Stirnkanten. Prüfe die Diagonalen und den Freiraum hinter den Chassis.'],
+   ['Korpus verleimen','Verleime Seiten, Boden und Deckel rechtwinklig auf der Rückwand. Dichte die inneren Fugen ab. Ziehe das Volumen zusätzlicher Streben und Einbauten vor der endgültigen Abstimmung vom Innenraum ab.'],
+   ['Einbauten und Dämpfung','Gewählt ist „'+p.fill+'“. '+r.damping+(t?' Befestige die Weiche isoliert und vibrationsfest mit Abstand zum Magneten.':'')],
+   ['Tieftonzweig an '+lead+' anschließen',wire+' Der Zweig enthält '+n+' Chassis mit je '+fmt(b.ohm)+' Ω. Zusammen sind das nominal '+fmt(r.low,3)+' Ω.'],
+   [t?'Hochtonzweig und Eingang verdrahten':'Anschluss prüfen',t?'Schließe den Verstärker an J1 an. Führe J3.1 an den '+(p.order===2?'Minuspol':'Pluspol')+' und J3.2 an den '+(p.order===2?'Pluspol':'Minuspol')+' der Hochton-Gruppe. Prüfe beide Polungen durch Messung.':'Sichere die Leitung gegen Zug. Halte Kabel von der Membran und den Belüftungsöffnungen fern. Kontrolliere die Polung am Anschlussfeld.'],
+   ['Front schließen und messen','Prüfe die Anschlüsse auf Kurzschluss. Verleime die Front, lasse den Leim aushärten und montiere die Chassis mit Dichtband. Miss die Impedanz und beginne den Hörtest bei kleinem Pegel.']
+ ];
+ if(extra){
+   items[4]=['Schallkammern aufteilen','Nur die Hauptgruppe wurde im Bassmodell berechnet. Trenne Zusatzwege akustisch und ziehe das jeweilige Kammervolumen bei den Einbauten ab. Die Trennwände sind separat zu konstruieren.'];
+   items[5]=['Wege getrennt auslegen','Zusätzliche Wege brauchen eine eigene Planung der Filter und Anschlüsse. Treiber erst nach Prüfung der Impedanz und der zulässigen Frequenzbereiche anschließen.'];
+ }
+ if(mw){
+   items[1]=['Trocken aufbauen','Setze Seiten, Boden und Deckel auf die Rückwand. Probeweise alle Trennböden dazwischen stellen. Die Tabelle auf der Kammerseite nennt die Höhen ab Gehäuseoberkante.'];
+   items[2]=['Korpus und Kammern verleimen','Alle Trennböden umlaufend luftdicht mit Seiten, Rückwand und später der Front verleimen. Verkabelung durch abgedichtete Bohrungen führen.'];
+   items[4]=['Weiche montieren','Platinen- und Bauteilgrößen im Gehäuse prüfen. Die Weiche vibrationsfest anbringen, Spulenachsen unterschiedlich ausrichten. Verdrängung in der jeweiligen Kammer berücksichtigen.'];
+   items[5]=['Wege anschließen','Verstärker an J1 anschließen. Für J2 bis J'+(x.labels.length+1)+' gelten die Polungen und Gruppen der Anschlusstabelle. Impedanz prüfen und bei geringer Leistung messen.'];
+ }
+ add('Montage','Aufbau und Verdrahtung',
+   sub('Je Box · '+(n>1?p.wire+' · ':'')+(mw?x.labels.length+' Wege':extra?'Zusatzwege separat planen':t?'passive Zweiwegeweiche':'direkter Anschluss')+' · '+val(r.low,'Ω')+' nominal im Tieftonzweig')+
+   items.map(([name,txt],i)=>'<div class="r-step"><b>0'+(i+1)+'</b><div><h3>'+esc(name)+'</h3><p>'+esc(txt)+'</p></div></div>').join('')+
+   tip('Nur am abgeschalteten Verstärker verdrahten. Vergleiche die gemessene Mindestimpedanz mit den zulässigen Lasten des Verstärkers. Die Nennimpedanz ist dafür nur ein Anhaltspunkt.')+
+   '<h2>Messprotokoll nach dem Aufbau</h2>'+
+   table(['Box','Messdatum','Impedanzminimum Ω','bei Hz',r.br?'Abstimmung Fb in Hz':'Resonanz Fc in Hz'],Array.from({length:Math.min(N,2)},(_,i)=>[i+1,'','','','']))+
+   fine('Trage die Messwerte für jede fertige Box ein. Verwende für Vergleichsmessungen dieselbe Aufstellung und denselben Messabstand.'));
+ if(extra){
+   const order=Box.groups(p);order.push(order.shift());
+   let start=1;
+   const rows=order.map(({driver:a,qty,key})=>{
+     const range=qty===1?String(start):start+' bis '+(start+qty-1);
+     start+=qty;
+     return '<h2 style="overflow-wrap:anywhere">'+esc('Nr. '+range+' · '+driverName(a))+'</h2>'+
+       '<p>'+esc((key==='lf'?'Hauptweg · ':'')+a.role+' · '+qty+' je Box · '+(qty*N)+' gesamt · '+val(a.ohm,'Ω')+' je Chassis')+'</p>'+
+       '<p class="r-url">'+esc([a.kind,a.publication].filter(Boolean).join(' · ').slice(0,85))+'<br>'+source(a)+'</p>';
+   });
+   for(let i=0;i<rows.length;i+=4)add('Bestückung','Einbauplätze und Stückzahlen',
+     sub('Nummern wie auf der Schallwand. Die Mengen gelten für '+perBox+'.')+
+     rows.slice(i,i+4).join('')+tip(mw?'Die Basskurve beschreibt die untere Kammer. Die Mehrwegesimulation zeigt alle Filter und die akustische Summe.':'Die Basskurve beschreibt nur den Hauptweg. Keine gemeinsame Weiche oder Verdrahtung für Zusatzwege berechnet.'));
+ }
+ if(mw&&x){
+   const m=p.multi,labels=x.labels;
+   add('Gehäuse','Kammern und Trennböden',
+    sub('Seitenschnitt · Höhen in mm ab Gehäuseoberkante · Volumen je Kammer in Litern')+
+    art(multiCut(p,r,true),90)+table(['Weg','Ab oben','Innenhöhe','Brutto l','Einbauten l','Netto l'],r.chambers.map((c,i)=>[labels[i],fmt(c.y,2),fmt(c.height,2),fmt(c.gross,2),fmt(c.loss,2),fmt(c.net,2)]),'r-tight')+
+    fine('Bei Bassreflex wird zusätzlich die Verdrängung des Rohres abgezogen. Alle Kammern zusammen ergeben '+fmt(r.totalNet,2)+' l netto.')+
+    '<h2>Trennböden von oben nach unten</h2>'+table(['Nr.','Breite mm','Tiefe mm','Oberkante mm','Unterkante mm'],r.partitions.map((c,i)=>[i+1,fmt(r.iw,2),fmt(r.id,2),fmt(c.y,2),fmt(c.y+p.t,2)]),'r-tight')+
+    tip('Jeden Trennboden vor dem Verleimen einpassen. Durchführungen luftdicht verschließen. Einbauten und Versteifungen der jeweiligen Kammer zuordnen.'));
+   add('Akustik','Mehrwegesimulation',
+    sub('Relative Modellpegel mit idealem Hochtöner und ohmschen Nennlasten · '+m.freqs.map(f=>fmt(f,1)).join(' / ')+' Hz')+
+    (x.multiRows?art(mwPlot(x.multiRows,labels,true),77)+fine('Blau Bass · Grün '+labels[1]+' · Violett '+labels[2]+(labels.length===4?' · Rosa Hochton':'')+' · Ocker Summe. Die unterbrochenen Linien zeigen die Trennfrequenzen.'):'')+
+    table(['Weg','Last Ω','Pegel dB','Versatz mm','Polung'],labels.map((v,i)=>[v,fmt(x.ohms[i],2),fmt(m.gains[i],1),fmt(m.offsets[i],1),m.polarities[i]<0?'invertiert':'normal']),'r-tight')+
+    '<h2>Last und Modellgrenzen</h2>'+fine('Minimum der elektrischen Nennlast im Rechenraster '+val(x.minimum.ohm,'Ω')+' bei '+val(x.minimum.hz,'Hz')+'. Im Bericht erscheinen Modellkurven. Messungen mit FRD und ZMA in der Anwendung getrennt als CSV speichern.')+
+    tip('Die Summe verwendet die Phasen der Kammern und der Weiche. Sie setzt denselben Referenzpegel je Gruppe vor der Pegelkorrektur voraus. Schalldruck und Abstrahlung am Prototyp messen.')+
+    fine(x.warnings.join(' ')));
+   add('Frequenzweiche','Filter und Anschlussplan',
+    sub('Butterworth '+p.order+'. Ordnung je Flanke · J1 vom Verstärker · ein Kanal je Box')+
+    art(x.schematic,114)+table(['Klemme','Weg','Anzahl','Schaltung','Pin 1','Pin 2'],r.chambers.map((c,i)=>['J'+(i+2),labels[i],c.qty,c.qty===1?'einzeln':Wiring.ways(p)[i].wire,m.polarities[i]<0?'−':'+',m.polarities[i]<0?'+':'−']),'r-tight')+
+    fine('Polangaben beziehen sich auf die Anschlüsse der vollständigen Chassisgruppe. J1.1 an Verstärker Plus und J1.2 an Minus anschließen.')+tip(x.notes[0]));
+   add('Frequenzweiche','Platine und Bestückung',
+    sub('Prototyp · '+x.dim.join(' × ')+' mm · eine Platine je Box · '+N+' insgesamt')+
+    art(x.board,163)+tip(x.notes[2])+fine('Gerber und Bohrdaten im CAM-Viewer kontrollieren. Für den Einbau auch Anschlussleitungen und Montageabstände berücksichtigen.'));
+   add('Frequenzweiche','Bauteile und Anschlüsse',
+    sub('Gesamtmengen für '+perBox+' · J bezeichnet direkte Drahtanschlüsse')+
+    table(['Pos.','Sollwert','Gesamt','Funktion'],x.parts.map(v=>[v.ref,v.value,N,v.description]),'r-tight r-left')+
+    tip('Sollwerte anhand real erhältlicher Bauteile auslegen und prüfen. Verlustwiderstände und Belastbarkeit sind separat zu berücksichtigen.'));
+ }
+ if(t&&x){
+   const filters=[0,1].map(i=>({fn:f=>x.response(f)[i],color:i?'#295da7':'#006b68',dash:!!i}));
+   add('Frequenzweiche','Schaltplan und Filterverlauf',
+     sub('Passives Filter '+p.order+'. Ordnung · '+val(p.freq,'Hz')+' · '+val(r.low,'Ω')+' Tiefton · '+val(Wiring.ways(p).at(-1).ohm,'Ω')+' Hochton')+
+     art(x.schematic,86)+
+     '<h2>Elektrischer Pegel je Zweig</h2>'+
+     art(chart(filters,{print:true,wide:true,W:670,H:203,id:'rptXO'}),55)+
+     '<div class="r-key"><b>Tiefpass</b><span>Hochpass · gestrichelt</span><div>dB über Hz · ohmsche Lasten</div></div>'+
+     '<p>'+esc(x.notes[1])+'</p>'+
+     fine('Kleinster berechneter Impedanzbetrag im Modell von 20 Hz bis 20 kHz bei 601 Stützstellen ungefähr '+val(x.minimum.ohm,'Ω',3)+'. Die tatsächliche Last hängt vom Frequenzgang der Chassisimpedanz ab.')+
+     tip(x.notes[0])+
+     fine('Der Kurvenverlauf zeigt die beiden elektrischen Filter getrennt. Prüfe am aufgebauten Lautsprecher die akustische Summe auf Achse und seitlich. Teste die Weiche vor der Platinenbestellung mit einem provisorischen Aufbau.'));
+   add('Frequenzweiche','Platinenentwurf und Stückliste',
+     sub('Prototyp für einen Kanal · '+N+' Platine'+(N>1?'n':'')+' insgesamt · Bestückungsansicht, keine Bohrschablone')+
+     art(x.board,109)+
+     table(['Pos.','Wert','Gesamt','Funktion und Anschluss'],x.parts.map(a=>[a.ref,a.value,N,a.description]),'r-tight r-left')+
+     fine('J1 bis J3 sind direkte Drahtanschlüsse. Je Platine vier Montagebohrungen mit Ø 3,2 mm. Spulen maximal 40 × 40 mm, Kondensatoren maximal 27 × 21 mm. Zugentlastung und Einbauhöhe prüfen.')+
+     fine('Bauteile fixieren.'+(p.order===2?' Die Wickelachsen von L1 und L2 rechtwinklig zueinander ausrichten.':'')+' Layout bei abweichenden Abmessungen anpassen und die Fertigungsdaten neu erzeugen.')+
+     tip(x.notes[2]+' Gerber und Bohrdaten vor der Bestellung gemeinsam im CAM-Viewer kontrollieren.'));
+ }
+ const logo='<svg viewBox="0 0 34 34"><rect width="34" height="34" rx="8" fill="#ffb057"/><circle cx="17" cy="6.4" r="2.7" fill="#172e40"/><circle cx="17" cy="20" r="3.1" fill="#172e40"/><circle cx="17" cy="20" r="8" fill="none" stroke="#172e40" stroke-width="4"/></svg>';
+ const num=i=>String(i).padStart(2,'0');
+ return css+pageList.map(({category,title,content},i)=>`<article class="lsc-sheet"><div class="r-meta"><div class="r-brand">${logo}CM LautsprecherCAD</div><div class="r-tag">${esc(category)} · ${num(i+1)} / ${num(pageList.length)}</div></div><h1>${esc(title)}</h1>${content}<div class="r-foot"><div class="r-trim">${esc(view)}</div><span style="white-space:nowrap">${esc(dimTitle)} · Entwurf</span></div></article>`).join('');
+};
+
+globalThis.paperReport=(p,r,x)=>baseReport(p,r,x)+(x&&Box.size(p)>2?'<article style="box-sizing:border-box;break-before:page;height:295mm;width:210mm;margin:0 auto;background:white;color:#1d3448;padding:14mm;font:10pt Arial"><h1>Verdrahtung · '+esc(p.title)+'</h1><p>'+Box.size(p)+' Chassis je Box. Schaltung je Kanal wiederholen. Last und zulässige Leistung vor dem Anschluss prüfen.</p><div style="width:100%;height:220mm">'+Wiring.files(p)['Verdrahtung.svg'].replace('<svg ','<svg style="width:100%;height:100%" ')+'</div></article>':'')+(p.accessories?.length?accessorySheets():'');

@@ -1,0 +1,185 @@
+{
+  "format": "CM-LautsprecherCAD-3",
+  "version": "0.2.1",
+  "project": {
+    "mode": "HiFi",
+    "auto": true,
+    "extra": [
+      {
+        "driver": {
+          "role": "Bass",
+          "brand": "MONACOR",
+          "model": "SPH-170",
+          "source": "https://www.monacor.de/produkte/sph-170/?r=pdf#page=2",
+          "kind": "Hersteller",
+          "publication": "MONACOR · Produktdaten",
+          "note": "",
+          "ohm": 8,
+          "fs": 38,
+          "qts": 0.44,
+          "vas": 37,
+          "sd": 137,
+          "xmax": 3,
+          "outer": 185,
+          "cut": 150,
+          "depth": 73
+        },
+        "qty": 2,
+        "wire": "Reihe"
+      },
+      {
+        "driver": {
+          "role": "Mittelton",
+          "brand": "MONACOR",
+          "model": "MSH-115HQ",
+          "source": "https://www.monacor.de/produkte/msh-115hq/?r=pdf",
+          "kind": "Hersteller",
+          "publication": "MONACOR · Produktdaten",
+          "note": "",
+          "ohm": 8,
+          "fs": 89,
+          "qts": 0.55,
+          "vas": 2.2,
+          "sd": 55,
+          "xmax": 3,
+          "outer": 116,
+          "cut": 97,
+          "depth": 59
+        },
+        "qty": 2,
+        "wire": "Reihe"
+      }
+    ],
+    "title": "Vier Wege · Doppelreihe",
+    "w": 690,
+    "h": 1500,
+    "d": 440,
+    "t": 21,
+    "material": "Birke Multiplex",
+    "type": "Bassreflex",
+    "boxes": 2,
+    "bass": {
+      "role": "Bass",
+      "brand": "MONACOR",
+      "model": "SPH-300KE",
+      "source": "https://www.monacor.de/produkte/sph-300ke/?r=pdf",
+      "kind": "Hersteller",
+      "publication": "MONACOR · Produktdaten",
+      "note": "",
+      "ohm": 8,
+      "fs": 22,
+      "qts": 0.33,
+      "vas": 250,
+      "sd": 496,
+      "xmax": 6.5,
+      "outer": 309,
+      "cut": 272,
+      "depth": 119
+    },
+    "tweet": {
+      "role": "Hochton",
+      "brand": "MONACOR",
+      "model": "DT-107",
+      "source": "https://www.monacor.de/produkte/components/lautsprechertechnik/hi-fi-hochtoener-/dt-107/?r=pdf#page=2",
+      "kind": "Hersteller",
+      "publication": "MONACOR · Produktdaten",
+      "note": "",
+      "ohm": 8,
+      "fs": 1200,
+      "qts": null,
+      "vas": null,
+      "sd": null,
+      "xmax": null,
+      "outer": 96.5,
+      "cut": 71,
+      "depth": 23
+    },
+    "count": 4,
+    "wire": "2 × 2",
+    "loss": 12,
+    "fb": 33,
+    "ql": 7,
+    "wall": 2,
+    "port": 140,
+    "fill": "Wandauflage",
+    "freq": 3000,
+    "order": 2,
+    "pos": null,
+    "target": 208.26,
+    "multi": {
+      "freqs": [
+        100,
+        600,
+        3000
+      ],
+      "heights": [
+        246,
+        160,
+        130
+      ],
+      "losses": [
+        2,
+        1,
+        0.5
+      ],
+      "gains": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "offsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "polarities": [
+        1,
+        -1,
+        1,
+        -1
+      ]
+    },
+    "tweetCount": 2,
+    "tweetWire": "Reihe",
+    "accessories": [
+      {
+        "label": "Anschlussterminal",
+        "shape": "rect",
+        "w": 74,
+        "h": 52,
+        "outerW": 94,
+        "outerH": 72,
+        "depth": 48,
+        "face": "back",
+        "x": 345,
+        "y": 1230
+      },
+      {
+        "label": "Griffschale",
+        "shape": "rect",
+        "w": 132,
+        "h": 82,
+        "outerW": 160,
+        "outerH": 110,
+        "depth": 55,
+        "x": 220,
+        "y": 845,
+        "face": "left"
+      },
+      {
+        "label": "Griffschale",
+        "shape": "rect",
+        "w": 132,
+        "h": 82,
+        "outerW": 160,
+        "outerH": 110,
+        "depth": 55,
+        "x": 220,
+        "y": 845,
+        "face": "right"
+      }
+    ]
+  }
+}
