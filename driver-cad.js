@@ -9,7 +9,7 @@ globalThis.Cad3=(()=>{
  const xml=s=>String(s).replace(/[\x00-\x1f\x7f]/g,' ').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
  const green='#149d93',blue='#337dc7',orange='#e0872c',purple='#9966c7',gold='#bb8b42',frame='#7192ab';
  function plan(p,r){
-  if(p.form)throw Error('Diese Einbauansicht gilt für Standardgehäuse.');
+  if(p.form)return PaCad.scene(p,r).items;
   const {w,h,d,t}=p;
   const faces={
    front:['Front',[0,0,0],X,Y,Z],
@@ -74,6 +74,8 @@ globalThis.Cad3=(()=>{
   const mid=(q1,q2)=>q1.map((v,i)=>(v+q2[i])/2);
   // Faces are translucent and depth sorted. Including both skins makes the
   // wall thickness and chamber clearances visible from behind, too.
+  const scene=p.form?PaCad.scene(p,r):null;
+  if(scene&&!scene.boards.length)return '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img"><text x="50%" y="50%" text-anchor="middle" fill="#728396">Gehäusemaße prüfen</text></svg>';
   function block(x,y,z,A,B,C,color,alpha,stroke,sw){
    const P=[[x,y,z],[x+A,y,z],[x+A,y+B,z],[x,y+B,z]];
    P.push(...P.map(q=>add(q,Z,C)));
@@ -82,12 +84,29 @@ globalThis.Cad3=(()=>{
     put(mid(q[0],q[2]),polygon(q,color,alpha,stroke,sw));
    }
   }
-  block(0,0,0,w,h,d,frame,.025,.66,1.05);
-  if(Math.min(w,h,d)>2*t){
-   block(t,t,t,w-2*t,h-2*t,d-2*t,frame,.013,.37,.8);
-   for(const q of r.partitions||[])block(t,q.y,t,w-2*t,t,d-2*t,gold,.17,.75,1.05);
+  if(scene){
+   for(const board of scene.boards){
+    if(board.shell&&view.hideShell)continue;
+    const P=board.points,color=board.shell?frame:gold;
+    const faces=[[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];
+    for(const ids of faces){
+     const q=ids.map(i=>P[i]);
+     const face=polygon(q,color,board.shell?.022:.127,board.shell?.42:.82,board.shell?.77:1.04);
+     put(mid(q[0],q[2]),'<g data-board="'+xml(board.name)+'"><title>'+xml(board.name)+'</title>'+face+'</g>');
+    }
+   }
+   if(scene.route.length&&view.route!==false){
+    const pts=scene.route;
+    put(pts[0],'<polyline data-route="true" points="'+points(pts)+'" fill="none" stroke="#1590ca" stroke-width="2.1" stroke-dasharray="6 4"><title>Mittlerer Schallweg</title></polyline>');
+   }
+  }else{
+   block(0,0,0,w,h,d,frame,.025,.66,1.05);
+   if(Math.min(w,h,d)>2*t){
+    block(t,t,t,w-2*t,h-2*t,d-2*t,frame,.013,.37,.8);
+    for(const q of r.partitions||[])block(t,q.y,t,w-2*t,t,d-2*t,gold,.17,.75,1.05);
+   }
   }
-  for(const item of plan(p,r)){
+  for(const item of scene?scene.items:plan(p,r)){
    const {u,v,n,center,W:A,H:B,D,A:outW,B:outH,circle,color,md,magnet,flange=0,bore}=item;
    const at=z=>add(center,n,z);
    const smooth=circle||item.channel&&item.entry.shape==='poly';
@@ -106,7 +125,7 @@ globalThis.Cad3=(()=>{
    const descriptor=item.driver||(item.fitting&&globalThis.ModelManager?.fitting(item.fitting));
    if(!view.skipMesh&&descriptor&&globalThis.CadMesh?.has?.(descriptor)){
     const mesh=globalThis.CadMesh.draw(descriptor,(x,y,z)=>{
-     const pt=item.driver?[x,y,z]:add(add(at(z),u,x),v,y);
+     const pt=item.driver&&!scene?[x,y,z]:add(add(at(z),u,x),v,y);
      return [...xy(pt),-depth(pt)];
     },item.entry||{x:0,y:0});
     if(typeof mesh==='string'&&mesh.trim()){
@@ -155,11 +174,33 @@ globalThis.Cad3=(()=>{
     }
     continue;
    }
+   if(item.sections){
+    // Rear mounting puts the whole chassis on the inside of V4.
+    cap(A,B,-t,color,.06);barrel(A,B,-t,A,B,0,color,.08);
+    cap(outW,outH,0,color,.21);
+    for(let i=1;i<item.sections.length;i++){
+     const [a,z]=item.sections[i-1],[b,zz]=item.sections[i];
+     const shade=zz===D?orange:color;
+     barrel(a,a,z,b,b,zz,shade,.22);
+     cap(b,b,zz,shade,zz===D?.25:.07);
+    }
+    continue;
+   }
+   if(item.horn){
+    cap(outW,outH,0,color,.18);cap(A,B,0,color,.07);
+    barrel(A,B,0,25.4,25.4,D,color,.22);
+    cap(25.4,25.4,D,color,.25);
+    continue;
+   }
    if(flange)barrel(outW,outH,-flange,outW,outH,0,color,.24);
    cap(outW,outH,-flange,color,.14,1.65);
    if(flange)cap(outW,outH,0,color,.09);
    if(!A||!B)continue;
    cap(A,B,0,color,.07);
+   if(item.back){
+    cap(A,B,-t,color,.055);barrel(A,B,-t,A,B,0,color,.09);
+    barrel(outW,outH,0,outW,outH,D,color,.025);
+   }
    // Reuse the fitting editor's face symbol at the outside surface.
    // From the inside only its measured envelope should be visible.
    if(item.fitting&&D>0&&depth(n)>.03&&typeof globalThis.fittingArt==='function'){
@@ -182,6 +223,13 @@ globalThis.Cad3=(()=>{
      barrel(magnet,magnet,D-md,magnet,magnet,D,orange,.22);
     }
     if(magnet)cap(magnet,magnet,D,orange,.26);
+    if(scene&&item.driver&&!item.compression&&!md&&D>t){
+     // Illustrative basket inside the dimensioned clearance cylinder.
+     barrel(A*.94,B*.94,0,A*.47,B*.47,D*.64,color,.16);
+     cap(A*.54,B*.54,D*.64,color,.1);
+     barrel(A*.54,B*.54,D*.64,A*.54,B*.54,D,color,.18);
+     cap(A*.54,B*.54,D,color,.24);
+    }
    }
    if(bore){cap(bore,bore,0,blue,.11);if(D)cap(bore,bore,D,blue,.07);}
   }
@@ -203,11 +251,17 @@ globalThis.Cad3=(()=>{
  function files(p,r){
   const items=plan(p,r),{w,h,d,t}=p;
   const rows=[['Nr.','Bauteil','Platte','Form','X lokal (mm)','Y lokal (mm)','X CAD (mm)','Y CAD (mm)','Z CAD (mm)','Außen B (mm)','Außen H (mm)','Ausschnitt B (mm)','Ausschnitt H (mm)','Einbautiefe ab Oberfläche (mm)','Flanschdicke (mm)','Magnet Ø (mm)','Magnettiefe (mm)','Rohr innen Ø (mm)','Profil']];
+  if(p.form)rows[0].push('Achse X','Achse Y','Achse Z');
   const holes=[],solids=[],aux=[];
   for(const [i,a] of items.entries()){
    const {W,H,D,A,B,circle,flange,magnet,md,bore,port}=a;
    const m=matrix(p,a),tr='  multmatrix('+JSON.stringify(m)+') ';
    rows.push([i+1,a.label,a.side,a.channel?.shapeLabel||(circle?'Kreis':'Rechteck'),a.x,a.y,...m.slice(0,3).map(row=>row[3]),A||null,B||null,W||null,H||null,D||null,flange||null,magnet||null,a.magnetDepth||null,bore||null,a.profile]);
+   if(p.form){
+    if(a.compression){rows.at(-1)[11]=null;rows.at(-1)[12]=null;}
+    rows.at(-1).push(...m.slice(0,3).map(row=>row[2]));
+    continue;
+   }
    if(a.channel){
     const section=(points,z,height)=>{
      const local=points.map(([x,y])=>[round(x-a.x),round(y-a.y)]);
@@ -245,6 +299,10 @@ globalThis.Cad3=(()=>{
    }else body.push('color("'+a.color+'",0.63) '+block(W,H,0,D));
    if(body.length)solids.push(tr+'{ // Nr. '+(i+1)+' · '+a.profile+'\n    '+body.join('\n    ')+'\n  }');
   }
+  // PA shapes carry their own exact cabinet SCAD file. Never substitute
+  // a generic box. The CSV and SVG use the assembled coordinate frame.
+  const positions='\uFEFF'+rows.map(row=>row.map(cell).join(';')).join('\r\n')+'\r\n';
+  if(p.form)return {'Einbaumasse.csv':positions};
   const lines=[
    '// CM LautsprecherCAD · Einbauten einer Box, Millimeter',
    '// Koordinaten wie Gehaeuse.scad. Ursprung links vorne unten, X rechts, Y hinten, Z oben.',
@@ -266,7 +324,7 @@ globalThis.Cad3=(()=>{
    '}','einbauten();','if ($preview && zeige_korpus) %color("#c4d2df",0.18) korpus();',
    'if ($preview && zeige_hilfen) %hilfskonturen();',''
   ];
-  return {'Einbauten.scad':lines.join('\n'),'Einbaumasse.csv':'\uFEFF'+rows.map(row=>row.map(cell).join(';')).join('\r\n')+'\r\n'};
+  return {'Einbauten.scad':lines.join('\n'),'Einbaumasse.csv':positions};
  }
  return {render,files};
 })();

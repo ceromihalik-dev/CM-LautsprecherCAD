@@ -51,7 +51,7 @@ with sync_playwright() as pw:
  xx=pos['x']+pos['width']/2;yy=pos['y']+pos['height']/2
  p.mouse.move(xx,yy);p.mouse.down();p.mouse.move(xx+9,yy,steps=6);p.mouse.up()
  assert p.evaluate('p.pos?.[0].x>145')
- click('center');click('type:Geschlossen');click('target');click('ideal');click('setDepth')
+ click('center');click('chooseForm');click('type:Geschlossen');click('target');click('ideal');click('setDepth')
  assert abs(p.evaluate('r.sim.qc')-0.707)<0.001
  click('weiche');screen('Weiche');p.select_option('[data-key=order]','1');assert st()[-1]==5
  click('lab')

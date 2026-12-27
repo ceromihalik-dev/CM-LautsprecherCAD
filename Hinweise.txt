@@ -1,4 +1,4 @@
-# CM LautsprecherCAD 0.2.5
+# CM LautsprecherCAD 0.2.6
 
 Deutschsprachige Planung von HiFi-, Kfz- und PA-Lautsprechern und Subwoofern. Die Anwendung läuft lokal und speichert das Projekt mit seinen Chassisdaten als `.cmls`.
 
@@ -8,21 +8,28 @@ Deutschsprachige Planung von HiFi-, Kfz- und PA-Lautsprechern und Subwoofern. Di
 
 ## Neuerungen
 
-* **Bauformen** bietet jetzt 21 Sonderformen mit Vorschauskizzen und Suche nach Bauart oder Chassis. „Mit Hauptchassis“ übernimmt den eigenen Tieftöner. Die übrigen Werte kommen aus der Vorlage.
+* **Gehäuse → Bauform** zeigt rechts die aktive Konstruktion. Alle 23 Gehäusearten stehen in einer durchsuchbaren Liste. Geschlossen und Bassreflex lassen sich im Standardprojekt wechseln. Manuell gesetzte Chassismitten bleiben erhalten. Die Größenautomatik darf bei Bedarf die Außenmaße ändern.
+* **Neu** öffnet die gemeinsame Galerie. Geschlossen und Bassreflex stehen oben. Zusammen mit 21 Sonderformen und sieben Projektvorlagen gibt es 30 Einträge. Suche nach Bauart, Chassis oder Referenz, etwa „Achenbach“. Über dem CAD-Fenster bleibt **Bauformen** als Schnellzugriff erhalten.
+* **Bestückung → Chassis wechseln** öffnet die Auswahl für den Haupttreiber. Bei einer PA-Kollision schlägt das Programm nach Möglichkeit passende Außenmaße vor. Übernehmen, mit bisherigen Maßen weiterarbeiten oder abbrechen. Ein übernommener Wechsel lässt sich mit Strg+Z zurücknehmen.
+* **CAD innen** zeigt alle elf PA-Gehäuse drehbar mit Innenbrettern, Chassis, Rohren und Zubehör. Außenwände und beim Falthorn auch der Schallweg sind einblendbar. Einbauraum und Montageachsen liegen im CAD-Paket.
+* **PA-Topteile** haben eine eigene Auswahl für CD-11Fe, CD-11Nd und CD10Nd am TD-194. Die Einbautiefe folgt dem gewählten Treiber.
+* **Handbuch und F1** enthalten eine Anleitung zum Chassiswechsel am 18-Zoll-Falthorn.
+
+Ohne ein zugeordnetes 3D-Modell zeigt die CAD-Ansicht vereinfachte Einbauhüllen. Prüfe nach einem Wechsel die tatsächliche Verdrängung, das Befestigungsbild, die Abstimmung und den Einbau am Prototyp. Die Vorschläge prüfen den verfügbaren Platz und lassen die eingetragene Verdrängung unverändert.
+
+## PA-Konstruktionen
+
 * **Drei Bodenport-Subwoofer** für 15 Zoll, wahlweise mit gerader oder geneigter Front sowie als Doppelbox. Die Simulation berücksichtigt den Rücksprung der Schallwand, die Kanalteilung und die Verdrängung.
 * **Gefaltetes 18-Zoll-Horn** mit RCF L18P300 nach den veröffentlichten Achenbach-Skizzen. Rückkammer, Hornweg und 16 Bretter mit Eckpunkten und Gehrungen sind im Entwurf enthalten.
 * **Vier PA-Bandpässe** für 1 × 12, 1 × 21, 2 × 18 und 2 × 21 Zoll. Die Rückkammern lassen sich durch den Wert 0 beim B-Innendurchmesser schließen.
 * **Drei trapezförmige PA-Topteile** für 10, 12 und 15 Zoll mit Beyma CD-11Fe am TD-194, zwei Reflexrohren, Weichenentwurf und Platine.
-* **Katalog und Fertigung** mit elf weiteren Herstellerprofilen, Kollisionsprüfung für Zubehör und STEP-Konturen, Montagezeichnungen, CSV-Tabellen, OpenSCAD und CM Nesting.
-* **F1 und PDF-Handbuch** mit vier neuen Kapiteln zu den PA-Entwürfen.
-
 Die PA-Vorlagen sind eigene, veränderbare Entwürfe. Der kostenpflichtige Jobst-Bauplan und seine DSP-Daten sind nicht enthalten. Beim Doppel-21-Zoll-Bandpass kommt der 21NLW9601 zum Einsatz. Die Simulationen sind Modellrechnungen. Gehrungen am Probestück kontrollieren und den Prototyp vor dem endgültigen Bau messen.
 
 [Beispielprojekte](examples) · [Bodenport](forms-floor.md) · [Gefaltetes Horn](forms-fold.md) · [PA-Bandpässe](forms-pabp.md) · [Trapez-Topteile](forms-top.md)
 
 ## Bedienung
 
-* **Hilfe und Handbuch** öffnet sich mit F1. Die Suche kombiniert Begriffe und markiert Treffer in 22 Kapiteln. Die PDF-Ausgabe enthält alle Kapitel und ein anklickbares Inhaltsverzeichnis.
+* **Hilfe und Handbuch** öffnet sich mit F1. Die Suche kombiniert Begriffe und markiert Treffer in 23 Kapiteln. Die PDF-Ausgabe enthält alle Kapitel und ein anklickbares Inhaltsverzeichnis.
 * **Windows-Dialoge** für Updates und Beenden folgen dem hellen oder dunklen Design. Speichern und schließen, Verwerfen oder Abbrechen sind direkt wählbar. Bei einem Speicherfehler bleibt der Entwurf offen.
 * **Über CM LautsprecherCAD** ist über das Herzsymbol erreichbar. Dort findest du C. Mihaliks Entwicklerprofil, das GitHub-Projekt und den PayPal-Spendenlink.
 * **CAD innen → STEP im Projekt prüfen** ermittelt Einbautiefe, Flansch, Durchbruch und Befestigungslöcher aus den lokal verfügbaren STEP-Modellen. Nach deiner Prüfung gelten die übernommenen Maße für die Kollisionsprüfung, die Baupläne und die Fertigungsdaten. Du kannst einzelne Bohrungen abwählen und den Vorbohrdurchmesser einstellen.
@@ -52,7 +59,7 @@ Das Grundmodell berechnet geschlossene und Bassreflexgehäuse mit Thiele/Small-P
 
 Eine Weiche versorgt zwei bis vier Frequenzwege mit bis zu zehn identischen Chassis pro Gruppe und insgesamt höchstens zwölf Chassis je Box. Die Vorlage **Neu → 10 Chassis** enthält vier Bässe in 2 × 2, zwei Grundtöner, zwei Mitteltöner und zwei Hochtöner. Die erste Zahl steht für parallele Stränge, die zweite für die Chassis in Reihe pro Strang. Die Weiche wird für die daraus berechneten Gruppenlasten ausgelegt. Bei Doppelschwingspulen zuerst die wirksame Impedanz je Treiber bestimmen. Die [Platinendaten](crossover.md) beschreiben einen Prototyp. Jedes Chassis hat ein eigenes Lötaugenpaar. Die Platine verschaltet die Gruppen. Prüfe insbesondere Spulenmaße, Widerstand und Belastbarkeit.
 
-Die 21 Sonderformen haben eine vorgegebene Anzahl und Anordnung der Treiber. [Bandpässe](forms-bp.md) besitzen relative Pegelkurven. [Vier Hornvarianten und Transmissionline](forms-line.md) zeigen den Volumenstrom am Mund. [Offene Schallwand und H-Dipol](forms-open.md) modellieren die Auslöschung. Der asymmetrische W-Dipol hat einen Geometrieplan ohne Pegelprognose. Als Orientierung für die Auswahl diente [Lautsprechershop](https://www.lautsprechershop.de/hifi/aka_geh.htm).
+Die 21 Sonderformen haben eine vorgegebene Anzahl und Anordnung der Treiber. Bei Wechseln zwischen verschiedenen Konstruktionen wird ein neuer Entwurf angelegt. Bei den vier geraden Hornprofilen kannst du die Kontur im laufenden Projekt wechseln. [Bandpässe](forms-bp.md) besitzen relative Pegelkurven. [Vier Hornvarianten und Transmissionline](forms-line.md) zeigen den Volumenstrom am Mund. [Offene Schallwand und H-Dipol](forms-open.md) modellieren die Auslöschung. Der asymmetrische W-Dipol hat einen Geometrieplan ohne Pegelprognose. Als Orientierung für die Auswahl diente [Lautsprechershop](https://www.lautsprechershop.de/hifi/aka_geh.htm).
 
 ## Einkauf und Fertigung
 
@@ -71,7 +78,7 @@ for file in test-*.cjs tests/update_test.cjs; do node "$file" || exit 1; done
 
 Die Browserprüfungen in `tests` verwenden Python Playwright mit Chromium. Optional lassen sich CHROME_BIN, CM_OUTPUT und CM_NESTING setzen. Für die zusätzliche Platinenprüfung dienen `node test-crossover.cjs --drc`, `node test-multi-filter.cjs --drc` und `node test-pcb-drivers.cjs --drc` mit KiCad CLI 10.
 
-Der [Buildablauf](.github/workflows/windows.yml) erstellt ein Windows-x64-Setup und prüft die Aktualisierung von 0.2.4 mit automatischem Neustart sowie Installation, Fensterstart und Deinstallation auf einem Windows-Runner. Bei einer Änderung von `release/version.txt` auf main veröffentlicht der Ablauf nach erfolgreichen Tests die stabile Version samt Prüfsummen. Ein manuell gestarteter Testlauf veröffentlicht nichts. Der Windows-Updater prüft Repository, Dateigröße und SHA-256 des GitHub-Artefakts. Die HTML-Datei hat keine Selbstaktualisierung.
+Der [Buildablauf](.github/workflows/windows.yml) erstellt ein Windows-x64-Setup und prüft die Aktualisierung von 0.2.5 mit automatischem Neustart sowie Installation, Fensterstart und Deinstallation auf einem Windows-Runner. Bei einer Änderung von `release/version.txt` auf main veröffentlicht der Ablauf nach erfolgreichen Tests die stabile Version samt Prüfsummen. Ein manuell gestarteter Testlauf veröffentlicht nichts. Der Windows-Updater prüft Repository, Dateigröße und SHA-256 des GitHub-Artefakts. Die HTML-Datei hat keine Selbstaktualisierung.
 
 ## Hilfe und Kontakt
 
@@ -88,13 +95,13 @@ F1 öffnet die Hilfe auch über einem laufenden Bearbeitungsdialog. Probiere etw
 
 # Chassiskatalog
 
-Version 0.2.5 enthält 1.315 Profile von 66 Marken. Neu sind RCF L18P300, beide Impedanzen des B&C 15SW100, vier 18Sound-Modelle und vier Beyma-Treiber. Die drei PA-Topteile verwenden zusätzlich das TD-194 als Hornvorsatz. Links zu den Maßblättern stehen in den Chassisdetails und den Kapiteln zu den Bauformen.
+Version 0.2.6 enthält 1.317 Profile von 66 Marken. Für die PA-Topteile sind neben dem CD-11Fe auch [Beyma CD-11Nd](https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-compression-driver-CD-11Nd.pdf) und [Beyma CD10Nd](https://www.beyma.com/speakers/Fichas_Tecnicas/CD10Nd.pdf) mit 8 Ω hinterlegt. Die drei PA-Topteile verwenden zusätzlich das TD-194 als Hornvorsatz. Links zu den Maßblättern stehen in den Chassisdetails und den Kapiteln zu den Bauformen.
 
-| Bestand | 0.2.0 | 0.2.5 | Zuwachs |
+| Bestand | 0.2.0 | 0.2.6 | Zuwachs |
 | --- | ---: | ---: | ---: |
-| Profile | 947 | 1.315 | 368 |
+| Profile | 947 | 1.317 | 370 |
 | Marken | 64 | 66 | 2 |
-| Verschiedene Kombinationen aus Marke und Modell | 915 | 1.282 | 367 |
+| Verschiedene Kombinationen aus Marke und Modell | 915 | 1.284 | 369 |
 | Mit Fs, Qts und Vas | 832 | 1.070 | 238 |
 | Davon als Hauptweg wählbar | 831 | 1.011 | 180 |
 | Mit Außenmaß, Ausschnitt und Tiefe | 828 | 1.192 | 364 |
@@ -106,7 +113,7 @@ Quellen zu einer Modellbezeichnung können sich bei der Impedanz oder Revision u
 
 Die linke Liste ist nach Marke sortiert, die Modelle innerhalb einer Marke in natürlicher Zahlenfolge. Das Suchfeld durchsucht Hersteller, Modell, Typ und Publikation. Bindestriche und Leerzeichen sind unerheblich. Aktive Filter werden kombiniert. Der runde Pfeil setzt die Suche zurück. Beim Ersetzen des Hochtöners werden nur Hochtöner angeboten.
 
-* 620 Herstellerprofile stammen aus Produktdaten, Katalogen und Datenblättern. Manche Originaldatenblätter liegen auf Archivseiten.
+* 622 Herstellerprofile stammen aus Produktdaten, Katalogen und Datenblättern. Manche Originaldatenblätter liegen auf Archivseiten.
 * 400 Testprofile umfassen 96 KLANG+TON-Datensätze, 40 ausdrücklich CAR & HIFI zugeordnete Profile, 259 weitere HiFiTest-Einträge aus dem Car-HiFi-Bereich und fünf private Einzelmessungen. Die Monatsangaben bei HiFiTest können das Datum der Online-Veröffentlichung bezeichnen. Es wurden öffentlich verfügbare Auszüge und Testseiten ausgewertet. Das ist kein vollständiges Heftarchiv.
 * 295 Archivprofile stammen aus Händlerkatalogen, Fremddatenbanken oder wiedergegebenen Messungen. Für den Bau die konkrete Variante prüfen.
 * Für den Hauptweg schließt die Auswahl Hochtöner aus. Die Filter prüfen die Anwesenheit der Daten, keine akustische Eignung oder Fertigungstoleranz.
@@ -160,6 +167,14 @@ Beim Hertz ML 1650.3 weicht die Gesamtgüte auf der Produktseite vom technischen
 
 
 # CAD innen
+
+## PA-Gehäuse kontrollieren
+
+Unter **Neu** nach „Achenbach“ suchen und das gefaltete Basshorn auswählen. **CAD innen** liegt neben **Schnittmodell**. In der seitlichen Ansicht die Außenwände ausblenden und den Schallweg einschalten. Die gestrichelte Linie gibt den mittleren Weg im Modell an. Sie ist keine Strömungssimulation.
+
+Auch Bodenport, PA-Bandpass und Trapez-Topteil zeigen die aus den Projektdaten berechneten Plattenlagen. Die Darstellung verwendet Hüllkörper, wenn keine Herstellergeometrie vorliegt. Das CAD-Paket enthält **Einbauraum.svg** und **Einbaumasse.csv** mit Lage und Achsen der Einbauten. Externe Modellnetze bleiben lokal. Das CAD-Modell dient zur Einbaukontrolle. Gehrungen und Durchbrüche anhand der Werkstattdaten fertigen.
+
+## Standardboxen
 
 Unter **Neu → 10 Chassis** findest du eine Vierwegebox mit zwei Griffschalen und einem Anschlussterminal. Öffne **CAD innen**. Ziehe mit der linken Maustaste, um alle Seiten zu betrachten. Das Mausrad zoomt. **Seite** zeigt den Abstand von Front und Rückwand. **Hinten** dreht zur Rückwand. **Iso** setzt die Ansicht zurück.
 
@@ -428,7 +443,7 @@ Die Vorlagen starten mit einem Paar aus 15 mm Birke Multiplex. Jede Box erhält 
 | [Beyma 12CMV2](https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-low-mid-frequency-12CMV2.pdf) | 385 × 660 × 327 | 274 | 64 × 85 | 5,3 l | 50,15 l | 53,8 Hz |
 | [Beyma 15CMV2](https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-low-mid-frequency-15CMV2.pdf) | 460 × 740 × 357 | 315 | 75 × 85 | 7 l | 75,17 l | 50,0 Hz |
 
-Der [Beyma CD-11Fe](https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-compression-driver-CD-11Fe.pdf) bleibt mit dem [TD-194](https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-horn-TD194.pdf) kombiniert. Pro Box werden ein Treiber und ein separates Horn benötigt. Der größere Abstrahlwinkel von 90° liegt horizontal. Die quadratische Öffnung im flachen Rohling misst 177 × 177 mm. Den Flansch mit 202 × 202 mm, Befestigungspunkte und Verrundungen am realen Horn kontrollieren. Für den Anschluss hinter der Kombination aus Horn und Treiber sind mindestens 35 mm Reserve eingeplant.
+Der [Beyma CD-11Fe](https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-compression-driver-CD-11Fe.pdf), der [CD-11Nd](https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-compression-driver-CD-11Nd.pdf) und der [CD10Nd](https://www.beyma.com/speakers/Fichas_Tecnicas/CD10Nd.pdf) stehen für das [TD-194](https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-horn-TD194.pdf) zur Auswahl. Die Kombinationen benötigen von der Schallwand aus 204 mm, 192 mm oder 211,4 mm. Die Vorlagen bleiben bei mindestens 1.500 Hz und 12 dB pro Oktave. Prüfe Verschraubung und Dichtung am Horn. Pro Box werden ein Treiber und ein separates Horn benötigt. Der größere Abstrahlwinkel von 90° liegt horizontal. Die quadratische Öffnung im flachen Rohling misst 177 × 177 mm. Den Flansch mit 202 × 202 mm, Befestigungspunkte und Verrundungen am realen Horn kontrollieren. Für den Anschluss hinter der Kombination aus Horn und Treiber sind mindestens 35 mm Reserve eingeplant.
 
 ## Vom Schnitt zur fertigen Box
 
@@ -911,6 +926,8 @@ Jede PA-Vorlage liefert eine bemaßte Ansicht in **Gehäuseschnitt.svg**. CM Nes
 
 Bei einer Doppelbox bezeichnet die Stückzahl im Projekt die Zahl der ganzen Gehäuse. Beim Topteil enthält die Vorlage zwei Gehäuse. Flache Platten, DXF und Mengen für das Paar sind im Nesting-Projekt bereits berücksichtigt. Der Ordner **Weiche** enthält die elektrischen Entwürfe. Die Stückliste schließt die Hochtonhörner separat ein.
 
+Ab Version 0.2.6 liegen auch bei allen elf PA-Entwürfen **Einbauraum.svg** und **Einbaumasse.csv** im CAD-Paket. Die CSV enthält zusätzlich die Achsen der Einbauten. Die SVG verwendet Hüllkörper, damit lokal importierte Herstellergeometrie auf dem Rechner verbleibt.
+
 
 # Zubehöröffnungen in CAD und Zuschnitt
 
@@ -954,6 +971,17 @@ Vor der Fertigung die Öffnungen am Originalteil prüfen und an Restmaterial tes
 
 
 # CM LautsprecherCAD
+
+## 0.2.6 · 27.12.2026
+
+* **Gehäuse → Bauform** zeigt rechts die aktive Konstruktion. Alle 23 Gehäusearten stehen in einer durchsuchbaren Liste. Geschlossen und Bassreflex lassen sich im Standardprojekt wechseln. Manuell gesetzte Chassismitten bleiben erhalten. Die Größenautomatik darf bei Bedarf die Außenmaße ändern.
+* **Neu** öffnet die gemeinsame Galerie. Geschlossen und Bassreflex stehen oben. Zusammen mit 21 Sonderformen und sieben Projektvorlagen gibt es 30 Einträge. Suche nach Bauart, Chassis oder Referenz, etwa „Achenbach“. Über dem CAD-Fenster bleibt **Bauformen** als Schnellzugriff erhalten.
+* **Bestückung → Chassis wechseln** öffnet die Auswahl für den Haupttreiber. Bei einer PA-Kollision schlägt das Programm nach Möglichkeit passende Außenmaße vor. Übernehmen, mit bisherigen Maßen weiterarbeiten oder abbrechen. Ein übernommener Wechsel lässt sich mit Strg+Z zurücknehmen.
+* **CAD innen** zeigt alle elf PA-Gehäuse drehbar mit Innenbrettern, Chassis, Rohren und Zubehör. Außenwände und beim Falthorn auch der Schallweg sind einblendbar. Einbauraum und Montageachsen liegen im CAD-Paket.
+* **PA-Topteile** haben eine eigene Auswahl für CD-11Fe, CD-11Nd und CD10Nd am TD-194. Die Einbautiefe folgt dem gewählten Treiber.
+* **Handbuch und F1** enthalten eine Anleitung zum Chassiswechsel am 18-Zoll-Falthorn.
+
+Ohne ein zugeordnetes 3D-Modell zeigt die CAD-Ansicht vereinfachte Einbauhüllen. Prüfe nach einem Wechsel die tatsächliche Verdrängung, das Befestigungsbild, die Abstimmung und den Einbau am Prototyp. Die Vorschläge prüfen den verfügbaren Platz und lassen die eingetragene Verdrängung unverändert.
 
 ## 0.2.5 · 27.12.2026
 

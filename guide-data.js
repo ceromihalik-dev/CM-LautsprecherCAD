@@ -4,7 +4,7 @@ globalThis.GuideData=[
   {
     title:'Dein erster Entwurf',group:'Grundlagen',
     keywords:'Start Beispiel Vorlage Neu Öffnen Speichern Projekt .cmls Stereo HiFi PA Kfz Subwoofer Rückgängig Strg',
-    html:`<p>Für den ersten Durchgang eignet sich die Kompaktbox mit zwei Wegen. An ihr kannst du eine Änderung vom Entwurf bis zum Zuschnitt verfolgen, ohne vorher Chassisdaten einzutragen.</p>
+    html:`<p>Unter <b>Neu</b> kannst du alle 23 Bauformen und sieben Projektvorlagen durchsuchen. Ganz oben stehen <b>Geschlossen</b> und <b>Bassreflex</b>. Als Einstieg mit zwei Wegen eignet sich die HiFi-Kompaktbox.</p>
     <ol>
       <li>Öffne <b>Neu</b> und wähle die Kompaktbox. Gib dem Projekt oben einen Namen, etwa „Regalbox Versuch 1“.</li>
       <li>Stelle den Einsatz und die Zahl der Boxen ein. Bei einem Stereopaar steht hier eine 2. Die Bestückung daneben gilt jeweils für eine Box.</li>
@@ -68,7 +68,7 @@ globalThis.GuideData=[
   {
     title:'Bandpass, Dipol, Transmissionline und Horn',group:'Gehäuse',
     keywords:'Bauformen Sonderformen Schnittmodell Bandpass 4 6 Ordnung H-Dipol W-Dipol offene Schallwand Transmissionline TML Horn Exponentialhorn konisch zweistufig Hornprofil Hals Mund Wangen',
-    html:`<p>Öffne <b>Bauformen</b>. Jede Sonderform bringt eine eigene Bestückung, einen Schnitt und eigene Konstruktionsmaße mit. Sichere deinen vorherigen Entwurf vor dem Wechsel.</p>
+    html:`<p>Rechts unter <b>Gehäuse → Bauform</b> findest du alle 23 Formen. Zwischen Geschlossen und Bassreflex kannst du im Entwurf wechseln. Beim Wechsel zu einer Sonderform wählst du die Bestückung. Speichere vorher deinen Entwurf.</p>
     <ul>
       <li><b>Bandpass</b> trägt den Tieftöner auf einem inneren Trennboden. Bei vierter Ordnung bleibt eine Kammer geschlossen. Bei sechster Ordnung führen zwei getrennte Reflexrohre nach außen. Plane den späteren Zugang zum Treiber.</li>
       <li><b>Offene Schallwand und H-Dipol</b> zeigen die Auslöschung zwischen Vorder- und Rückseite. Beim asymmetrischen W-Dipol erhältst du einen Geometrieplan ohne Pegelprognose.</li>
@@ -102,7 +102,7 @@ globalThis.GuideData=[
   {
     title:'3D-Modelle laden und ausrichten',group:'Einbau und CAD',
     keywords:'CAD innen STEP STP STL ZIP 3D Modellverwaltung Hersteller automatisch herunterladen Hüllkörper Modell ersetzen Vorderseite Überstand Ansicht Iso',
-    html:`<p>Unter <b>CAD innen</b> drehst du die Standardbox mit der linken Maustaste und zoomst mit dem Mausrad. <b>Seite</b> zeigt die verfügbare Tiefe, <b>Hinten</b> die Rückwand und <b>Iso</b> die Ausgangsansicht. Ohne 3D-Datei siehst du eine vereinfachte Hülle aus den bekannten Maßen.</p>
+    html:`<p>Unter <b>CAD innen</b> drehst du die Standardbox oder eines der elf PA-Gehäuse mit der linken Maustaste und zoomst mit dem Mausrad. <b>Seite</b> zeigt die verfügbare Tiefe, <b>Hinten</b> die Rückwand und <b>Iso</b> die Ausgangsansicht. Ohne 3D-Datei siehst du eine vereinfachte Hülle aus den bekannten Maßen.</p>
     <h3>Herstellermodelle</h3>
     <p>Die Windows-App lädt hinterlegte Modelle automatisch. In der <b>3D-Modellverwaltung</b> kannst du die Automatik abschalten, fehlende Modelle nachladen oder einen Artikel mit <b>Jetzt laden</b> vorziehen. Vergleiche bei ähnlich benannten Treibern auch die Impedanz.</p>
     <h3>Eigene Datei zuordnen</h3>
@@ -264,8 +264,8 @@ GuideData.push(
  },
  {
   title:'Trapez-Topteil mit Hochtonhorn',group:'PA-Topteile',
-  keywords:'Beyma 10CMV2 12CMV2 15CMV2 CD-11Fe TD-194 Gehrungen Rückbreite Reflexrohre',
-  html:`<p>Unter <b>Bauformen → PA-Topteile</b> wählst du einen 10-, 12- oder 15-Zoll-Tiefmitteltöner. Alle drei Vorlagen starten mit zwei Boxen. Pro Box sitzt ein Beyma CD-11Fe am Hochtonhorn TD-194.</p>
+  keywords:'Beyma 10CMV2 12CMV2 15CMV2 CD-11Fe CD10Nd CD-11Nd TD-194 Gehrungen Rückbreite Reflexrohre',
+  html:`<p>Unter <b>Bauformen → PA-Topteile</b> wählst du einen 10-, 12- oder 15-Zoll-Tiefmitteltöner. Alle drei Vorlagen starten mit zwei Boxen. Unter <b>Hochtonhorn TD-194</b> wählst du je Box einen Kompressionstreiber von Beyma. Zur Auswahl stehen CD-11Fe, CD-11Nd und CD10Nd.</p>
   <h3>Zuschnitt und Einbau</h3>
   <p>Die hintere Breite bestimmt die Neigung der Seiten. Deckel und Boden haben bereits die Trapezkontur. Die Wandplatten werden als Rohlinge ausgegeben. Schneide die senkrechten Kanten anschließend nach <b>Gehrungen.csv</b> schräg an. Bei der Front ist die Außenseite breiter, bei der Rückwand die Innenseite.</p>
   <p>Für das 202 × 202 mm große Horn ist ein Durchbruch von 177 × 177 mm vorgesehen. Prüfe den tatsächlichen Flansch vor dem Fräsen. Unter dem Tieftöner sitzen zwei gleiche Reflexrohre.</p>
@@ -273,3 +273,14 @@ GuideData.push(
   <p>Die Simulation zeigt den Bass. <b>Frequenzweiche</b> und <b>Platine</b> verwenden eine elektrische Trennung mit 12 dB pro Oktave ab 1.500 Hz. Starte bei 2.000 Hz. Prüfe den Pegelunterschied, die Phasenlage und den Impedanzverlauf mit beiden Chassis im Gehäuse, bevor du die Weiche fertigst.</p>`
  }
 );
+
+GuideData.push({
+ title:'PA-Chassis wechseln und Einbau prüfen',group:'Einbau und CAD',
+ keywords:'Bauform wechseln rechts 3D Falthorn CAD innen Geometrie passt Maße anpassen Treiber ersetzen 18NLW9601 RCF L18P300 Schallweg',
+ html:`<p>Öffne <b>Neu</b>, suche „Achenbach“ und wähle das gefaltete 18-Zoll-Basshorn. Die Vorlage enthält den RCF L18P300. Für eine Variante mit einem anderen Chassis gehe so vor.</p>
+ <ol><li>Klicke links unter <b>Bestückung</b> auf <b>Chassis wechseln</b>. Suche „18NLW9601“ und klicke in der Zeile von 18Sound auf <b>Ersetzen</b>.</li>
+ <li>Die Einbauhülle stößt an die Rückkammer. Vergleiche den Vorschlag mit dem vorhandenen Platz. <b>Mit passenden Maßen einsetzen</b> ändert Treiber und Gehäuse gemeinsam. Mit <b>Abbrechen</b> bleibt die bisherige Box erhalten.</li>
+ <li>Wechsle zu <b>CAD innen</b>. Drehe das Modell mit der Maus und zoome mit dem Mausrad. Schalte die Außenwände aus. Unter <b>Seite</b> siehst du die Lage des Magneten. Der blau gestrichelte Schallweg lässt sich einblenden.</li></ol>
+ <p>Der Vorschlag prüft die Geometrie. Die bisherige Verdrängung bleibt eingetragen. Passe sie an das neue Chassis an und überprüfe die Simulation. Mit <b>Strg+Z</b> nimmst du den Wechsel samt Maßänderung zurück.</p>
+ <p>Bei Paaren in einer Doppelbox ersetzt du beide Tieftöner gemeinsam. Beim Topteil hat der Kompressionstreiber eine eigene Auswahlliste unter dem TD-194.</p>`
+});

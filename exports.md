@@ -77,3 +77,5 @@ Jede PA-Vorlage liefert eine bemaßte Ansicht in **Gehäuseschnitt.svg**. CM Nes
 | PA-Topteil | Gehrungen.csv, Reflexrohre.csv | Außen- und Innenkanten, Versatz und Rohre |
 
 Bei einer Doppelbox bezeichnet die Stückzahl im Projekt die Zahl der ganzen Gehäuse. Beim Topteil enthält die Vorlage zwei Gehäuse. Flache Platten, DXF und Mengen für das Paar sind im Nesting-Projekt bereits berücksichtigt. Der Ordner **Weiche** enthält die elektrischen Entwürfe. Die Stückliste schließt die Hochtonhörner separat ein.
+
+Ab Version 0.2.6 liegen auch bei allen elf PA-Entwürfen **Einbauraum.svg** und **Einbaumasse.csv** im CAD-Paket. Die CSV enthält zusätzlich die Achsen der Einbauten. Die SVG verwendet Hüllkörper, damit lokal importierte Herstellergeometrie auf dem Rechner verbleibt.

@@ -17,11 +17,11 @@ with sync_playwright() as pw:
   click('updates');shot(n+'update','#modal');click('close')
   click('about');shot(n+'info','#modal')
   page.keyboard.press('F1')
-  assert page.locator('#guideNav button').count()==22
+  assert page.locator('#guideNav button').count()==23
   page.fill('#guideQ','STEP bohr');assert page.locator('#guideNav button').count()>0
   click('guide:9');assert page.locator('#guideView mark').count()>=2
   shot(n+'hilfe','#cmGuide')
-  for kw,i in [('Jobst',18),('Achenbach',19),('21NLW9601',20),('TD-194',21)]:
+  for kw,i in [('Jobst',18),('Achenbach',19),('21NLW9601',20),('TD-194',21),('18NLW9601',22)]:
    page.fill('#guideQ',kw)
    click('guide:'+str(i))
    assert page.locator('#guideView .guideFigure svg').count()
@@ -39,11 +39,11 @@ with sync_playwright() as pw:
  ev('window.print=()=>window.printCalled=true');click('manual')
  assert ev('window.printCalled')
  page.emulate_media(media='print')
- assert ev("document.querySelectorAll('.manualPage').length===24")
+ assert ev("document.querySelectorAll('.manualPage').length===25")
  print(ev("Array.from(document.querySelectorAll('.manualPage')).map(n=>Math.round(n.querySelector('.manualFoot').getBoundingClientRect().top-n.querySelector('.manualFoot').previousElementSibling.getBoundingClientRect().bottom))"))
  assert ev("Array.from(document.querySelectorAll('.manualPage')).every(n=>n.querySelector('.manualFoot').getBoundingClientRect().top>n.querySelector('.manualFoot').previousElementSibling.getBoundingClientRect().bottom)")
  ev('document.title="CM LautsprecherCAD "+VERSION+" | Benutzerhandbuch"')
  page.pdf(path=out/'Handbuch.pdf',print_background=True,prefer_css_page_size=True)
  assert not errors,errors[:5]
- print('PASS F1 · 22 Kapitel, Suche, Hervorhebung, Links, PDF, helle und dunkle Dialoge')
+ print('PASS F1 · 23 Kapitel, Suche, Hervorhebung, Links, PDF, helle und dunkle Dialoge')
  b.close()

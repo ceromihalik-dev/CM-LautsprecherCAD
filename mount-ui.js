@@ -23,11 +23,11 @@ function fitArt(item,plain=false,selected=false){
  '<path d="M-'+(m.outerW*.085)+' 0H'+(m.outerW*.085)+' M0 -'+(m.outerH*.085)+'V'+(m.outerH*.085)+'" stroke="'+ink+'" stroke-width="'+sw+'"/></g>';
 }
 function fitTarget(d){
- if(!d)return null;
+ if(!d||p.form&&p.tweet===d)return null;
  if(d.accessory)return (p.accessories||[]).includes(d.accessory)?d.accessory:null;
  return Box.groups(p).find(g=>g.driver===d)?.driver;
 }
-function fitDrivers(){return [...Box.groups(p).map(g=>g.driver),...(p.accessories||[]).map(ModelManager.fitting)];}
+function fitDrivers(){return [...Box.groups(p).filter(g=>!p.form||g.key!=='ht').map(g=>g.driver),...(p.accessories||[]).map(ModelManager.fitting)];}
 function fitAnalyze(m){
  if(!m||!/[.]ste?p$/i.test(m.name))return null;
  let cached=fitCache.get(m);

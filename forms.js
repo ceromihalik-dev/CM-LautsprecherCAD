@@ -6,13 +6,19 @@ globalThis.Forms=(()=>{
  const drivers={fold18:['L18P300',8],floor15:['15SW100',4],slant15:['15SW100',4],floor215:['15SW100',8],
   pa12:['12LW1400',8],pa21:['21LW1400',8],pa218:['18NLW9601',8],pa221:['21NLW9601',8],
   top10:['10CMV2',8],top12:['12CMV2',8],top15:['15CMV2',8]};
+ // Only 1-inch bolt-on combinations with known envelope and mounting data.
+ const topDrivers={'CD-11Fe':[110,59],'CD-11Nd':[100,47],'CD10Nd':[100,66.4]};
+ function hornDriver(d){
+  if(!d||d.role!=='Hochton'||d.brand!=='Beyma'||d.ohm!==8||d.mount||!Object.hasOwn(topDrivers,d.model))return false;
+  const [diam,length]=topDrivers[d.model];return d.outer===diam&&d.depth===length;
+ }
  function preset(id,stock){
   const [m,z]=drivers[id]||[];
   return stock.find(a=>a.kind==='Hersteller'&&a.model===m&&a.ohm===z);
  }
  function read(p,source){
   if(typeof source.id!=='string'||!Object.hasOwn(defs,source.id)||!p.bass||!!p.tweet!==!!defs[source.id].top||p.extra.length||p.multi||p.pos||p.count!==count(source.id))throw Error('Bestückung der Bauform ist ungültig.');
-  if(defs[source.id].top&&(!p.tweet||p.tweet.model!=='CD-11Fe'||p.tweet.brand!=='Beyma'||p.tweet.ohm!==8||p.tweet.mount||(p.tweetCount||1)!==1||p.order!==2||p.freq<1500))throw Error('Das PA-Topteil benötigt einen CD-11Fe und eine Weiche ab 1.500 Hz mit 12 dB/Okt.');
+  if(defs[source.id].top&&(!hornDriver(p.tweet)||(p.tweetCount||1)!==1||p.order!==2||p.freq<1500))throw Error('Das PA-Topteil benötigt einen passenden 1-Zoll-Horntreiber und eine Weiche ab 1.500 Hz mit 12 dB/Okt.');
   if(drivers[source.id]&&p.wire!=='Parallel')throw Error('Diese PA-Vorlage verwendet eine Parallelschaltung.');
   const result={id:source.id};
   for(const [k,[label,unit,min,max]] of Object.entries(defs[source.id].fields)){
@@ -57,5 +63,5 @@ globalThis.Forms=(()=>{
   const surface=panels.reduce((s,q)=>s+q.w*q.h*q.qty*p.boxes/1e6,0);
   return {...r,errors:[...new Set(errors)],panels,surface,entries:[],br:false,net:0,sim:null,low:p.bass.ohm/p.count};
  }
- return {defs,init,solve,read,hornProfile,preset,drivers};
+ return {defs,init,solve,read,hornProfile,preset,drivers,topDrivers,hornDriver};
 })();

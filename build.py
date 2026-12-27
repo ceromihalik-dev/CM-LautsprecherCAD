@@ -18,7 +18,7 @@ js+=const('infoLinks',links)
 js+=const('stepSource',adapt(ocjs.decode())+'\n'+read('step-worker.cjs'))
 js+=const('stepWasm',base64.b64encode(gzip.compress(wasm,mtime=0)).decode())
 js+=const('stepLegal',read('STEP.txt')+'\n'+read('OCCT_LGPL_EXCEPTION.txt')+'\n'+lgpl.decode()+'\n'+oclgpl.decode())
-js+='\n'.join(read(f+'.js') for f in ('icons','wiring','ports','machining','acoustic','accessories','fittings-art','fitting-snap','accessory-ui','layout','buy','cad-mesh','step-fit','model-import','model-manager','driver-cad','cad-ui','forms-bp','forms-line','forms-open','forms-fold','forms-floor','forms-pabp','forms-top','forms','pa-mount','forms-ui','chambers','assembly','library-ui','drawing','crossover','measured','multi-filter','multi','multi-ui','measure-ui','exports','report','packages','interface','guide-data','handbook','mount-ui','app'))
+js+='\n'.join(read(f+'.js') for f in ('icons','wiring','ports','machining','acoustic','accessories','fittings-art','fitting-snap','accessory-ui','layout','buy','cad-mesh','step-fit','model-import','model-manager','pa-cad','driver-cad','cad-ui','forms-bp','forms-line','forms-open','forms-fold','forms-floor','forms-pabp','forms-top','forms','pa-mount','forms-ui','form-picker','chambers','assembly','library-ui','drawing','crossover','measured','multi-filter','multi','multi-ui','measure-ui','exports','report','packages','interface','guide-data','handbook','mount-ui','app'))
 assert '</script' not in js.lower()
 fonts=''
 for family,file,weight in [('DM','DMSans_400Regular',400),('DM','DMSans_700Bold',700),('Mono','DMMono_400Regular',400)]:

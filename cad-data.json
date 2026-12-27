@@ -1110,5 +1110,19 @@
     "ohm": 8,
     "url": "https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-horn-TD194.pdf#page=1",
     "format": "Horn TD-194"
+  },
+  {
+    "brand": "Beyma",
+    "model": "CD-11Nd",
+    "ohm": 8,
+    "format": "Maßzeichnung",
+    "url": "https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-compression-driver-CD-11Nd.pdf#page=2"
+  },
+  {
+    "brand": "Beyma",
+    "model": "CD10Nd",
+    "ohm": 8,
+    "format": "Maßzeichnung",
+    "url": "https://www.beyma.com/speakers/Fichas_Tecnicas/CD10Nd.pdf#page=1"
   }
 ]

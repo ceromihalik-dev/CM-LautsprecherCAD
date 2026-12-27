@@ -8,13 +8,13 @@ globalThis.CadIndex=(()=>{
  return {get:d=>all(d)[0],all};
 })();
 let cadDrag=null,cadFrame=0,cadChosen=null;
-const insideView={angle:48,pitch:16,zoom:1};
+const insideView={angle:48,pitch:16,zoom:1,hideShell:false,route:true};
 function cadReset(){
- cadDrag=null;Object.assign(insideView,{angle:48,pitch:16,zoom:1});
+ cadDrag=null;Object.assign(insideView,{angle:48,pitch:16,zoom:1,hideShell:false,route:true});
 }
 function cabinetFiles(){
  const files=Plans.files(p,r.panels);
- if(!p.form){
+ if(!p.form||PaCad.supported(p)){
   Object.assign(files,Cad3.files(p,r));
   files['Einbauraum.svg']=Cad3.render(p,r,{angle:48,pitch:16,skipMesh:true},970,990).replace('width="100%" height="100%"','width="970" height="990"');
  }
@@ -31,24 +31,38 @@ function cadInfo(d){
  const m=CadMesh.get(d);
  if(m)return m.sha256?'STEP vom Hersteller':/[.]stl$/i.test(m.name)?'Lokales STL-Modell':'Lokales STEP-Modell';
  if(d.accessory)return 'Einbauraum laut Projekt';
+ if(Forms.hornDriver(d))return 'Kompressionstreiber · 1 Zoll';
  if(!d.cut||!d.depth)return 'Einbaumaße fehlen';
  if(!d.outer)return 'Einbauraum · Außen-Ø fehlt';
  if(a?.magnet)return a.magnetDepth?'Profil aus Zeichnung':'Hülle mit Magnetkontur';
  return 'Hüllkörper aus Maßen';
 }
 function cadPaint(){
- const host=$('cadViewport');if(!host||p.form||tab!=='inside')return;
+ const host=$('cadViewport');if(!host||tab!=='inside')return;
+ if(p.form&&!PaCad.supported(p))return;
+ if(p.form&&!r.panels?.length){
+  host.innerHTML=callout(esc(r.errors?.[0]||'Gehäusemaße prüfen.'),true);
+  if($('cadAngles'))$('cadAngles').textContent='';
+  return;
+ }
  host.innerHTML=Cad3.render(p,r,insideView,Math.max(160,host.clientWidth),Math.max(150,host.clientHeight));
  if($('cadAngles'))$('cadAngles').textContent=fmt((insideView.angle%360+360)%360,0)+'° / '+fmt(insideView.pitch,0)+'° · '+fmt(100*insideView.zoom,0)+' %';
 }
 function insidePage(){
  return '<div id="scene"><div class="band"><div class="mode">'+button('cadHome','box','Iso')+button('cadSide','','Seite')+button('cadBack','','Hinten')+'</div><div class="tools">'+ib('cadLess','minus','Verkleinern')+ib('cadMore','add','Vergrößern')+'</div></div>'+
  '<div id="cadViewport"></div><div class="scene-foot"><span>'+icon('mouse')+'Ziehen zum Drehen · Mausrad zum Zoomen</span><span id="cadAngles"></span></div></div>'+
- '<div class="cadLegend">'+[['#18aea1','Chassis'],['#e0872c','Magnet'],['#337dc7','Rohr'],['#9966c7','Zubehör'],['#bb8b42','Trennboden']].map(([c,label])=>'<span><b style="color:'+c+'">●</b> '+label+'</span>').join('')+'</div>';
+ '<div class="cadLegend">'+[['#18aea1','Chassis'],['#e0872c','Magnet'],['#337dc7','Rohr'],['#9966c7','Zubehör'],['#bb8b42',p.form?'Innenbretter':'Trennboden'],...(r.fold?[['#1590ca','Schallweg']]:[])].map(([c,label])=>'<span><b style="color:'+c+'">●</b> '+label+'</span>').join('')+'</div>';
+}
+function paCabinetControls(){
+ if(!p.form)return '';
+ const toggle=(id,on,text)=>'<div class="adapt"><label><input id="'+id+'" type="checkbox" '+(on?'checked':'')+'> '+text+'</label></div>';
+ return '<div class="row">'+button('cadFront',null,'Vorne','normal full')+button('cadTop',null,'Oben','normal full')+'</div>'+
+  toggle('cadShell',!insideView.hideShell,'Außenwände anzeigen')+(r.fold?toggle('cadRoute',insideView.route,'Schallweg anzeigen'):'')+
+  (r.top?note('TD-194 · Ausschnitt 177 × 177 mm. Der Kompressionstreiber sitzt 145 mm hinter der Schallwand.'):r.fold?note('V4 trägt das Chassis auf der Kammerseite. Unter „Seite“ siehst du die Lage zur Faltung.'):r.paLayout?note('Die Membranen zeigen zur Kammer A. „Oben“ zeigt die Lage zwischen den Rohren.'):'');
 }
 function insideSettings(){
- return '<section>'+topRow('CAD innen')+note('Transparente Ansicht für die Montage. Außenringe, Öffnungen und Tiefen folgen den Eingabemaßen. Korbübergänge sind vereinfacht.')+
- (isMW()?Wiring.ways(p):Box.groups(p)).map(g=>'<div class="mwrow">'+button('cadGroup:'+g.key,'box',g.qty+' × '+g.driver.model,'link')+note(cadInfo(g.driver)+' · Loch '+num(g.driver.cut,2,' mm')+' · Tiefe '+num(g.driver.depth,2,' mm'))+'</div>').join('')+
+ return '<section>'+topRow('CAD innen')+paCabinetControls()+note('Transparente Ansicht für die Montage. Außenringe, Öffnungen und Tiefen folgen den Eingabemaßen. Korbübergänge sind vereinfacht.')+
+ (isMW()?Wiring.ways(p):Box.groups(p)).map(g=>'<div class="mwrow">'+button('cadGroup:'+g.key,'box',g.qty+' × '+g.driver.model,'link')+note(cadInfo(g.driver)+(r.top&&g.key==='ht'?' · am Hochtonhorn':' · Loch '+num(g.driver.cut,2,' mm'))+' · Tiefe '+num(g.driver.depth,2,' mm'))+'</div>').join('')+
  (p.accessories||[]).map((a,i)=>button('cadPart:'+i,'box',a.label,'link full')).join('')+
  button('fitAll','ruler','STEP im Projekt prüfen','normal full btns')+button('cadManage','download','3D-Modellverwaltung','normal full btns')+'<div class="note" id="modelCount">'+esc(ModelManager.progress())+'</div>'+
  note('Ein Bauteil öffnet die STEP- und STL-Zuordnung. Übernommene STEP-Konturen und Bohrungen gelten im Projekt für Kollisionen und Zuschnitt.')+
@@ -59,13 +73,14 @@ function cadDialog(d){
  const m=CadMesh.get(d),sources=CadIndex.all(d),profile=sources[0];
  const size=d.outer||d.cut||Math.max(...(m?.size||[100]));
  const a={w:size*1.3,h:size*1.3,d:Math.max(d.depth||size*.45,30)*1.25,t:0,bass:d,count:1,extra:[]};
- const q={entries:[{x:a.w/2,y:a.h/2,d:d.cut,depth:d.depth,outer:d.outer,kind:'lf',label:d.model}]};
+ const horn=Forms.hornDriver(d);
+ const q={entries:[{x:a.w/2,y:a.h/2,d:horn?d.outer:d.cut,depth:d.depth,outer:d.outer,kind:'lf',label:d.model}]};
  const auto=ModelManager.spec(d);
  if(d.accessory){a.bass=null;a.accessories=[{...d.accessory,face:'front',x:a.w/2,y:a.h/2}];q.entries=[];}
  const art=Cad3.render(a,q,{angle:60,pitch:20,zoom:.95},390,232);
  show(d.brand+' '+d.model+' · CAD und 3D','<div class="cadDetails"><div><div class="cadPic">'+art+'</div>'+fitSummary(d,m)+'<h3>'+esc(cadInfo(d))+'</h3>'+
  (d.accessory?summary([['Außen B × H',fmt(d.accessory.outerW,2)+' × '+fmt(d.accessory.outerH,2)+' mm'],['Tiefe',num(d.depth,2,' mm')]]):summary([['Außen-Ø',num(d.outer,2,' mm')],['Ausschnitt',num(d.cut,2,' mm')],['Einbautiefe',num(d.depth,2,' mm')],['Magnet-Ø',num(profile?.magnet,2,' mm')],['Magnetdicke',num(profile?.magnetDepth,2,' mm')],['Flansch',num(profile?.flange,2,' mm')]]))+
- (d.accessory?note('Zuordnung für dieses Zubehörprofil. Maße und Befestigungslöcher separat prüfen.'):!cadReady(d)?callout('Maße vor dem Zuschnitt am Original ergänzen.'):note('Die Hülle dient zur Platzkontrolle. Anbauteile, Schrauben und die Form des Korbs können abweichen.'))+'</div><div><h3>Unterlagen</h3>'+
+ (d.accessory?note('Zuordnung für dieses Zubehörprofil. Maße und Befestigungslöcher separat prüfen.'):horn?note('Der Treiber sitzt hinter dem Horn. Beim PA-Topteil bestimmt das TD-194 die Öffnung in der Front mit 177 × 177 mm.'):!cadReady(d)?callout('Maße vor dem Zuschnitt am Original ergänzen.'):note('Die Hülle dient zur Platzkontrolle. Anbauteile, Schrauben und die Form des Korbs können abweichen.'))+'</div><div><h3>Unterlagen</h3>'+
  (sources.length?sources.map((a,i)=>button('cadOpen:'+i,'external',a.format+' · '+new URL(a.url).hostname.replace(/^www[.]/,''),'normal buyOpen')).join(''):note('Keine weitere CAD-Datei für diese Modellvariante hinterlegt.'))+
  (stock.some(c=>c.source===d.source)?button('cadDoc','external','Chassisquelle','link btns'):'')+
  (d.brand==='Purifi'&&d.model==='PTT1.3T04-HAG-01'?callout('WG104 · 93 / 81 mm. Durchbruch und Einfräsung nach Zeichnung prüfen. Nur die Durchgangsöffnung wird exportiert.',true):'')+
@@ -101,7 +116,12 @@ async function cadAction(op,key){
   if(appApi)await appApi.source(url);else window.open(url,'_blank','noopener,noreferrer');
   return;
  }
- if(op==='cadHome')cadReset();
+ if(op==='cadHome'){
+  cadReset();
+  if($('cadShell'))$('cadShell').checked=true;
+  if($('cadRoute'))$('cadRoute').checked=true;
+ }
+ if(op==='cadFront'||op==='cadTop')Object.assign(insideView,{angle:0,pitch:op==='cadFront'?0:90,zoom:1});
  if(op==='cadSide'||op==='cadBack')Object.assign(insideView,{angle:op==='cadSide'?90:180,pitch:0,zoom:1});
  if(op==='cadLess'||op==='cadMore')insideView.zoom=Math.max(.35,Math.min(4,insideView.zoom*(op==='cadLess'?.85:1.18)));
  cadPaint();
@@ -109,6 +129,10 @@ async function cadAction(op,key){
 document.addEventListener('change',async e=>{
  const el=e.target,d=cadChosen;
  try{
+  if(el.id==='cadShell'||el.id==='cadRoute'){
+   if(el.id==='cadShell')insideView.hideShell=!el.checked;else insideView.route=el.checked;
+   return cadPaint();
+  }
   if(el.id==='modelAuto')return ModelManager.toggle(el.checked);
   if(el.id==='cadFile'&&el.files.length){
    const f=el.files[0];el.value='';

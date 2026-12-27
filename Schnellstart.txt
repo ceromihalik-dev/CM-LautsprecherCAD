@@ -1,13 +1,20 @@
-CM LautsprecherCAD 0.2.5
+CM LautsprecherCAD 0.2.6
 
 F1 öffnet die durchsuchbare Hilfe. Handbuch als PDF gibt alle Kapitel aus.
 Das Herzsymbol führt zum Entwicklerprofil, zu GitHub und zu PayPal.
 
-Unter Bauformen nach Jobst, Achenbach, Bandpass oder TD-194 suchen.
-Die Vorlagen lassen sich mit einem eigenen Hauptchassis starten.
-Bei den Topteilen bleibt das Hochtonmodul fest. Die Gehrungen nach dem
-Nesting am Rohling anzeichnen und an einem Probestück prüfen.
-Im Handbuch stehen die PA-Beispiele auf den Seiten 21 bis 24.
+Rechts unter Gehäuse → Bauform stehen alle 23 Gehäusearten.
+Die Galerie über Neu enthält zusätzlich sieben Projektvorlagen.
+Zum Beispiel nach Achenbach, Jobst, Bandpass oder TD-194 suchen.
+Zwischen Geschlossen und Bassreflex wechselst du im bestehenden Projekt.
+Sichere deinen Entwurf vor dem Wechsel zu einer anderen Konstruktion.
+
+Bei PA links unter Bestückung auf Chassis wechseln klicken.
+Der Vorschlag für die Außenmaße prüft den Platz. Prüfe anschließend
+Verdrängung und Abstimmung. Bei den Topteilen gibt es für den
+Hochtontreiber ein eigenes Auswahlfeld am Horn TD-194.
+Unter CAD innen lässt sich der Schallweg des Falthorns einblenden.
+Die PA-Kapitel stehen auf den Handbuchseiten 21 bis 25.
 
 Öffne unter Neu eine Vorlage oder lade eine .cmls-Datei.
 Ändere die Bestückung über Chassis und die Stückzahl über + und −.

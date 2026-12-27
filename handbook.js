@@ -21,14 +21,18 @@ const guideTips=[
  'Drucke die Platine probeweise mit 100 % aus und stelle die echten Bauteile darauf. Prüfe Anschlussabstände und Bauhöhen.',
  'Am ersten Brett Außenmaß, Bohrdurchmesser und Abstand der Lochmitten nachmessen. So fällt ein falscher Maßstab sofort auf.',
  'Montiere Chassis und Zubehör probeweise in Restholz derselben Stärke. Das spart Nacharbeit an der fertigen Schallwand.',
- 'Abbrechen lässt den Entwurf geöffnet. Bei „Speichern und schließen“ bleibt er auch dann geöffnet, wenn du den Dateidialog abbrichst.'
-,
+ 'Abbrechen lässt den Entwurf geöffnet. Bei „Speichern und schließen“ bleibt er auch dann geöffnet, wenn du den Dateidialog abbrichst.',
  'Miss an der fertigen Box die Impedanz. Das Minimum zwischen den beiden Bassspitzen gibt dir einen Anhaltspunkt für die Abstimmung.',
  'Markiere beide Seiten jedes Rohlings. Probiere den Einbau des Treibers und den Weg zum späteren Ausbau vor dem Verleimen aus.',
  'Beide Membranen sollen die mittlere Kammer gleichzeitig verdichten. Prüfe die Bewegungsrichtung jedes Treibers einzeln.',
- 'Drucke die Schallwandschablone in Originalgröße. Prüfe am Horn die Bohrungen, die Eckenradien und den Platz für den Flansch.'
+ 'Drucke die Schallwandschablone in Originalgröße. Prüfe am Horn die Bohrungen, die Eckenradien und den Platz für den Flansch.',
+ 'Die Ansicht verwendet Einbauhüllen, wenn kein 3D-Modell zugeordnet ist. Prüfe Flansch und Tiefe vor dem Fräsen am Originalteil.'
 ];
 function guideArt(i){
+ if(i===22){
+  const q=shapePreset('fold18');
+  return '<div class="guideFigure">'+Cad3.render(q,Box.solve(q),{angle:52,pitch:14,route:true,skipMesh:true},670,410)+'</div>';
+ }
  if(i>=18){
   const rep=Box.solve(shapePreset(['slant15','fold18','pa218','top12'][i-18]));
   return '<div class="guideFigure">'+rep.svg+'</div>';

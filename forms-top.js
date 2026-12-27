@@ -26,12 +26,12 @@ globalThis.TopForms=(()=>{
   const {rearW:R,hornY:hy,airD:D,tubeL:L,wall,loss,ql}=f;
   const errors=[],tips=[
    'Das TD-194 sitzt waagerecht mit 90° horizontaler Abstrahlung. Der quadratische Durchbruch ist 177 × 177 mm groß. Befestigungsbild und Eckenradius am Horn prüfen.',
-   'Der Hochtontreiber benötigt laut Beyma mindestens 1.500 Hz und 12 dB/Okt. Die elektrische Weiche liefert Startwerte. Pegelabgleich, Impedanz und akustische Flanken an der fertigen Box messen.',
+   'Diese Vorlage trennt den Hochton ab 1.500 Hz mit 12 dB/Okt. Die elektrische Weiche liefert Startwerte. Pegelabgleich, Impedanz und akustische Flanken an der fertigen Box messen.',
    'Das Modell schätzt ausschließlich den Bass. Rohrabstände, Verluste und stehende Wellen können die reale Abstimmung verändern.'
   ];
   const bad=()=>({errors,tips,steps:[],panels:[],stats:[],scad:'',svg:'',curve:null});
   if(!(b?.outer&&b.cut&&b.depth))errors.push('Für das Topteil werden Durchbruch, Korbmaß und Tiefe des Tieftöners benötigt.');
-  if(!(tw?.brand==='Beyma'&&tw.model==='CD-11Fe'&&tw.ohm===8&&tw.role==='Hochton'&&!tw.mount))errors.push('Das Hochtonmodul ist auf Beyma CD-11Fe mit TD-194 ausgelegt.');
+  if(!Forms.hornDriver(tw))errors.push('Passenden Beyma-Treiber für das TD-194 wählen.');
   if(p.freq<1500||p.order!==2)errors.push('Mindestens 1.500 Hz und eine Weiche zweiter Ordnung einstellen.');
   if(R>w||R<=2*t+10)errors.push('Hintere Breite muss zwischen zwei Wandstärken plus 10 mm und der Frontbreite liegen.');
   if(h<=2*t||d<=2*t||w<=2*t)errors.push('Gehäuse vergrößern.');
@@ -42,7 +42,7 @@ globalThis.TopForms=(()=>{
   const pv=2*Math.PI*(od/2)**2*Math.max(0,L-t)/1e6,net=gross-pv-loss;
   const fb=net>0?343/(2*Math.PI)*Math.sqrt(2*Math.PI*(D/2e3)**2/(net*.001*(L+.732*D)*.001)):0;
   const mid=front/2,px=Math.max(od/2+10,front*.175),py=H-od/2-13;
-  const ly=(hy+101+py-od/2)/2,depth=145+59;
+  const ly=(hy+101+py-od/2)/2,depth=145+tw.depth;
   if(angle>22||rear<70)errors.push('Schräge zu groß. Die Seiten dürfen höchstens 22° geneigt sein und die lichte Rückwand muss mindestens 70 mm breit sein.');
   if(net<=0)errors.push('Einbauten oder Rohrvolumen größer als das Innenvolumen.');
   if(L<t||L+D>d-t||L<wall*2)errors.push('Rohr muss die Schallwand überbrücken und hinten mindestens einen Innendurchmesser frei haben.');
@@ -77,7 +77,7 @@ globalThis.TopForms=(()=>{
    'Alle vier Wandplatten an den senkrechten Kanten um '+fmt(angle,3)+'° aus dem rechten Winkel schneiden. Bei der Schallwand ist die Außenseite breiter, bei der Rückwand die Innenseite.',
    'Bei den Seitenteilen beginnt die Innenkante '+fmt(shift,3)+' mm weiter hinten als die Außenkante. Die Seiten sind spiegelbildlich. Beide Enden je Seite parallel schneiden.',
    'Ausschnitte vor dem Verleimen erstellen. Beide Rohre bündig ab Schallwandvorderseite einsetzen. Länge '+fmt(L)+' mm, Innen-Ø '+fmt(D)+' mm. Horn und Chassis trocken einpassen.',
-   'Korpus luftdicht verleimen. Weiche und Kabel befestigen. CD-11Fe an das TD-194 montieren. Polung, Last und akustische Trennung vor dem Betrieb prüfen.'
+   'Korpus luftdicht verleimen. Weiche und Kabel befestigen. '+tw.model+' an das TD-194 montieren. Polung, Last und akustische Trennung vor dem Betrieb prüfen.'
   ];
   const ports=holes.slice(2).map(a=>({...a,d:D,outer:od,L}));
   const frontFace=[[k,0],[w-k,0],[w-k-shift,t],[k+shift,t]];

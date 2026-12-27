@@ -1,5 +1,13 @@
 # CAD innen
 
+## PA-Gehäuse kontrollieren
+
+Unter **Neu** nach „Achenbach“ suchen und das gefaltete Basshorn auswählen. **CAD innen** liegt neben **Schnittmodell**. In der seitlichen Ansicht die Außenwände ausblenden und den Schallweg einschalten. Die gestrichelte Linie gibt den mittleren Weg im Modell an. Sie ist keine Strömungssimulation.
+
+Auch Bodenport, PA-Bandpass und Trapez-Topteil zeigen die aus den Projektdaten berechneten Plattenlagen. Die Darstellung verwendet Hüllkörper, wenn keine Herstellergeometrie vorliegt. Das CAD-Paket enthält **Einbauraum.svg** und **Einbaumasse.csv** mit Lage und Achsen der Einbauten. Externe Modellnetze bleiben lokal. Das CAD-Modell dient zur Einbaukontrolle. Gehrungen und Durchbrüche anhand der Werkstattdaten fertigen.
+
+## Standardboxen
+
 Unter **Neu → 10 Chassis** findest du eine Vierwegebox mit zwei Griffschalen und einem Anschlussterminal. Öffne **CAD innen**. Ziehe mit der linken Maustaste, um alle Seiten zu betrachten. Das Mausrad zoomt. **Seite** zeigt den Abstand von Front und Rückwand. **Hinten** dreht zur Rückwand. **Iso** setzt die Ansicht zurück.
 
 Türkis steht für Chassis und ihren Einbauraum, Orange für bemaßte Magnetkonturen, Blau für das Reflexrohr, Violett für Zubehör und Ocker für die Trennböden. Koordinaten und Abmessungen stammen aus dem Projekt. Diesen Innenraum gibt es für die Standardboxen mit und ohne Mehrwegekammern. Die zehn Sonderbauformen haben eigene Schnitte.

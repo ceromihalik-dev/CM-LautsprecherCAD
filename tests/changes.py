@@ -68,7 +68,7 @@ with sync_playwright() as pw:
   assert json.loads(z.read('Gehaeuse/Projekt.cmnest'))['files'][0]['text'].count('CIRCLE')==5
   z.extract('Gehaeuse/Projekt.cmnest',out/'Mixed')
  click('remove:e0');assert p.evaluate('!!x')
- click('remove:lf');click('remove:ht');click('type:Geschlossen')
+ click('remove:lf');click('remove:ht');click('chooseForm');click('type:Geschlossen')
  assert state()[4]==0 and state()[-1]
  for k in ['model','front','weiche','pcb','sim','plans','model']:click(k)
  check();save('save','Leer.cmls')

@@ -45,7 +45,7 @@ function show(title,html,wide=false){
  if(!modal.open)modal.showModal();modal.scrollTop=0;
 }
 function setProject(v,d=false){
- cadReset();faceId='back';partSel=-1;partDrag=null;clearLab();measuredSet=null;p=structuredClone(v);dirty=d;tab='model';historyStack=[];redoStack=[];refSim=null;view=viewDefault();modal.close();render();
+ cadReset();faceId='back';partSel=-1;partDrag=null;clearLab();measuredSet=null;p=structuredClone(v);dirty=d;tab='model';historyStack=[];redoStack=[];refSim=null;view=viewDefault();modal.close();backup=null;render(true);
 }
 function changed(mut){
  const prev=structuredClone(p);mut();
@@ -64,7 +64,7 @@ function head(){
  refresh('nav',button('new','new','Neu')+button('open','folder','Öffnen')+button('save','save','Speichern','','Projekt speichern · Strg+S')+
  '<span class="sep"></span>'+button('updates','rotate',autoState?.phase==='download'?autoState.progress+' %':'Updates')+
  ib('theme',document.documentElement.classList.contains('light')?'moon':'sun','Design wechseln')+ib('help','help','Hilfe und Handbuch · F1')+ib('about','heart','Entwickler und Spenden')+button('export','download','Exportieren','export'));
- refresh('ribbon',(p.form?[['model','box','Schnittmodell'],['sim','wave','Simulation'],...(p.tweet?[['weiche','cross','Frequenzweiche'],['pcb','chip','Platine']]:[]),['plans','layers','Bauplan']]:[['model','box','3D-Modell'],['inside','box','CAD innen'],['front','ruler','Schallwand'],['sim','wave','Simulation'],['weiche','cross','Frequenzweiche'],['pcb','chip','Platine'],['plans','layers','Bauplan']]).map(([key,i,t])=>button(key,i,t,tab===key?'on':'')).join('')+
+ refresh('ribbon',(p.form?[['model','box','Schnittmodell'],...(Forms.drivers[p.form.id]?[['inside','box','CAD innen']]:[]),['sim','wave','Simulation'],...(p.tweet?[['weiche','cross','Frequenzweiche'],['pcb','chip','Platine']]:[]),['plans','layers','Bauplan']]:[['model','box','3D-Modell'],['inside','box','CAD innen'],['front','ruler','Schallwand'],['sim','wave','Simulation'],['weiche','cross','Frequenzweiche'],['pcb','chip','Platine'],['plans','layers','Bauplan']]).map(([key,i,t])=>button(key,i,t,tab===key?'on':'')).join('')+
  '<span class="sep"></span>'+button('accessory','layers','Zubehör',tab==='accessory'?'on':'')+button('shapes','layers','Bauformen')+button('catalog','library','Chassis')+button('nest','nest','CM Nesting')+
  '<div class="spacer"></div>'+button('undo','undo','','icon','Rückgängig · Strg+Z',!historyStack.length)+button('redo','undo','','icon flip','Wiederholen · Strg+Y',!redoStack.length));
 }
@@ -84,11 +84,12 @@ function portSettings(){
   ['Länge inkl. Front',r.L>=p.t?num(r.L,1,' mm'):'prüfen']])+
  (custom?note('Gerader Einsatz, außen bündig. Die Länge ist ein Näherungswert. Abstimmung nach dem Einbau messen.'):'')+'</section>';
 }
-function right(){
+function right(){return formControl()+rightSettings();}
+function rightSettings(){
  if(tab==='inside')return insideSettings();
  if(tab==='accessory')return partSettings();
  if(p.form)return shapeRight();
- const common='<section>'+topRow('Gehäuse',button('target','target','Zielvolumen','link'))+'<div class="mode">'+['Geschlossen','Bassreflex'].map(t=>button('type:'+t,null,t,p.type===t?'on':'')).join('')+'</div>'+
+ const common='<section class="baseDimensions">'+
  '<div class="adapt"><label><input type="checkbox" id="autoSize" '+(p.auto?'checked':'')+'> Größe automatisch anpassen</label>'+ib('sizeInfo','help','Größenautomatik erklären')+'</div>'+
  '<div style="margin-top:12px">'+fields(fld('w','Breite','mm'),fld('h','Höhe','mm'),fld('d','Tiefe','mm'))+'</div>'+
  '<div class="row btns"><div style="flex:1.8">'+sel('material','Material',['Birke Multiplex','MDF','Sperrholz','Spanplatte'])+'</div><div style="flex:1">'+fld('t','Stärke','mm')+'</div></div>'+
@@ -303,10 +304,6 @@ function targetDialog(){
  };
  $('targetVol').oninput();
 }
-function newDialog(){
- show('Neues Projekt',button('shapes','layers','Bauformen · PA, Basshorn, Bandpass, Dipol und mehr','normal full')+note('Wähle einen bearbeitbaren Startentwurf. Die Vorlagen dienen zur Planung und sind nicht akustisch eingemessen.')+
- [...Box.modes,'3 Wege','4 Wege','10 Chassis'].map((k,i)=>{const a=i===6?tenPreset():i>=4?multiPreset(i-1):preset(k);return rowItem('preset:'+i,'speaker',k+' · '+a.title,a.bass.brand+' '+a.bass.model+' · '+a.type+' · '+a.w+' × '+a.h+' × '+a.d+' mm');}).join(''));
-}
 function replaceProject(v){
  if(!dirty){setProject(v);return;}
  backup=v;show('Entwurf ersetzen?',note('Die Änderungen am aktuellen Projekt sind noch nicht gespeichert.')+'<div class="row btns">'+button('close',null,'Abbrechen','normal')+button('discard',null,'Verwerfen','normal danger')+button('saveFirst','save','Erst speichern','primary')+'</div>');
@@ -330,8 +327,11 @@ async function act(a){
  switch(op){
   case 'close':modal.close();break;
   case 'title':$('title').select();break;
-  case 'new':newDialog();break;
-  case 'preset':replaceProject(+key===6?tenPreset():+key>=4?multiPreset(+key-1):preset(Box.modes[Number(key)]));break;
+  case 'new':shapeDialog(true);break;
+  case 'chooseForm':toggleFormList();break;
+  case 'chooseCabinet':if(modal.open)modal.close();listedForm(key);break;
+  case 'start':case 'reuseBase':replaceProject(cabinetPreset(key,op==='reuseBase'));break;
+  case 'preset':replaceProject(starter(+key));break;
   case 'mwEnable':{const q=enableMulti();changed(()=>{p=q;});switchTab('sim');break;}
   case 'mwFit':changed(()=>{delete p.sizing;Chambers.fit(p,Box.baseSolve,r.net>0?r.net:p.target);});break;
   case 'mwOff':changed(()=>{delete p.multi;delete p.sizing;p.pos=null;});break;
@@ -343,7 +343,14 @@ async function act(a){
   case 'mwCSV':await saveData(cleanName()+(x.labRows?'-Messung':'-Modell')+'.csv',multiCSV(x.labRows||x.multiRows));break;
   case 'open':$('projectFile').click();break;
   case 'discard':setProject(backup);break;
-  case 'saveFirst':if(await saveProject())setProject(backup);break;
+  case 'saveFirst':{
+   const next=backup,btn=modal.querySelector('[data-do=saveFirst]');
+   if(!btn||btn.disabled||!next)return;
+   btn.disabled=true;
+   try{if(await saveProject()&&!dirty&&modal.open&&btn.isConnected&&next===backup)setProject(next);}
+   finally{btn.disabled=false;}
+   break;
+  }
   case 'undo':if(historyStack.length){redoStack.push(p);p=historyStack.pop();dirty=true;render();}break;
   case 'redo':if(redoStack.length){historyStack.push(p);p=redoStack.pop();dirty=true;render();}break;
   case 'theme':{const light=document.documentElement.classList.toggle('light');head();try{localStorage.setItem('cmls.theme',light?'light':'dark');}catch{}break;}
@@ -354,7 +361,8 @@ async function act(a){
   case 'measCSV':await labExport();break;
   case 'catalog':case 'addChassis':pick(p.form?'lf':null);break;
   case 'shapes':shapeDialog();break;
-  case 'shape':case 'reuseShape':replaceProject(shapePreset(key,op==='reuseShape'));break;
+  case 'shape':replaceProject(shapePreset(key));break;
+  case 'reuseShape':checkPAFit(shapePreset(key,true),replaceProject,true);break;
   case 'shapeCSV':await saveData(cleanName()+'-Modell.csv',shapeValues());break;
   case 'pickTw':pick(null,false,'Hochton');break;
   case 'swap':pick(key);break;
@@ -377,13 +385,14 @@ async function act(a){
   case 'copyDriver':custom(staged);break;
   case 'deleteDriver':storeOwn(own.filter((_,i)=>i!==+key));pick();footer();break;
   case 'addDriver':{
+   if(p.form&&slot!=='lf')throw Error('Für diese Bauform das Hauptchassis auswählen.');
    const obj={};for(const k of ['brand','model','source','role',...Object.keys(Box.attributes)])obj[k]=$('custom-'+k).value;
-   const d=Box.driver({...obj,kind:'Eigene',publication:'Eigene Eingabe'});Assembly.edit(p,slot?'replace':'add',slot,d);storeOwn([d,...own]);useDriver(d);break;
+   const d=Box.driver({...obj,kind:'Eigene',publication:'Eigene Eingabe'});useDriver(d,true);break;
   }
   case 'exportCSV':await saveData('CM-LautsprecherCAD-Chassis.csv',catalogCSV(all()));break;
   case 'exportDB':await saveData('CM-LautsprecherCAD-Chassis.json',JSON.stringify(all().sort(sortDrivers),null,2));break;
   case 'importDB':$('catalogFile').click();break;
-  case 'type':if(p.type!==key)changed(()=>{p.type=key;p.pos=null;delete p.sizing;const a=structuredClone(p);if(p.auto)Assembly.fit(a,p);});break;
+  case 'type':switchBase(key==='Geschlossen'?'sealed':'reflex');break;
   case 'split':tab='model';view.front=false;view.explode=!view.explode;view.zoom=1;render();break;
   case 'dims':view.dims=!view.dims;render();break;
   case 'fit':view={...viewDefault(),front:view.front,explode:view.explode};render();break;
@@ -439,7 +448,7 @@ document.addEventListener('change',e=>{
     el.value=p[k];notify('Zulässiger Bereich '+a+' bis '+b+(['count','boxes'].includes(k)?' in ganzen Zahlen.':'.'));return;
   }
  }
- if(p.form&&p.tweet&&k==='freq'&&v<1500){el.value=p.freq;notify('CD-11Fe ab 1.500 Hz mit mindestens 12 dB/Okt. einsetzen.');return;}
+ if(p.form&&p.tweet&&k==='freq'&&v<1500){el.value=p.freq;notify('Dieses Topteil ab 1.500 Hz mit mindestens 12 dB/Okt. einsetzen.');return;}
  if(k==='count'){try{manageGroup('count','lf',v);}catch(e){el.value=p.count;notify(e.message);}return;}
  if(k==='portShape'||Object.hasOwn(Ports.bounds,k)){
   try{changed(()=>k==='portShape'?Ports.setShape(p,v):Ports.setSize(p,k,v));}

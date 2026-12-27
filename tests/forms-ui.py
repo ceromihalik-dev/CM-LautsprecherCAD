@@ -22,7 +22,7 @@ with sync_playwright() as pw:
  p.fill('#shapeSearch','keinSuchtreffer')
  assert p.locator('#noShape').is_visible()
  p.fill('#shapeSearch','')
- assert p.locator('.shapeTile:visible').count()==21
+ assert p.locator('.shapeTile:visible').count()==30
  p.screenshot(path=out/'Bauformen.png')
  click('close')
  for k in ['bp4','bp6','tl','horn','hornexp','horncone','horn2','open','dipole','wdipole','floor15','floor215','slant15','fold18','pa12','pa21','pa218','pa221','top10','top12','top15']:

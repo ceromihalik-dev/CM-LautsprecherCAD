@@ -1,10 +1,10 @@
-# CM LautsprecherCAD 0.2.5 · Prüfung vom 27.12.2026
+# CM LautsprecherCAD 0.2.6 · Prüfung vom 27.12.2026
 
 Die automatisierten Tests prüfen Rechenwege und Dateiformate. Die Beispiele sind ungemessene Entwürfe. Der jeweilige Windows-Lauf und die Veröffentlichung sind im [Buildprotokoll](https://github.com/ceromihalik-dev/CM-LautsprecherCAD/actions) getrennt ausgewiesen.
 
 | Bereich | Lokale Prüfung |
 | --- | --- |
-| Chassis | 1.315 Profile, 66 Marken. CSV-Rückimport und Unterscheidung von Datenblatt, Test, Archiv und eigener Eingabe. |
+| Chassis | 1.317 Profile, 66 Marken. CSV-Rückimport und Unterscheidung von Datenblatt, Test, Archiv und eigener Eingabe. |
 | Gehäuse | 6.066 Läufe mit 1.011 geeigneten Bassprofilen. 48.528 Vergleiche von Pegel und Gruppenlaufzeit. Größenautomatik, Grenzen, leere Projekte, Altdaten, gemischte Bestückung. |
 | Weichen | Zwei-, Drei- und Vierwegeschaltungen beider Ordnungen. 640 Zweigpegel für zwei Wege, 1.694 Filterpegel und 96 unabhängige komplexe Netzlösungen für drei und vier Wege. KiCad-DRC der sechs Layoutvarianten ohne gemeldete Regelverstöße oder offene Netze. |
 | Simulation | 23.072 Mehrwegepunkte, Polung, Last, Laufweg, Messdaten, Phasenverlauf, ungültige Messreihen und Sitzungswechsel. |
@@ -19,6 +19,14 @@ Die automatisierten Tests prüfen Rechenwege und Dateiformate. Die Beispiele sin
 | CAD innen | 32 Blickwinkel, sechs Montageflächen, Profile und Hüllkörper. Binäre und ASCII-STL, sechs Achsrichtungen, fehlerhafte Netze, Zuordnung und erneutes Laden im Browser, Entfernen und Abgrenzung zum CAD-Export geprüft. |
 | JBL GT² | Die drei verfügbaren Originaldatenblätter, alternative Schreibweisen, Bassberechnung, Eingabeprüfung und Schutz des Zuschnitts bei fehlendem Außenmaß. |
 | Desktop | Electron unter Linux mit Vorladeskript, freigegebenen und gesperrten URLs, Projekt-, Nesting-, ZIP- und PDF-Ausgabe. Lokale Updateprüfungen mit nachgebildeten GitHub-Antworten, Abbruch, falschem Hash, Datenverlustschutz und Neustartauftrag. |
+
+## Neue Prüfungen in 0.2.6
+
+* **Auswahl** mit 23 Formen rechts und 30 Einträgen unter Neu. Alle 21 Sonderformen über die rechte Seitenleiste ausgewählt und wieder zu Bassreflex gewechselt. Tastatur, Mausklick außerhalb, Abbruch, Übernahme des Hauptchassis, Projekt-Download vor Wechsel, Rückgängig und Wiederholen geprüft.
+* **Chassiswechsel** von RCF L18P300 auf 18Sound 18NLW9601. Unter Beibehaltung der bisherigen Verdrängung ergibt der Vorschlag 536 × 1.223 × 1.056 mm und 8,13 mm Abstand hinter dem Magneten im Hüllmodell. Die unbearbeitete Vorlage, der bewusste Konflikt, die angepasste Variante, Speichern, Öffnen und Export sind getrennt geprüft.
+* **CAD innen** mit elf PA-Konstruktionen, 87 Brettern, 66 Projektionen, 17 Modelltransformationen und 56 Zubehörpositionen. Die reale STEP-Geometrie der Neutrik NL4MPXX wurde in der Hornrückwand geprüft. Die CAD-Archive enthalten SVG und Achsentabelle.
+* **Hochton** mit allen drei Kompressionstreibern in den drei Topteilen. Einbautiefe, Schallwandöffnung, Materialliste, Verdrahtung, Rücklesen und Export geprüft.
+* **Hilfe** mit 23 Kapiteln, Suchbegriffen und 25 A4-Seiten. Das letzte Kapitel zeigt den Beispielwechsel und die Innenansicht des Falthorns.
 
 ## Neue Prüfungen in 0.2.5
 

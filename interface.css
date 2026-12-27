@@ -93,3 +93,36 @@
 .guideFigure{background:#fff;margin:14px 0;border-radius:8px;overflow:hidden}
 .guideFigure svg{display:block;width:100%;height:auto;max-height:300px}
 @media print{.manualPage .guideFigure svg{width:100%;height:68mm;max-height:68mm}}
+/* A compact selector shared by the model, simulation, assembly and CAD pages. */
+.formControl{padding-bottom:14px}
+.formControl:has(+.baseDimensions){border:0;padding-bottom:0}
+.baseDimensions{padding-top:2px}
+.formCurrent,.formFamily button{width:100%;text-align:left;justify-content:flex-start;white-space:normal;line-height:1.28}
+.formCurrent{border:1px solid var(--line2);padding:8px 10px;gap:10px;background:var(--field);color:var(--title);min-height:54px}
+.formCurrent>span,.formFamily button>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.formCurrent small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-bottom:2px}
+.formCurrent b{font-size:14px}
+.formCurrent>svg:first-child,.formFamily button>svg:first-child,.chosenForm>svg{color:var(--accent);width:32px;height:32px;flex-shrink:0;stroke-width:3}
+.formCurrent[aria-expanded=true],.formCurrent:hover:not(:disabled){border-color:var(--accent)}
+.formCurrent[aria-expanded=true] .ic{transform:rotate(180deg)}
+#formOptions{border-radius:8px;background:var(--panel);margin-top:7px;border:1px solid var(--line2);box-shadow:0 6px 14px #0001;padding:8px}
+.formFinder{display:flex;align-items:center;position:relative;min-width:0;flex:1}
+.formFinder .ic{position:absolute;left:11px;color:var(--muted);pointer-events:none}
+.formFinder input[type=search]{padding:0 9px 0 34px;margin:0;min-width:0}
+#formList{max-height:clamp(170px,42vh,490px);overscroll-behavior:contain;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;padding:4px 3px 6px;margin:5px -2px 6px;border-bottom:1px solid var(--line)}
+.formFamily h3{margin:8px 4px 4px;color:var(--muted);font-size:11px;letter-spacing:.25px}
+.formFamily:not(:first-child){border-top:1px solid var(--line);margin-top:6px}
+.formFamily button{font-size:12px;gap:7px;padding:5px 6px;font-weight:400;min-height:36px;margin-bottom:2px}
+.formFamily button[aria-current]{background:var(--active);font-weight:700;color:var(--accent)}
+.formFamily button>svg:first-child{width:22px;height:22px;stroke-width:3}
+.chosenForm{display:flex;gap:16px;align-items:center;margin-bottom:15px}
+.chosenForm>svg{width:58px;height:58px}
+.chosenForm h3{margin:0}
+.chosenDriver{margin:0 0 8px;overflow-wrap:anywhere}
+.driverSwap{color:var(--accent);margin-bottom:10px}
+.formBrowser .shapeTabs button{padding:0 9px;font-size:12px;min-height:30px}
+.formBrowser .shapeTile{scroll-margin-top:200px}
+.formBrowser .shapeTile b,.formBrowser .shapeTile em{overflow-wrap:anywhere}
+#shapeMatches{color:var(--muted);font-size:12px;padding:0 4px}
+@media(max-width:950px){#formList{max-height:185px}}
+@media(max-width:710px){#formList{max-height:45vh}.formBrowser .shapeTile{scroll-margin-top:68px}.formBrowser .shapeTabs button{padding:0 7px}}
