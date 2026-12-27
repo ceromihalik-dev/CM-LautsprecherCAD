@@ -48,7 +48,7 @@ function pack(){
  const entries={...buyFiles(), 'Chassis.csv':inventory(),'Entwurf.cmls':projectDoc(),'Bauanleitung.html':reportHTML()};
  if(p.form&&r.curve){entries['Simulation.csv']=shapeValues();entries['Kurven.txt']=r.curveLabel;}
  if(r.sim){entries['Simulation.csv']=curveCSV();entries['Kurven.txt']=series('bass').map((l,i)=>'Variante '+(i+1)+' · '+l.name).join('\r\n');}
- for(const [k,v] of Object.entries(Plans.files(p,r.panels)))entries['Gehaeuse/'+k]=v;
+ for(const [k,v] of Object.entries(cabinetFiles()))entries['Gehaeuse/'+k]=v;
  if(p.multi&&x){
   entries['Kammern.csv']=multiChamberCSV();
   if(x.multiRows)entries['Mehrwege-Simulation.csv']=multiCSV(x.multiRows);
@@ -84,7 +84,7 @@ async function output(kind){
  if(kind==='save')return saveProject();
  let payload,ext;
  if(kind==='zip'){payload=pack();ext='-Werkstatt.zip';}
- if(kind==='cad'){payload=zipFiles(Plans.files(p,r.panels));ext='-CAD.zip';}
+ if(kind==='cad'){payload=zipFiles(cabinetFiles());ext='-CAD.zip';}
  if(kind==='nest'){payload=Plans.files(p,r.panels)['Projekt.cmnest'];ext='.cmnest';}
  if(kind==='crossZip'&&x){payload=zipFiles({...x.files,...Wiring.files(p),...buyFiles(true)});ext='-Weiche.zip';}
  if(kind==='curveCSV'&&r.sim){payload=curveCSV();ext='-Simulation.csv';}

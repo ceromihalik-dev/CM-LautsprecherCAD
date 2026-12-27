@@ -39,6 +39,8 @@ jobs:
           node test-accessories.cjs
           node test-accessory-cad.cjs
           node test-wiring.cjs
+          node test-driver-cad.cjs
+          node test-cad-mesh.cjs
           node test-stack.cjs
           node test-buy.cjs
           node test-crossover.cjs
@@ -71,7 +73,7 @@ jobs:
         with:
           name: CM-LautsprecherCAD-Setup
           path: current
-      - name: Per-user setup, window and uninstall
+      - name: Update 0.2.1, restart, clean install and uninstall
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -80,6 +82,27 @@ jobs:
           if (Test-Path -LiteralPath $dir) { throw 'Fresh runner required' }
           $setup = Get-ChildItem current -Filter '*.exe' | Select-Object -First 1
           if ((Get-FileHash $setup.FullName).Hash -ne ((Get-Content current/SHA256SUMS.txt) -split ' ')[0]) { throw 'Hash mismatch' }
+          $old = Join-Path $env:RUNNER_TEMP 'CM-LautsprecherCAD-0.2.1-Setup-x64.exe'
+          Invoke-WebRequest -Uri 'https://github.com/ceromihalik-dev/CM-LautsprecherCAD/releases/download/v0.2.1/CM-LautsprecherCAD-0.2.1-Setup-x64.exe' -OutFile $old -MaximumRetryCount 3
+          if ((Get-FileHash $old -Algorithm SHA256).Hash -ne '2efe363d958c0e98a40096ab2f8bdf7f3c3ebc3522e29258d4e81836d8418285') { throw 'Baseline hash mismatch' }
+          $exe = Join-Path $dir 'CM-LautsprecherCAD.exe'
+          $prev = Start-Process -FilePath $old -ArgumentList '/S' -Wait -PassThru
+          if ($prev.ExitCode -or (Get-Item $exe).VersionInfo.FileVersion -ne '0.2.1.0') { throw 'Baseline installation failed' }
+          $update = Start-Process -FilePath $setup.FullName -ArgumentList '/UPDATE' -PassThru
+          if (!$update.WaitForExit(90000) -or $update.ExitCode) { throw 'In-place update failed' }
+          if ((Get-Item $exe).VersionInfo.FileVersion -ne $setup.VersionInfo.FileVersion) { throw 'In-place version mismatch' }
+          $appWindow = $null
+          for ($i=0; $i -lt 45 -and !$appWindow; $i++) {
+            Start-Sleep -Seconds 1
+            $appWindow = Get-Process -Name 'CM-LautsprecherCAD' -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 -and $_.Path -eq $exe } | Select-Object -First 1
+          }
+          if (!$appWindow) { throw 'Update did not reopen application' }
+          $null = $appWindow.CloseMainWindow()
+          if (!$appWindow.WaitForExit(30000)) { throw 'Restarted app did not exit' }
+          Write-Host "PASS 0.2.1 upgrade and automatic restart to $($setup.VersionInfo.FileVersion)"
+          $clean = Start-Process -FilePath (Join-Path $dir 'Deinstallieren.exe') -ArgumentList '/S' -Wait -PassThru
+          for ($i=0; $i -lt 30 -and (Test-Path $exe); $i++) { Start-Sleep -Seconds 1 }
+          if ($clean.ExitCode -or (Test-Path $exe)) { throw 'Cleanup after update failed' }
           $s = Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait -PassThru
           if ($s.ExitCode) { throw 'Setup failed' }
           $exe = Join-Path $dir 'CM-LautsprecherCAD.exe'

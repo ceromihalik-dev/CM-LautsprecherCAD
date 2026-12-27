@@ -155,7 +155,7 @@ globalThis.Box=(()=>{
   }
   const entries=[];
   function add(x,k,label){
-   if(!(x.cut&&x.outer&&x.depth))errors.push(label+' benötigt Außen-Ø, Ausschnitt und Einbautiefe. In der Bibliothek ergänzen.');
+   if(!(x.cut&&x.outer&&x.depth))errors.push(label+' benötigt '+[!x.outer&&'Außen-Ø',!x.cut&&'Ausschnitt',!x.depth&&'Einbautiefe'].filter(Boolean).join(', ')+'. Über Daten → Als Kopie ändern ergänzen.');
    if(x.depth>id)errors.push(label+' ist tiefer als der freie Innenraum.');
    entries.push({kind:k,label,d:x.cut||0,outer:x.outer||x.cut||40,depth:x.depth||0});
   }

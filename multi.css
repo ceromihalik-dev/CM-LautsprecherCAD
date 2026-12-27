@@ -41,3 +41,11 @@
 .stackRow{display:flex;align-items:center;gap:5px;margin:6px 0}
 .stackRow span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
 .stackRow button{flex:none;padding:3px 9px;font-size:16px}
+#cadViewport{flex:1;min-height:180px;overflow:hidden;touch-action:none;user-select:none;cursor:grab}
+#cadViewport:active{cursor:grabbing}
+#cadViewport svg{display:block;width:100%;height:100%}
+.cadLegend{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;padding:13px 10px 15px;border-top:1px solid var(--line);font-size:12px}
+.cadDetails{display:grid;grid-template-columns:1fr 1fr;gap:28px}.cadPic{height:232px;background:var(--panel);margin:0 0 16px}
+.cadDetails .summary{margin-top:12px}.cadDetails .note{overflow-wrap:anywhere}
+@media (max-width:730px){.cadDetails{grid-template-columns:1fr}}
+@media (max-width:1170px){#ribbon button{padding-inline:6px;gap:4px}#ribbon{gap:2px}}

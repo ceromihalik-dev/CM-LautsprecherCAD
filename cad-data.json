@@ -1,0 +1,1029 @@
+[
+  {
+    "brand": "MONACOR",
+    "model": "SPH-170",
+    "ohm": 8,
+    "url": "https://asset.conrad.com/media10/add/160267/c1/-/de/001332678DS01/datenblatt-1332678-monacor-sph-170-73-zoll-185-cm-tiefmitteltoener-50-w-8.pdf#page=5",
+    "format": "Maßzeichnung",
+    "magnet": 100,
+    "flange": 7,
+    "outer": 185
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SPH-220HQ",
+    "ohm": 8,
+    "url": "https://www.tekniklosningar.se/images/prod1000/G101580Z.jpg",
+    "format": "Maßzeichnung",
+    "magnet": 100,
+    "flange": 6,
+    "outer": 222
+  },
+  {
+    "brand": "MONACOR",
+    "model": "MSH-115HQ",
+    "ohm": 8,
+    "url": "https://willys-hifi.com/products/monacor-msh-115hq-midrange",
+    "format": "Maßzeichnung",
+    "magnet": 72,
+    "flange": 5,
+    "outer": 116
+  },
+  {
+    "brand": "MONACOR",
+    "model": "DT-107",
+    "ohm": 8,
+    "url": "https://www.monacor.cz/product/dt-107",
+    "format": "Maßzeichnung",
+    "magnet": 60,
+    "flange": 3,
+    "outer": 96.5
+  },
+  {
+    "brand": "MONACOR",
+    "model": "SPH-300KE",
+    "ohm": 8,
+    "url": "https://hifibau.de/media/62/3e/bb/1727552837/mo102390-1.png?ts=1727552837",
+    "format": "Maßzeichnung",
+    "magnet": 145,
+    "flange": 11,
+    "outer": 309
+  },
+  {
+    "brand": "Audison",
+    "model": "APS 8 R",
+    "ohm": 4,
+    "url": "https://static.audison.com/media/2022/10/AUDISON_Prima_APS8R_Tech_Sheet.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 120,
+    "magnetDepth": 28,
+    "outer": 222
+  },
+  {
+    "brand": "Hertz",
+    "model": "CS 300 S4",
+    "ohm": 4,
+    "url": "https://static.hertz-audio.com/media/2021/04/Hertz_Cento_CS300_S4_Tech_Sheet_rev19A.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 134,
+    "magnetDepth": 34,
+    "outer": 318
+  },
+  {
+    "brand": "Visaton",
+    "model": "AL 130",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/AL%20130_1301.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 85,
+    "flange": 4.5
+  },
+  {
+    "brand": "Visaton",
+    "model": "AL 170",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/AL%20170_1302.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 85,
+    "flange": 5
+  },
+  {
+    "brand": "Visaton",
+    "model": "AL 200",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/AL%20200_1281.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 120,
+    "flange": 6
+  },
+  {
+    "brand": "Visaton",
+    "model": "B 80",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/B%2080_0124.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 41,
+    "flange": 3
+  },
+  {
+    "brand": "Visaton",
+    "model": "BG 13 P",
+    "ohm": 8,
+    "url": "https://visaton.de/sites/default/files/dd_product/BG13P-8-Ohm_No3011_datasheet.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 70,
+    "flange": 5
+  },
+  {
+    "brand": "Visaton",
+    "model": "BG 17",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/BG%2017_3017.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 80,
+    "flange": 4.5
+  },
+  {
+    "brand": "Visaton",
+    "model": "BG 20",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/BG%2020_3020.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 100,
+    "flange": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "FR 10",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/FR10-4-8-Ohm_datasheet_0.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 70,
+    "flange": 3
+  },
+  {
+    "brand": "Visaton",
+    "model": "FR 12",
+    "ohm": 8,
+    "url": "https://visaton.de/sites/default/files/dd_product/FR%2012_2060_2061_0524.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 60
+  },
+  {
+    "brand": "Visaton",
+    "model": "FRS 7",
+    "ohm": 8,
+    "url": "https://visaton.de/sites/default/files/dd_product/FRS%207_2011_2012.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 60
+  },
+  {
+    "brand": "Visaton",
+    "model": "FRS 8",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/FRS%208%202003_2004.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 60,
+    "flange": 4.5
+  },
+  {
+    "brand": "Visaton",
+    "model": "FRS 8 M",
+    "ohm": 8,
+    "url": "https://visaton.de/sites/default/files/dd_product/FRS%208%20M_2001.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 70,
+    "flange": 2.1
+  },
+  {
+    "brand": "Visaton",
+    "model": "KT 100 V",
+    "ohm": 4,
+    "url": "https://visaton.de/sites/default/files/dd_product/KT%20100%20V_9070.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 70
+  },
+  {
+    "brand": "Visaton",
+    "model": "TI 100",
+    "ohm": 8,
+    "url": "https://visaton.de/sites/default/files/dd_product/TI%20100_1271.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 75,
+    "flange": 4
+  },
+  {
+    "brand": "Visaton",
+    "model": "TIW 200 XS",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/TIW%20200%20XS_1340.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 115,
+    "flange": 6
+  },
+  {
+    "brand": "Visaton",
+    "model": "TIW 250 XS",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/TIW%20250%20XS_1342.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 155,
+    "flange": 6.2
+  },
+  {
+    "brand": "Visaton",
+    "model": "TIW 300",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/TIW%20300_1364.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 180,
+    "flange": 6
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 100 S",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/W%20100%20S_9020_9021.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 70,
+    "flange": 6
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 100 X",
+    "ohm": 8,
+    "url": "https://visaton.de/sites/default/files/dd_product/W%20100%20X_9049.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 80,
+    "flange": 3.5,
+    "magnetDepth": 27
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 130 S",
+    "ohm": 4,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/W%20130%20S_9022_9023_0.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 70,
+    "flange": 6
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 130 S",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/W%20130%20S_9022_9023.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 70,
+    "flange": 6
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 130 X",
+    "ohm": 8,
+    "url": "https://visaton.de/sites/default/files/dd_product/W%20130%20X_9059.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 100,
+    "flange": 2.8,
+    "magnetDepth": 31
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 170",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/W%20170_9063.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 80,
+    "flange": 10
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 170 S",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/W%20170%20S_9024_9025.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 80,
+    "flange": 7
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 200",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/W%20200_9064_9065.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 80,
+    "flange": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 200 S",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/W%20200%20S_9029_9030_0.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 100,
+    "flange": 7
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 250",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/W%20250_9067.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 100,
+    "flange": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 250 S",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/W%20250%20S_9034_9035_0.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 120,
+    "flange": 8
+  },
+  {
+    "brand": "Visaton",
+    "model": "W 300",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/W%20300_9069.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 120,
+    "flange": 12
+  },
+  {
+    "brand": "Visaton",
+    "model": "WS 17 E",
+    "ohm": 8,
+    "url": "https://www.visaton.de/sites/default/files/dd_product/WS%2017%20E_1054_1055.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 81,
+    "flange": 4
+  },
+  {
+    "brand": "Visaton",
+    "model": "WS 20 E",
+    "ohm": 8,
+    "url": "https://visaton.de/sites/default/files/dd_product/WS%2020%20E_1057_1056.pdf",
+    "format": "Maßzeichnung",
+    "magnet": 90,
+    "flange": 0.9
+  },
+  {
+    "brand": "Beyma",
+    "model": "5G40Nd/N",
+    "ohm": 8,
+    "url": "https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-low-mid-frequency-5G40NdN.pdf#page=2",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Beyma",
+    "model": "5P200Fe",
+    "ohm": 8,
+    "url": "https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-low-mid-frequency-5P200Fe.pdf#page=2",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Beyma",
+    "model": "5P200Nd-N",
+    "ohm": 8,
+    "url": "https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-low-mid-frequency-5P200NdN.pdf#page=2",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Beyma",
+    "model": "6B30P",
+    "ohm": 8,
+    "url": "https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-low-mid-frequency-6B30P.pdf#page=2",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Beyma",
+    "model": "6CMV2",
+    "ohm": 8,
+    "url": "https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-low-mid-frequency-6CMV2.pdf#page=2",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Beyma",
+    "model": "6MI90",
+    "ohm": 8,
+    "url": "https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-low-mid-frequency-6MI90.pdf#page=2",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Beyma",
+    "model": "6P200Fe",
+    "ohm": 8,
+    "url": "https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-low-mid-frequency-6P200Fe.pdf#page=2",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Beyma",
+    "model": "8MC500Nd",
+    "ohm": 8,
+    "url": "https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-low-mid-frequency-8MC500Nd.pdf#page=2",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Beyma",
+    "model": "8MI100",
+    "ohm": 8,
+    "url": "https://beyma.com/speakers/Fichas_Tecnicas/beyma-altavoces-hoja-tecnica-baja-media-frecuencia-8MI100.pdf#page=2",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Beyma",
+    "model": "T25-S",
+    "ohm": 4,
+    "url": "https://www.beyma.com/speakers/Fichas_Tecnicas/beyma-speakers-data-sheet-dome-tweeter-T25S.pdf#page=2",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "12MU/8731T00",
+    "ohm": 8,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/12mu-8731t00.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "12M/4631G00",
+    "ohm": 4,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/12m-4631g00.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "15M/4531K00",
+    "ohm": 4,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/15m-4531k00.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "18W/8542-10",
+    "ohm": 8,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/18w-8542-10.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "18M/8631T00",
+    "ohm": 8,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/18m-8631t00.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "15WU/8741T00",
+    "ohm": 8,
+    "url": "https://www.scan-speak.dk/datasheet/adv/15wu-8741t00.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2008/852100",
+    "ohm": 8,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/d2008-852100.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2010/852100",
+    "ohm": 8,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/d2010-852100.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2604/830000",
+    "ohm": 4,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/d2604-830000.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2606/922000",
+    "ohm": 6,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/d2606-922000.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2604/833000",
+    "ohm": 4,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/d2604-833000.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2904/980000",
+    "ohm": 4,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/d2904-980000.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2904/710003",
+    "ohm": 4,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/d2904-710003.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2608/913000",
+    "ohm": 8,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/d2608-913000.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2905/970000",
+    "ohm": 6,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/d2905-970000.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D3004/602000",
+    "ohm": 4,
+    "url": "https://www.scan-speak.dk/datasheet/archive/d3004-602000.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2905/950000",
+    "ohm": 6,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/d2905-950000.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D2908/714000",
+    "ohm": 8,
+    "url": "https://www.scan-speak.dk/datasheet/archive/d2908-714000.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D3004/606200",
+    "ohm": 4,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/d3004-606200.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D3004/660000",
+    "ohm": 4,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/d3004-660000.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D3004/662000",
+    "ohm": 4,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/d3004-662000.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D3806/820000",
+    "ohm": 6,
+    "url": "https://www.scan-speak.dk/datasheet/archive/d3806-820000.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "D3404/552000",
+    "ohm": 4,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/d3404-552000.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "R2604/832000",
+    "ohm": 4,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/r2604-832000.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "R2904/700005",
+    "ohm": 4,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/r2904-700005.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "R2904/700009",
+    "ohm": 4,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/r2904-700009.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "R2904/700000",
+    "ohm": 4,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/r2904-700000.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "R3004/662000",
+    "ohm": 4,
+    "url": "https://www.scan-speak.dk/datasheet/pdf/r3004-662000.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Scan-Speak",
+    "model": "R3004/602000",
+    "ohm": 4,
+    "url": "https://www.scan-speak.dk/datasheet/archive/r3004-602000.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29BN",
+    "ohm": 4,
+    "url": "https://sbacoustics.com/wp-content/uploads/2020/02/SATORI-TW29BN.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29B",
+    "ohm": 4,
+    "url": "https://sbacoustics.com/wp-content/uploads/2020/05/SATORI-TW29B.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29BNWG-4",
+    "ohm": 4,
+    "url": "https://sbacoustics.com/wp-content/uploads/2022/09/SATORI-TW29BNWG-4.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29BN-8",
+    "ohm": 8,
+    "url": "https://sbacoustics.com/wp-content/uploads/2020/02/SATORI-TW29BN-8.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29BNWG-8",
+    "ohm": 8,
+    "url": "https://sbacoustics.com/wp-content/uploads/2022/09/SATORI-TW29BNWG-8.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29R",
+    "ohm": 4,
+    "url": "https://sbacoustics.com/wp-content/uploads/2020/05/SATORI-TW29R.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29DN-8",
+    "ohm": 8,
+    "url": "https://sbacoustics.com/wp-content/uploads/2020/05/SATORI-TW29DN-8.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29DN",
+    "ohm": 4,
+    "url": "https://sbacoustics.com/wp-content/uploads/2020/05/SATORI-TW29DN.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29D",
+    "ohm": 4,
+    "url": "https://sbacoustics.com/wp-content/uploads/2020/05/SATORI-TW29D.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29TXN-B",
+    "ohm": 4,
+    "url": "https://sbacoustics.com/wp-content/uploads/2021/01/SATORI-TW29TXN-B.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29RN-8",
+    "ohm": 8,
+    "url": "https://sbacoustics.com/wp-content/uploads/2020/05/SATORI-TW29RN-8.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SATORI TW29RN",
+    "ohm": 4,
+    "url": "https://sbacoustics.com/wp-content/uploads/2020/05/SATORI-TW29RN.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB21RDC-C000-4",
+    "ohm": 4,
+    "url": "https://sbacoustics.com/wp-content/uploads/2020/02/SB21RDC-C000-4.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB21SDC-C000-4",
+    "ohm": 4,
+    "url": "https://sbacoustics.com/wp-content/uploads/2020/05/SB21SDC-C000-4.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB26ST-C000-5",
+    "ohm": 5,
+    "url": "https://www.sbacoustics.com/wp-content/uploads/2020/02/SB26ST-C000-5.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB26ADC-C000-4",
+    "ohm": 4,
+    "url": "https://sbacoustics.com/wp-content/uploads/2020/02/SB26ADC-C000-4.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB26STCN-C000-4",
+    "ohm": 4,
+    "url": "https://sbacoustics.com/wp-content/uploads/2020/02/SB26STCN-C000-4.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB29RDNC-C000-4",
+    "ohm": 4,
+    "url": "https://sbacoustics.com/wp-content/uploads/2020/02/SB29RDNC-C000-4.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB29SDAC-C000-4",
+    "ohm": 4,
+    "url": "https://sbacoustics.com/wp-content/uploads/2020/02/SB29SDAC-C000-4.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB29BAC-C000-4",
+    "ohm": 4,
+    "url": "https://sbacoustics.com/wp-content/uploads/2020/05/SB29BAC-C000-4.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Purifi",
+    "model": "PTT5.25X04-NFA-01",
+    "ohm": 4,
+    "url": "https://purifi-audio.com/shop/ptt5-25x04-nfa-01-ptt5-25x04-nfa-01-299/document/696",
+    "format": "3D-Zeichnung"
+  },
+  {
+    "brand": "Purifi",
+    "model": "PTT4.0X04-NAC-03",
+    "ohm": 4,
+    "url": "https://purifi-audio.com/shop/ptt4-0x04-nac-03-ptt4-0x04-nac-03-1726/document/683",
+    "format": "3D-Zeichnung"
+  },
+  {
+    "brand": "Purifi",
+    "model": "PTT4.0M08-NAC-03",
+    "ohm": 8,
+    "url": "https://purifi-audio.com/shop/ptt4-0m08-nac-03-ptt4-0m08-nac-03-1860/document/693",
+    "format": "3D-Zeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB12CACS25-4",
+    "ohm": 4,
+    "url": "https://sbacoustics.com/wp-content/uploads/2020/02/4in-SB12CACS25-4.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB12NRX25-8",
+    "ohm": 8,
+    "url": "https://sbacoustics.com/wp-content/uploads/2021/03/4in-SB12NRX25-8.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB12NRX25-4",
+    "ohm": 4,
+    "url": "https://sbacoustics.com/wp-content/uploads/2021/03/4in-SB12NRX25-4.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB12CACS25-8",
+    "ohm": 8,
+    "url": "https://sbacoustics.com/wp-content/uploads/2020/02/4in-SB12CACS25-8.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB12NRXF25-4",
+    "ohm": 4,
+    "url": "https://sbacoustics.com/wp-content/uploads/2023/07/4in-SB12NRXF25-4-OEM-only.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB12MNRX25-4",
+    "ohm": 4,
+    "url": "https://sbacoustics.com/wp-content/uploads/2021/03/4in-SB12MNRX25-4-OEM-only.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB20FRPC30-8",
+    "ohm": 8,
+    "url": "https://sbacoustics.com/wp-content/uploads/2022/04/8in-SB20FRPC30-8.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB12NRXF25-8",
+    "ohm": 8,
+    "url": "https://sbacoustics.com/wp-content/uploads/2023/07/4in-SB12NRXF25-8-OEM-only.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "SB Acoustics",
+    "model": "SB26STC-C000-4",
+    "ohm": 4,
+    "url": "https://sbacoustics.com/wp-content/uploads/2020/11/SB26STC-C000-4-OEM-only.pdf#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "Purifi",
+    "model": "PTT1.3T04-HAG-01",
+    "ohm": 4,
+    "url": "https://purifi-audio.com/shop/ptt1-3t04-hag-01-ptt1-3t04-hag-01-wg104-2088/document/782",
+    "format": "STEP"
+  },
+  {
+    "brand": "Purifi",
+    "model": "PTT6.5X08-NAA-08",
+    "ohm": 8,
+    "url": "https://purifi-audio.com/shop/ptt6-5x08-naa-08-ptt6-5x08-naa-08-293/document/712",
+    "format": "3D-Modell"
+  },
+  {
+    "brand": "Purifi",
+    "model": "PTT8.0X04-NAB-01",
+    "ohm": 4,
+    "url": "https://purifi-audio.com/shop/ptt8-0x04-nab-01-ptt8-0x04-nab-01-1956/document/733",
+    "format": "3D-Modell (ZIP)"
+  },
+  {
+    "brand": "Purifi",
+    "model": "PTT10.0X04-NAB-01",
+    "ohm": 4,
+    "url": "https://purifi-audio.com/shop/ptt10-0x04-nab-01-ptt10-0x04-nab-01-2043/document/739",
+    "format": "3D-Modell (ZIP)"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "5MDN38",
+    "ohm": 8,
+    "url": "https://old.bcspeakers.com/media/W1siZiIsIjIwMTYvMDYvMjAvMTRfNTBfNTZfMjc5X0FMVDAwNU1ETjM4OC5QREYiXV0#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "4NDF34",
+    "ohm": 8,
+    "url": "https://old.bcspeakers.com/media/W1siZiIsIjIwMTgvMDUvMTEvMTBfNDJfNDRfODcyXzROREYzNF9kcmF3aW5nLlBERiJdXQ#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "5NDL38",
+    "ohm": 8,
+    "url": "https://old.bcspeakers.com/media/W1siZiIsIjIwMTYvMDYvMjAvMTRfNDlfNTNfNzM3X0FMVDAwNU5ETDM4OC5QREYiXV0#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "6MBX44",
+    "ohm": 8,
+    "url": "https://old.bcspeakers.com/media/W1siZiIsIjIwMTYvMDYvMTMvMTJfMjdfMjhfNjBfQUxUMDA2TUJYNDQ4LlBERiJdXQ#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "5NSM38",
+    "ohm": 8,
+    "url": "https://old.bcspeakers.com/media/W1siZiIsIjIwMTcvMDMvMTMvMDlfMjlfMDJfNjc0XzVOU00zOC5QREYiXV0#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "6MDN44",
+    "ohm": 8,
+    "url": "https://old.bcspeakers.com/media/W1siZiIsIjIwMTYvMDMvMjQvMDlfNDlfMjVfODQ2XzZNRE40NC5QREYiXV0#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "6NDL38",
+    "ohm": 8,
+    "url": "https://old.bcspeakers.com/media/W1siZiIsIjIwMTkvMDUvMTYvMTdfMDFfNTNfNzAzX2ZpbGUiXV0#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "6PS44",
+    "ohm": 8,
+    "url": "https://old.bcspeakers.com/media/W1siZiIsIjIwMTYvMDcvMjkvMTNfNDNfMTFfNjhfNlBTNDQuUERGIl1d#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "8NDL51",
+    "ohm": 8,
+    "url": "https://old.bcspeakers.com/media/W1siZiIsIjIwMTYvMDcvMjkvMTNfNTRfMjVfMjM1XzhOREw1MS5QREYiXV0#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "8NSM64",
+    "ohm": 8,
+    "url": "https://old.bcspeakers.com/media/W1siZiIsIjIwMTcvMDcvMDMvMTNfNTNfMzRfMTc1XzhOU002NC5QREYiXV0#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "10NW64",
+    "ohm": 8,
+    "url": "https://old.bcspeakers.com/media/W1siZiIsIjIwMTkvMDMvMDgvMTFfNTVfMTFfNDA4XzEwTlc2NF9Gb2dsaW8xLnBkZiJdXQ#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "10NSM76",
+    "ohm": 8,
+    "url": "https://old.bcspeakers.com/media/W1siZiIsIjIwMTkvMDUvMTYvMTdfMDFfNThfNzU2XzEwTlNNNzZfRHJhd2luZy5QREYiXV0#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "12NDL76",
+    "ohm": 8,
+    "url": "https://old.bcspeakers.com/media/W1siZiIsIjIwMTYvMDcvMjgvMTZfMzlfMTBfMTkxXzEyTkRMNzZfRm9nbGlvMS5wZGYiXV0#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "12MH36",
+    "ohm": 8,
+    "url": "https://old.bcspeakers.com/media/W1siZiIsIjIwMjAvMDcvMDgvMDZfMzNfNTNfMjkwXzEyTUgzNl9kcmF3aW5nLnBkZiJdXQ#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "15DS115",
+    "ohm": 8,
+    "url": "https://old.bcspeakers.com/media/W1siZiIsIjIwMTkvMDUvMTYvMTdfMDJfMDJfMzQ1XzE1RFMxMTVfZHJhd2luZy5QREYiXV0#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "18DS115",
+    "ohm": 8,
+    "url": "https://old.bcspeakers.com/media/W1siZiIsIjIwMTgvMDUvMDkvMTJfNTFfMzFfNTJfMTZfMzlfNTJfNTAxXzE4RFMxMTVfZHJhd2luZy5QREYiXV0#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "21SW115",
+    "ohm": 8,
+    "url": "https://old.bcspeakers.com/media/W1siZiIsIjIwMTkvMDUvMTYvMTdfMDJfMDdfNTE2XzIxU1cxMTUucGRmIl1d#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "21DS115",
+    "ohm": 8,
+    "url": "https://old.bcspeakers.com/media/W1siZiIsIjIwMTgvMDEvMDgvMTBfMThfMTdfNjJfMjFEUzExNS5QREYiXV0#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "B&C Speakers",
+    "model": "21SW152",
+    "ohm": 8,
+    "url": "https://old.bcspeakers.com/media/W1siZiIsIjIwMTgvMDUvMTEvMTBfMzJfNThfOTUzXzIxU1cxNTJfZHJhd2luZy5QREYiXV0#page=1",
+    "format": "Maßzeichnung"
+  },
+  {
+    "brand": "JBL",
+    "model": "GT2-8",
+    "ohm": 4,
+    "url": "https://www.cieri.net/Documenti/JBL/Documenti%20tecnici/Cataloghi/JBL%20-%20Catalogo%20Car%20Stereo%201999-2000%20%28Italiano%29.pdf#page=23",
+    "format": "JBL-Katalog · Montagewerte, S. 23"
+  },
+  {
+    "brand": "JBL",
+    "model": "GT2-10",
+    "ohm": 4,
+    "url": "https://www.cieri.net/Documenti/JBL/Documenti%20tecnici/Cataloghi/JBL%20-%20Catalogo%20Car%20Stereo%201999-2000%20%28Italiano%29.pdf#page=23",
+    "format": "JBL-Katalog · Montagewerte, S. 23"
+  },
+  {
+    "brand": "JBL",
+    "model": "GT2-12",
+    "ohm": 4,
+    "url": "https://www.cieri.net/Documenti/JBL/Documenti%20tecnici/Cataloghi/JBL%20-%20Catalogo%20Car%20Stereo%201999-2000%20%28Italiano%29.pdf#page=23",
+    "format": "JBL-Katalog · Montagewerte, S. 23"
+  }
+]

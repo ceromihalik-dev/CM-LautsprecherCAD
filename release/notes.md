@@ -1,12 +1,10 @@
-## CM LautsprecherCAD 0.2.1
+## CM LautsprecherCAD 0.2.2
 
-* Drei- und Vierwegeboxen mit getrennten Kammern und automatischer passiver Frequenzweiche. Je Weg lassen sich mehrere gleiche Chassis in Reihe, parallel oder in gleich langen Strängen verbinden. Das Weichenpaket enthält einen Verdrahtungsplan für jedes Chassis.
-* Unter **Schallwand** lassen sich die Reihenfolge der Chassis oder der Kammern sowie die X- und Y-Positionen ändern. Die elektrische Zuordnung bleibt erhalten.
-* Unter **Zubehör** stehen sechs Einbauteile und zwei freie Ausschnittformen bereit. Teile auf die Platte ziehen, verschieben und die Maße am Original abgleichen.
-* Die Bibliothek enthält 1.301 Profile von 66 Marken. Zu jedem Profil gibt es Händlersuchen. Für 312 unterschiedliche Modell- und Impedanzvarianten sind zusätzlich Artikel verlinkt.
-* **Exportieren → Bezugsquellen und Einkauf** erstellt eine Liste für alle Boxen. Modellwerte und abweichende Handelswerte bleiben getrennt.
-* Sieben weitere Bauformen mit eigenen Plänen und unterschiedlichen Rechenmodellen.
+* Die JBL Grand Touring GT² 8, 10 und 12 sind unter JBL GT2, GT² und GT 2.12 auffindbar. Die Profile enthalten die T/S-Daten sowie Ausschnitt und Einbautiefe. Den äußeren Korbdurchmesser vor der Fertigung messen und über **Daten → Als Kopie ändern** ergänzen.
+* **CAD innen** zeigt den Einbauraum für Chassis und Zubehör, den Verlauf des Reflexrohrs und die Lage der Kammern. Mit der Maus drehen und zoomen. **Daten → CAD & 3D** öffnet die zugehörigen Unterlagen. Für 125 Modelle sind Maßzeichnungen verlinkt, für sieben weitere Modelle 3D-Downloads. Dazu kommen die drei JBL-Montageangaben.
+* Eigene STL-Modelle lassen sich in der Innenansicht anzeigen. Die Zuordnung bleibt lokal. STEP-Modelle müssen dafür zuvor als STL exportiert werden.
+* Das Werkstattpaket enthält bei Standardgehäusen und Mehrwegeprojekten eine 3D-Innenansicht als SVG und in der Bauanleitung, die Einbaumaße als CSV und die Einbauräume als OpenSCAD-Modell.
 
-Das Windows-x64-Setup enthält die Aktualisierungsfunktion. Die eigenständige HTML-Datei läuft offline im Browser. Ältere Projekte lassen sich einlesen. Neue Funktionen nutzen Projektformat 3. Sicherungskopien aufbewahren. Setup ohne Authenticode-Signatur.
+Die Innenansicht verwendet vereinfachte Hüllkörper für Chassis ohne zugeordnetes STL. Herstellerlinks, Einbauabmessungen und tatsächliche 3D-Dateien sind getrennt ausgewiesen. Importierte STL-Dateien ändern die Fräsdaten und die Kollisionsprüfung nicht. Die Anwendung lädt keine externen Modelle ohne Benutzereingabe.
 
-Die Vorschläge für Trennfrequenzen, Bauteile und Platinen dienen zur Erprobung. Vor der Fertigung die Impedanz, die einzelnen Wege, die Einbauabmessungen und die thermische Belastbarkeit prüfen.
+Unter Windows lässt sich die Aktualisierung über **Updates → Jetzt prüfen** starten. Die HTML-Ausgabe ist eigenständig. Das Setup hat keine Authenticode-Signatur.

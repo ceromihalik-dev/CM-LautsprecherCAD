@@ -1,14 +1,14 @@
 # Chassiskatalog
 
-Version 0.2.1 enthält 1.301 Profile von 66 Marken. Neu sind Davis Acoustics und Vifa. Gegenüber 0.2.0 kamen 354 Profile hinzu, davon 93 aus Herstellerunterlagen und 261 aus Archiven.
+Version 0.2.2 enthält 1.304 Profile von 66 Marken. Neu sind Davis Acoustics und Vifa. Gegenüber 0.2.0 kamen 357 Profile hinzu, davon 96 aus Herstellerunterlagen und 261 aus Archiven.
 
-| Bestand | 0.2.0 | 0.2.1 | Zuwachs |
+| Bestand | 0.2.0 | 0.2.2 | Zuwachs |
 | --- | ---: | ---: | ---: |
-| Profile | 947 | 1.301 | 354 |
+| Profile | 947 | 1.304 | 357 |
 | Marken | 64 | 66 | 2 |
-| Verschiedene Kombinationen aus Marke und Modell | 915 | 1.269 | 354 |
-| Mit Fs, Qts und Vas | 832 | 1.057 | 225 |
-| Davon als Hauptweg wählbar | 831 | 998 | 167 |
+| Verschiedene Kombinationen aus Marke und Modell | 915 | 1.272 | 357 |
+| Mit Fs, Qts und Vas | 832 | 1.060 | 228 |
+| Davon als Hauptweg wählbar | 831 | 1.001 | 170 |
 | Mit Außenmaß, Ausschnitt und Tiefe | 828 | 1.182 | 354 |
 | Mit beiden Feldgruppen | 726 | 951 | 225 |
 
@@ -18,17 +18,27 @@ Quellen zu einer Modellbezeichnung können sich bei der Impedanz oder Revision u
 
 Die linke Liste ist nach Marke sortiert, die Modelle innerhalb einer Marke in natürlicher Zahlenfolge. Das Suchfeld durchsucht Hersteller, Modell, Typ und Publikation. Bindestriche und Leerzeichen sind unerheblich. Aktive Filter werden kombiniert. Der runde Pfeil setzt die Suche zurück. Beim Ersetzen des Hochtöners werden nur Hochtöner angeboten.
 
-* 606 Herstellerprofile stammen aus Produktdaten, Katalogen und Datenblättern. Manche Originaldatenblätter liegen auf Archivseiten.
+* 609 Herstellerprofile stammen aus Produktdaten, Katalogen und Datenblättern. Manche Originaldatenblätter liegen auf Archivseiten.
 * 400 Testprofile umfassen 96 KLANG+TON-Datensätze, 40 ausdrücklich CAR & HIFI zugeordnete Profile, 259 weitere HiFiTest-Einträge aus dem Car-HiFi-Bereich und fünf private Einzelmessungen. Die Monatsangaben bei HiFiTest können das Datum der Online-Veröffentlichung bezeichnen. Es wurden öffentlich verfügbare Auszüge und Testseiten ausgewertet. Das ist kein vollständiges Heftarchiv.
 * 295 Archivprofile stammen aus Händlerkatalogen, Fremddatenbanken oder wiedergegebenen Messungen. Für den Bau die konkrete Variante prüfen.
 * Für den Hauptweg schließt die Auswahl Hochtöner aus. Die Filter prüfen die Anwesenheit der Daten, keine akustische Eignung oder Fertigungstoleranz.
-* CARPOWER hat 34 Datensätze, JBL 124, Kenwood 29 und Philips 90. Bei Philips enthalten zehn Profile alle drei Grundparameter. Bei 85 liegen die drei Montagemaße vor.
+* CARPOWER hat 34 Datensätze, JBL 127, Kenwood 29 und Philips 90. Bei Philips enthalten zehn Profile alle drei Grundparameter. Bei 85 liegen die drei Montagemaße vor.
 
 Der Klick auf ein Modell zeigt Werte und Quellenlink. Verschiedene Quellen bleiben getrennt. Beim CARPOWER SONIC-10MK2 stehen im Datenblatt Fs 33 Hz und Vas 20 l. Der Test nennt 42 Hz und 10,4 l. Auch die Ausschnitte unterscheiden sich. Der Quellenvergleich in den Details erlaubt den Wechsel. Vor dem Fräsen am Exemplar nachmessen. Messwerte und Herstellerangaben sind nicht automatisch auf dieselbe Serie oder Spulenschaltung übertragbar.
 
 ## Bezugsquellen
 
 Für jedes Modell gibt es eine Händlersuche. Bei einem Teil der Chassis führt ein zusätzlicher Link direkt zur Artikelseite. Prüfe Modellzusatz, Impedanz und Lieferbarkeit vor der Bestellung. Bei älteren Chassis können die Angebote gebrauchte Exemplare oder Restbestände betreffen.
+
+## JBL Grand Touring GT²
+
+Die Suche akzeptiert GT2, GT² und GT 2.12. Fs, Qts, Vas, Membranfläche, Hub und die Einbauöffnungen stammen aus den unten verlinkten Originalblättern. Die Einbautiefen stehen im [JBL Car Stereo 1999/2000, Seite 23](https://www.cieri.net/Documenti/JBL/Documenti%20tecnici/Cataloghi/JBL%20-%20Catalogo%20Car%20Stereo%201999-2000%20%28Italiano%29.pdf#page=23). Der nominelle Durchmesser ist kein verlässliches Außenmaß des Korbs. Daher bleibt das Feld Außen-Ø offen, bis du es nachmisst. Die Simulation und die Ansicht des bekannten Einbauraums lassen sich vorher verwenden. Werte für B-Varianten sind nicht abgeleitet.
+
+| Modell | Nennimpedanz | Fs | Qts | Vas | Xmax | Ausschnitt | Tiefe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [GT2-8](https://www.cieri.net/Documenti/JBL/Car%20Speakers/JBL%20GT2-8%20-%20Thiele-Small%20Parameters%20%26%20Technical%20Specs%20%28Dimensions%2C%20frequency%20response%2C%20optimal%20box%20etc.%29.pdf#page=1) | 4 Ω | 49,5 Hz | 0,489 | 16,31 l | 4,25 mm | 177 mm | 90 mm |
+| [GT2-10](https://www.cieri.net/Documenti/JBL/Car%20Speakers/JBL%20GT2-10%20-%20Thiele-Small%20Parameters%20%26%20Technical%20Specs%20%28Dimensions%2C%20frequency%20response%2C%20optimal%20box%20etc.%29.pdf#page=1) | 4 Ω | 43,9 Hz | 0,572 | 37,87 l | 7 mm | 230 mm | 123 mm |
+| [GT2-12](https://www.cieri.net/Documenti/JBL/Car%20Speakers/JBL%20GT2-12%20-%20Thiele-Small%20Parameters%20%26%20Technical%20Specs%20%28Dimensions%2C%20frequency%20response%2C%20optimal%20box%20etc.%29.pdf#page=1) | 4 Ω | 29,5 Hz | 0,420 | 114,9 l | 8 mm | 280 mm | 140 mm |
 
 ## Ausgewählte Belege
 

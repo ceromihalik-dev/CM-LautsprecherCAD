@@ -1,6 +1,6 @@
 # Weiche mit FRD- und ZMA-Messungen prüfen
 
-Version 0.2.1 benötigt pro Weg zwei Messkurven. Für zwei Wege sind das vier Dateien, für drei Wege sechs und für vier Wege acht. Die FRD-Datei enthält den akustischen Pegel in dB und die akustische Phase in Grad. Die ZMA-Datei enthält den Betrag der Eingangsimpedanz in Ohm und deren Phase in Grad. Die Frequenz in Hz steht jeweils in der ersten Spalte.
+Version 0.2.2 benötigt pro Weg zwei Messkurven. Für zwei Wege sind das vier Dateien, für drei Wege sechs und für vier Wege acht. Die FRD-Datei enthält den akustischen Pegel in dB und die akustische Phase in Grad. Die ZMA-Datei enthält den Betrag der Eingangsimpedanz in Ohm und deren Phase in Grad. Die Frequenz in Hz steht jeweils in der ersten Spalte.
 
 Bei zwei Wegen verwendet das Programm folgende Kürzel.
 

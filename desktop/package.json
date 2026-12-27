@@ -2,7 +2,7 @@
   "name": "cm-lautsprechercad",
   "productName": "CM LautsprecherCAD",
   "description": "Lautsprecher, Gehäusekonstruktion und Frequenzweichen",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "main": "main.cjs",
   "author": {
     "name": "C. Mihalik",

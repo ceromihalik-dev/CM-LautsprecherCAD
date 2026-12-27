@@ -3,7 +3,7 @@ const namesDE=new Intl.Collator('de',{numeric:true,sensitivity:'base'});
 const sortDrivers=(a,b)=>namesDE.compare(a.brand,b.brand)||namesDE.compare(a.model,b.model)||a.ohm-b.ohm||namesDE.compare(a.kind,b.kind);
 const cadReady=d=>!!(d.cut&&d.outer&&d.depth);
 const tsReady=d=>!!(d.fs&&d.qts&&d.vas);
-const normal=s=>s.toLocaleLowerCase('de-DE').replace(/[^a-z0-9äöüß]/g,'');
+const normal=s=>s.normalize('NFKC').toLocaleLowerCase('de-DE').replace(/[^a-z0-9äöüß]/g,'');
 const emptySearch=()=>({query:'',brand:'',role:'Alle Typen',origin:'Alle Quellen',ready:'Alle Daten',scroll:0});
 let searchState=emptySearch(),slot=null,makers=[];
 function manageGroup(action,key,d){
@@ -52,7 +52,7 @@ function pick(target=null,restore=false,filterRole=''){
  if(!g)slot=null;
  const list=all().map((d,i)=>({d,i,origin:i<own.length?'Eigene':d.kind||'Hersteller',search:normal([d.brand,d.model,d.publication,d.role].join(' '))})).sort((a,b)=>sortDrivers(a.d,b.d));
  const sourceOptions=['Alle Quellen','Hersteller','Test','Archiv','Eigene'];
- const fitOptions=['Alle Daten','Fs, Qts und Vas','CAD vollständig','T/S und CAD','Lücken'];
+ const fitOptions=['Alle Daten','Fs, Qts und Vas','CAD vollständig','T/S und CAD','Lücken','CAD-Quelle','Lokale STL'];
  const state=searchState;
  const label=g?'Ersetzen · '+g.driver.brand+' '+g.driver.model:'Chassis hinzufügen';
  const roleOptions=slot==='ht'?['Hochton']:slot==='lf'?['Alle Typen',...Box.roles.filter(t=>t!=='Hochton')]:['Alle Typen',...Box.roles];
@@ -68,7 +68,7 @@ function pick(target=null,restore=false,filterRole=''){
   const filtered=list.filter(({d,origin:o,search})=>{
    if(slot==='lf'&&d.role==='Hochton')return false;
    if(role!=='Alle Typen'&&d.role!==role||origin!=='Alle Quellen'&&origin!==o||!search.includes(match))return false;
-   return [true,tsReady(d),cadReady(d),tsReady(d)&&cadReady(d),!tsReady(d)||!cadReady(d)][fitOptions.indexOf(ready)];
+   return [true,tsReady(d),cadReady(d),tsReady(d)&&cadReady(d),!tsReady(d)||!cadReady(d),!!CadIndex.get(d),CadMesh.has(d)][fitOptions.indexOf(ready)];
   });
   const counts=new Map();
   for(const {d} of filtered)counts.set(d.brand,(counts.get(d.brand)||0)+1);
@@ -102,6 +102,7 @@ function dataSheet(d,idx=null,group=null){
  const other=all().map((q,i)=>({q,i})).filter(({q})=>normal(q.brand)===normal(d.brand)&&normal(q.model)===normal(d.model)&&q.source!==d.source&&(!slot||slot==='ht'&&q.role==='Hochton'||slot==='lf'&&q.role!=='Hochton'||slot.startsWith('e')));
  show(d.brand+' '+d.model,summary([['Chassistyp',esc(d.role)],...Object.entries(Box.attributes).map(([k,t])=>[t,num(d[k],4)])])+
  '<div class="divider"></div>'+(info?'<h3>'+info+'</h3>':'')+(d.note?note(esc(d.note)):'')+note(esc(d.source||'Eigene Eingabe'))+
+ button('cadDetail','box','CAD & 3D','normal btns')+
  button('supplierDriver','external','Bezugsquellen','normal btns')+
  (known?button('source','external','Originalquelle öffnen','link btns'):'')+
  (!cadReady(d)?callout('Für die Fertigung alle drei Montageabmessungen ergänzen. Fehlende Maße werden nicht geschätzt.'):'')+

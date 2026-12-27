@@ -1,8 +1,10 @@
-# CM LautsprecherCAD 0.2.1
+# CM LautsprecherCAD 0.2.2
 
 Deutschsprachige Planung von HiFi-, Kfz- und PA-Lautsprechern und Subwoofern. Die Anwendung läuft lokal und speichert das Projekt mit seinen Chassisdaten als `.cmls`.
 
 [Windows-Setup und Offline-Datei](https://github.com/ceromihalik-dev/CM-LautsprecherCAD/releases/latest) · [Änderungen](CHANGELOG.md) · [Prüfungen](QA.md)
+
+[CAD innen und lokale STL-Modelle](cad.md) · [Datenbank und JBL GT²](drivers.md)
 
 ## Erste Box
 
@@ -38,7 +40,7 @@ for file in test-*.cjs tests/update_test.cjs; do node "$file" || exit 1; done
 
 Die Browserprüfungen in `tests` verwenden Python Playwright mit Chromium. Optional lassen sich CHROME_BIN, CM_OUTPUT und CM_NESTING setzen. Für die zusätzliche Platinenprüfung dienen `node test-crossover.cjs --drc` und `node test-multi-filter.cjs --drc` mit KiCad CLI 10.
 
-Der [Buildablauf](.github/workflows/windows.yml) erstellt ein Windows-x64-Setup und prüft Installation, Fensterstart und Deinstallation auf einem Windows-Runner. Bei einer Änderung von `release/version.txt` auf main veröffentlicht der Ablauf nach erfolgreichen Tests die stabile Version samt Prüfsummen. Ein manuell gestarteter Testlauf veröffentlicht nichts. Der Windows-Updater prüft Repository, Dateigröße und SHA-256 des GitHub-Artefakts. Die HTML-Datei hat keine Selbstaktualisierung.
+Der [Buildablauf](.github/workflows/windows.yml) erstellt ein Windows-x64-Setup und prüft die Aktualisierung von 0.2.1 mit automatischem Neustart sowie Installation, Fensterstart und Deinstallation auf einem Windows-Runner. Bei einer Änderung von `release/version.txt` auf main veröffentlicht der Ablauf nach erfolgreichen Tests die stabile Version samt Prüfsummen. Ein manuell gestarteter Testlauf veröffentlicht nichts. Der Windows-Updater prüft Repository, Dateigröße und SHA-256 des GitHub-Artefakts. Die HTML-Datei hat keine Selbstaktualisierung.
 
 ## Grundlagen
 
@@ -49,15 +51,15 @@ Der [Buildablauf](.github/workflows/windows.yml) erstellt ein Windows-x64-Setup 
 
 # Chassiskatalog
 
-Version 0.2.1 enthält 1.301 Profile von 66 Marken. Neu sind Davis Acoustics und Vifa. Gegenüber 0.2.0 kamen 354 Profile hinzu, davon 93 aus Herstellerunterlagen und 261 aus Archiven.
+Version 0.2.2 enthält 1.304 Profile von 66 Marken. Neu sind Davis Acoustics und Vifa. Gegenüber 0.2.0 kamen 357 Profile hinzu, davon 96 aus Herstellerunterlagen und 261 aus Archiven.
 
-| Bestand | 0.2.0 | 0.2.1 | Zuwachs |
+| Bestand | 0.2.0 | 0.2.2 | Zuwachs |
 | --- | ---: | ---: | ---: |
-| Profile | 947 | 1.301 | 354 |
+| Profile | 947 | 1.304 | 357 |
 | Marken | 64 | 66 | 2 |
-| Verschiedene Kombinationen aus Marke und Modell | 915 | 1.269 | 354 |
-| Mit Fs, Qts und Vas | 832 | 1.057 | 225 |
-| Davon als Hauptweg wählbar | 831 | 998 | 167 |
+| Verschiedene Kombinationen aus Marke und Modell | 915 | 1.272 | 357 |
+| Mit Fs, Qts und Vas | 832 | 1.060 | 228 |
+| Davon als Hauptweg wählbar | 831 | 1.001 | 170 |
 | Mit Außenmaß, Ausschnitt und Tiefe | 828 | 1.182 | 354 |
 | Mit beiden Feldgruppen | 726 | 951 | 225 |
 
@@ -67,17 +69,27 @@ Quellen zu einer Modellbezeichnung können sich bei der Impedanz oder Revision u
 
 Die linke Liste ist nach Marke sortiert, die Modelle innerhalb einer Marke in natürlicher Zahlenfolge. Das Suchfeld durchsucht Hersteller, Modell, Typ und Publikation. Bindestriche und Leerzeichen sind unerheblich. Aktive Filter werden kombiniert. Der runde Pfeil setzt die Suche zurück. Beim Ersetzen des Hochtöners werden nur Hochtöner angeboten.
 
-* 606 Herstellerprofile stammen aus Produktdaten, Katalogen und Datenblättern. Manche Originaldatenblätter liegen auf Archivseiten.
+* 609 Herstellerprofile stammen aus Produktdaten, Katalogen und Datenblättern. Manche Originaldatenblätter liegen auf Archivseiten.
 * 400 Testprofile umfassen 96 KLANG+TON-Datensätze, 40 ausdrücklich CAR & HIFI zugeordnete Profile, 259 weitere HiFiTest-Einträge aus dem Car-HiFi-Bereich und fünf private Einzelmessungen. Die Monatsangaben bei HiFiTest können das Datum der Online-Veröffentlichung bezeichnen. Es wurden öffentlich verfügbare Auszüge und Testseiten ausgewertet. Das ist kein vollständiges Heftarchiv.
 * 295 Archivprofile stammen aus Händlerkatalogen, Fremddatenbanken oder wiedergegebenen Messungen. Für den Bau die konkrete Variante prüfen.
 * Für den Hauptweg schließt die Auswahl Hochtöner aus. Die Filter prüfen die Anwesenheit der Daten, keine akustische Eignung oder Fertigungstoleranz.
-* CARPOWER hat 34 Datensätze, JBL 124, Kenwood 29 und Philips 90. Bei Philips enthalten zehn Profile alle drei Grundparameter. Bei 85 liegen die drei Montagemaße vor.
+* CARPOWER hat 34 Datensätze, JBL 127, Kenwood 29 und Philips 90. Bei Philips enthalten zehn Profile alle drei Grundparameter. Bei 85 liegen die drei Montagemaße vor.
 
 Der Klick auf ein Modell zeigt Werte und Quellenlink. Verschiedene Quellen bleiben getrennt. Beim CARPOWER SONIC-10MK2 stehen im Datenblatt Fs 33 Hz und Vas 20 l. Der Test nennt 42 Hz und 10,4 l. Auch die Ausschnitte unterscheiden sich. Der Quellenvergleich in den Details erlaubt den Wechsel. Vor dem Fräsen am Exemplar nachmessen. Messwerte und Herstellerangaben sind nicht automatisch auf dieselbe Serie oder Spulenschaltung übertragbar.
 
 ## Bezugsquellen
 
 Für jedes Modell gibt es eine Händlersuche. Bei einem Teil der Chassis führt ein zusätzlicher Link direkt zur Artikelseite. Prüfe Modellzusatz, Impedanz und Lieferbarkeit vor der Bestellung. Bei älteren Chassis können die Angebote gebrauchte Exemplare oder Restbestände betreffen.
+
+## JBL Grand Touring GT²
+
+Die Suche akzeptiert GT2, GT² und GT 2.12. Fs, Qts, Vas, Membranfläche, Hub und die Einbauöffnungen stammen aus den unten verlinkten Originalblättern. Die Einbautiefen stehen im [JBL Car Stereo 1999/2000, Seite 23](https://www.cieri.net/Documenti/JBL/Documenti%20tecnici/Cataloghi/JBL%20-%20Catalogo%20Car%20Stereo%201999-2000%20%28Italiano%29.pdf#page=23). Der nominelle Durchmesser ist kein verlässliches Außenmaß des Korbs. Daher bleibt das Feld Außen-Ø offen, bis du es nachmisst. Die Simulation und die Ansicht des bekannten Einbauraums lassen sich vorher verwenden. Werte für B-Varianten sind nicht abgeleitet.
+
+| Modell | Nennimpedanz | Fs | Qts | Vas | Xmax | Ausschnitt | Tiefe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [GT2-8](https://www.cieri.net/Documenti/JBL/Car%20Speakers/JBL%20GT2-8%20-%20Thiele-Small%20Parameters%20%26%20Technical%20Specs%20%28Dimensions%2C%20frequency%20response%2C%20optimal%20box%20etc.%29.pdf#page=1) | 4 Ω | 49,5 Hz | 0,489 | 16,31 l | 4,25 mm | 177 mm | 90 mm |
+| [GT2-10](https://www.cieri.net/Documenti/JBL/Car%20Speakers/JBL%20GT2-10%20-%20Thiele-Small%20Parameters%20%26%20Technical%20Specs%20%28Dimensions%2C%20frequency%20response%2C%20optimal%20box%20etc.%29.pdf#page=1) | 4 Ω | 43,9 Hz | 0,572 | 37,87 l | 7 mm | 230 mm | 123 mm |
+| [GT2-12](https://www.cieri.net/Documenti/JBL/Car%20Speakers/JBL%20GT2-12%20-%20Thiele-Small%20Parameters%20%26%20Technical%20Specs%20%28Dimensions%2C%20frequency%20response%2C%20optimal%20box%20etc.%29.pdf#page=1) | 4 Ω | 29,5 Hz | 0,420 | 114,9 l | 8 mm | 280 mm | 140 mm |
 
 ## Ausgewählte Belege
 
@@ -108,6 +120,34 @@ Die zusätzlichen Felder `kind`, `publication` und `note` kennzeichnen Quellenty
 Die Prüfungen kontrollieren zulässige Werte, positive vorhandene Felder, Verhältnis von Ausschnitt und Außenmaß sowie numerische Verarbeitung. Sie ersetzen weder eine unabhängige Messung der Chassis noch einen Probeaufbau. An einigen Komponentensystemen beziehen sich die Messdaten allein auf den Tieftöner. Bei nicht runden Körben gibt die Anwendung nur kreisförmige Durchbrüche aus. Die Hinweise im Einzelfall beachten.
 
 Beim Hertz ML 1650.3 weicht die Gesamtgüte auf der Produktseite vom technischen Datenblatt 16.A ab. Hier gilt die Angabe des Datenblatts, Qts = 0,47. Sie stimmt gerundet mit den dort ausgewiesenen Werten Qes = 0,52 und Qms = 5,3 überein. Das Modell ML 2500.3 ist wegen widersprüchlicher Güteangaben vorerst ausgenommen.
+
+
+# CAD innen
+
+Unter **Neu → 10 Chassis** findest du eine Vierwegebox mit zwei Griffschalen und einem Anschlussterminal. Öffne **CAD innen**. Ziehe mit der linken Maustaste, um alle Seiten zu betrachten. Das Mausrad zoomt. **Seite** zeigt den Abstand von Front und Rückwand. **Hinten** dreht zur Rückwand. **Iso** setzt die Ansicht zurück.
+
+Türkis steht für Chassis und ihren Einbauraum, Orange für bemaßte Magnetkonturen, Blau für das Reflexrohr, Violett für Zubehör und Ocker für die Trennböden. Koordinaten und Abmessungen stammen aus dem Projekt. Diesen Innenraum gibt es für die Standardboxen mit und ohne Mehrwegekammern. Die sieben Sonderbauformen haben eigene Schnitte.
+
+## Geometriequellen
+
+1. **Maßdaten** liefern Platzhalter mit der bekannten Öffnung, dem Korbaußenmaß und der angegebenen Tiefe. 1.182 Datensätze enthalten alle drei Angaben. Für unvollständige Modelle werden nur die bekannten Maße verwendet. Bei einzelnen Katalogeinträgen ist nur die Gesamttiefe als konservativer Näherungswert bekannt.
+2. **Profile aus Zeichnungen** verfeinern die Hülle, falls Magnetdurchmesser, Magnetdicke oder Flanschdicke nachgewiesen sind. Eine einzelne Magnetkontur definiert noch keine Magnetdicke. Der Korbübergang ist angenähert. Für Audison und Hertz beschreibt die angegebene Magnetdicke den Ferritring ohne Polplatten.
+3. **CAD-Quelle** in der Chassissuche filtert Modelle mit ergänzenden Unterlagen. Unter Daten → CAD & 3D findest du 125 verlinkte Maßzeichnungen, sieben Links zu 3D-Downloads von PURIFI und die drei JBL-Katalogverweise. Bei den Herstellerdownloads handelt es sich um externe Angebote. Die enthaltenen Binärdateien wurden nicht auf Einbaumaße geprüft.
+4. **Lokale STL** zeigt die eigene Geometrie anstelle der Hülle. Die Zeichnungen in den Exporten beruhen immer auf den Projektmaßen.
+
+## STL zuordnen
+
+Wähle **Daten → CAD & 3D → STL zuordnen** am Chassis oder klicke in der Innenansicht rechts auf ein Modell. Verwende eine STL-Datei in Millimetern mit höchstens 100.000 Dreiecken und 24 MB. Binär und ASCII werden unterstützt. Bei STEP-Dateien zunächst im CAD-Programm den Chassiskörper als STL in Millimetern exportieren. Bei ZIP-Dateien zuerst den Inhalt entpacken.
+
+Die Montageachse verläuft durch die Mitte der umschließenden Box. Bestimme, welche der sechs Achsrichtungen auf die Vorderseite zeigt. Der Überstand ist der Abstand zwischen der vordersten Spitze und der Montagefläche. Bei stark asymmetrischen Modellen können vor dem Export Anpassungen im CAD-Programm nötig sein. Die Ansicht zeigt die Oberflächen über eine Tiefensortierung der Dreiecke.
+
+Die Datei bleibt im lokalen Programmspeicher bzw. im jeweiligen Browserprofil, zugeordnet nach Marke, Modell und Impedanz. Beim Wechsel des Rechners oder beim Löschen der Browserdaten die Originaldatei erneut zuordnen. **Lösen** entfernt die Verbindung. Das Programm überträgt das Modell weder an Händler noch an GitHub. Eine vorhandene STL ändert keine Maße des Projekts.
+
+## Werkstattdaten
+
+Im Gehäuseordner stehen zusätzlich die Dateien `Einbauten.scad`, `Einbaumasse.csv`, `Einbauraum.svg` und `CAD-Quellen.txt`. Die Bezugsebene des OpenSCAD-Modells liegt vorne unten links. X zeigt nach rechts, Y nach hinten, Z nach oben. Lokale Maße der Platten im Editor und in der CSV beziehen sich auf die angezeigte Ansicht der jeweiligen Platte. Bei Sonderformen enthält der Ordner die Quellenliste und die eigene Konstruktion der Bauform.
+
+Prüfe besonders Anschlussfahnen und Kabelradien hinter den Magneten. Die Kollisionsprüfung und der Zuschnitt verwenden die eingegebenen Abmessungen. Die lokal geladenen Dreiecksnetze sind reine Ansichtsdaten.
 
 
 # Gehäuse mit getrennten Kammern
@@ -147,7 +187,7 @@ Bei der dreigeteilten Prüfbox mit Außenmaßen 300 × 900 × 340 mm und 20 mm P
 
 # Passive Frequenzweichen für zwei, drei und vier Wege
 
-Version 0.2.1 berechnet die Weiche, den Schaltplan, die Platine und die Stückliste aus den Trennfrequenzen, der Filterordnung und der Last je Weg. Eine Platine versorgt eine Box an einem Verstärkerkanal. Beim [Drei- und Vierwegeentwurf](multi-filter.md) schlägt die Software Trennfrequenzen vor und berücksichtigt in der akustischen Simulation die [getrennten Gehäusekammern](chambers.md).
+Version 0.2.2 berechnet die Weiche, den Schaltplan, die Platine und die Stückliste aus den Trennfrequenzen, der Filterordnung und der Last je Weg. Eine Platine versorgt eine Box an einem Verstärkerkanal. Beim [Drei- und Vierwegeentwurf](multi-filter.md) schlägt die Software Trennfrequenzen vor und berücksichtigt in der akustischen Simulation die [getrennten Gehäusekammern](chambers.md).
 
 ## Chassis je Weg verschalten
 
@@ -247,7 +287,7 @@ Die Platine ist ein geometrisch geprüfter Entwurf. Die Einbaulage wird separat 
 
 # Weiche mit FRD- und ZMA-Messungen prüfen
 
-Version 0.2.1 benötigt pro Weg zwei Messkurven. Für zwei Wege sind das vier Dateien, für drei Wege sechs und für vier Wege acht. Die FRD-Datei enthält den akustischen Pegel in dB und die akustische Phase in Grad. Die ZMA-Datei enthält den Betrag der Eingangsimpedanz in Ohm und deren Phase in Grad. Die Frequenz in Hz steht jeweils in der ersten Spalte.
+Version 0.2.2 benötigt pro Weg zwei Messkurven. Für zwei Wege sind das vier Dateien, für drei Wege sechs und für vier Wege acht. Die FRD-Datei enthält den akustischen Pegel in dB und die akustische Phase in Grad. Die ZMA-Datei enthält den Betrag der Eingangsimpedanz in Ohm und deren Phase in Grad. Die Frequenz in Hz steht jeweils in der ersten Spalte.
 
 Bei zwei Wegen verwendet das Programm folgende Kürzel.
 
@@ -466,7 +506,7 @@ Die Formkennungen heißen `open`, `dipole` und `wdipole`. Die Zahlenfelder in `p
 
 # Gehäuse für die Werkstatt
 
-In Version 0.2.1 enthält das Werkstattpaket den bearbeitbaren Entwurf `Entwurf.cmls`, die `Bauanleitung.html`, die Chassisliste und den Ordner `Gehaeuse`. Bei berechneter [Frequenzweiche](crossover.md) kommen Verdrahtung, Schaltplan, Stückliste und Platinenunterlagen im Ordner `Weiche` hinzu. Unter **Exportieren** kannst du Bauplan und Anleitung auch als PDF ausgeben.
+In Version 0.2.2 enthält das Werkstattpaket den bearbeitbaren Entwurf `Entwurf.cmls`, die `Bauanleitung.html`, die Chassisliste und den Ordner `Gehaeuse`. Bei berechneter [Frequenzweiche](crossover.md) kommen Verdrahtung, Schaltplan, Stückliste und Platinenunterlagen im Ordner `Weiche` hinzu. Unter **Exportieren** kannst du Bauplan und Anleitung auch als PDF ausgeben.
 
 ## Vom Entwurf nach CM Nesting
 
@@ -551,6 +591,17 @@ Vor der Fertigung die Öffnungen am Originalteil prüfen und an Restmaterial tes
 
 
 # CM LautsprecherCAD
+
+## 0.2.2 · 27.12.2026
+
+* Die JBL Grand Touring GT² 8, 10 und 12 sind unter JBL GT2, GT² und GT 2.12 auffindbar. Die Profile enthalten die T/S-Daten sowie Ausschnitt und Einbautiefe. Den äußeren Korbdurchmesser vor der Fertigung messen und über **Daten → Als Kopie ändern** ergänzen.
+* **CAD innen** zeigt den Einbauraum für Chassis und Zubehör, den Verlauf des Reflexrohrs und die Lage der Kammern. Mit der Maus drehen und zoomen. **Daten → CAD & 3D** öffnet die zugehörigen Unterlagen. Für 125 Modelle sind Maßzeichnungen verlinkt, für sieben weitere Modelle 3D-Downloads. Dazu kommen die drei JBL-Montageangaben.
+* Eigene STL-Modelle lassen sich in der Innenansicht anzeigen. Die Zuordnung bleibt lokal. STEP-Modelle müssen dafür zuvor als STL exportiert werden.
+* Das Werkstattpaket enthält bei Standardgehäusen und Mehrwegeprojekten eine 3D-Innenansicht als SVG und in der Bauanleitung, die Einbaumaße als CSV und die Einbauräume als OpenSCAD-Modell.
+
+Die Innenansicht verwendet vereinfachte Hüllkörper für Chassis ohne zugeordnetes STL. Herstellerlinks, Einbauabmessungen und tatsächliche 3D-Dateien sind getrennt ausgewiesen. Importierte STL-Dateien ändern die Fräsdaten und die Kollisionsprüfung nicht. Die Anwendung lädt keine externen Modelle ohne Benutzereingabe.
+
+Unter Windows lässt sich die Aktualisierung über **Updates → Jetzt prüfen** starten. Die HTML-Ausgabe ist eigenständig. Das Setup hat keine Authenticode-Signatur.
 
 ## 0.2.1 · 27.12.2026
 

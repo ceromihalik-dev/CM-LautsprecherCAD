@@ -1,6 +1,6 @@
 # Passive Frequenzweichen für zwei, drei und vier Wege
 
-Version 0.2.1 berechnet die Weiche, den Schaltplan, die Platine und die Stückliste aus den Trennfrequenzen, der Filterordnung und der Last je Weg. Eine Platine versorgt eine Box an einem Verstärkerkanal. Beim [Drei- und Vierwegeentwurf](multi-filter.md) schlägt die Software Trennfrequenzen vor und berücksichtigt in der akustischen Simulation die [getrennten Gehäusekammern](chambers.md).
+Version 0.2.2 berechnet die Weiche, den Schaltplan, die Platine und die Stückliste aus den Trennfrequenzen, der Filterordnung und der Last je Weg. Eine Platine versorgt eine Box an einem Verstärkerkanal. Beim [Drei- und Vierwegeentwurf](multi-filter.md) schlägt die Software Trennfrequenzen vor und berücksichtigt in der akustischen Simulation die [getrennten Gehäusekammern](chambers.md).
 
 ## Chassis je Weg verschalten
 

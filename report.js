@@ -222,9 +222,17 @@ globalThis.baseReport=function baseReport(p,r,x){
      fine('Bauteile fixieren.'+(p.order===2?' Die Wickelachsen von L1 und L2 rechtwinklig zueinander ausrichten.':'')+' Layout bei abweichenden Abmessungen anpassen und die Fertigungsdaten neu erzeugen.')+
      tip(x.notes[2]+' Gerber und Bohrdaten vor der Bestellung gemeinsam im CAM-Viewer kontrollieren.'));
  }
+ add('CAD','Einbauräume und Kammern',sub('Perspektive und rechte Seitenansicht · Maße je Box · schematische Hüllkörper')+
+   '<div class="r-pair">'+art(Cad3.render(p,r,{angle:43,pitch:16,skipMesh:true},350,540),135)+art(Cad3.render(p,r,{angle:90,pitch:0,skipMesh:true},350,540),135)+'</div>'+
+   fine('Türkis · Chassis   /   Orange · Magnetkontur   /   Blau · Reflexrohr   /   Violett · Zubehör   /   Ocker · Trennböden')+
+   fine('Die Zeichnung zeigt den rechnerischen Einbauraum. Maßgeblich sind die Maße des vorhandenen Chassis und die Montagezeichnung. Zusätzliche STL-Modelle bleiben lokal.')+
+   tip('Vor dem Zuschnitt Kabelanschlüsse, Freiraum für die Polkernbohrung und Schrauben prüfen. Die Kontur des Korbs ist vereinfacht. Magnetmaße erscheinen nur, wenn sie separat belegt sind.'));
+ if(x&&Box.size(p)>2)add('Frequenzweiche','Verdrahtung der Chassis',
+   sub(Box.size(p)+' Chassis je Box. Je Kanal die vollständige Schaltung aufbauen.')+
+   art(Wiring.files(p)['Verdrahtung.svg'],178)+tip('Kennzeichnung J1 bis J'+(Wiring.ways(p).length+1)+' mit dem Schaltplan vergleichen. Polarität jeder Gruppe, Last am Verstärker und zulässige Leistung vor dem Betrieb prüfen.'));
  const logo='<svg viewBox="0 0 34 34"><rect width="34" height="34" rx="8" fill="#ffb057"/><circle cx="17" cy="6.4" r="2.7" fill="#172e40"/><circle cx="17" cy="20" r="3.1" fill="#172e40"/><circle cx="17" cy="20" r="8" fill="none" stroke="#172e40" stroke-width="4"/></svg>';
  const num=i=>String(i).padStart(2,'0');
  return css+pageList.map(({category,title,content},i)=>`<article class="lsc-sheet"><div class="r-meta"><div class="r-brand">${logo}CM LautsprecherCAD</div><div class="r-tag">${esc(category)} · ${num(i+1)} / ${num(pageList.length)}</div></div><h1>${esc(title)}</h1>${content}<div class="r-foot"><div class="r-trim">${esc(view)}</div><span style="white-space:nowrap">${esc(dimTitle)} · Entwurf</span></div></article>`).join('');
 };
 
-globalThis.paperReport=(p,r,x)=>baseReport(p,r,x)+(x&&Box.size(p)>2?'<article style="box-sizing:border-box;break-before:page;height:295mm;width:210mm;margin:0 auto;background:white;color:#1d3448;padding:14mm;font:10pt Arial"><h1>Verdrahtung · '+esc(p.title)+'</h1><p>'+Box.size(p)+' Chassis je Box. Schaltung je Kanal wiederholen. Last und zulässige Leistung vor dem Anschluss prüfen.</p><div style="width:100%;height:220mm">'+Wiring.files(p)['Verdrahtung.svg'].replace('<svg ','<svg style="width:100%;height:100%" ')+'</div></article>':'')+(p.accessories?.length?accessorySheets():'');
+globalThis.paperReport=(p,r,x)=>baseReport(p,r,x)+(p.accessories?.length?accessorySheets():'');

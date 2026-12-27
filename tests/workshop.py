@@ -57,7 +57,7 @@ with sync_playwright() as pw:
  click('catalog');save('supplierCatalog','Bezugsquellen.csv');click('close')
  with open(out/'Bezugsquellen.csv',encoding='utf-8-sig') as f:
   lines=list(csv.reader(f,delimiter=';'))
-  assert len(lines)==1358 and len(set(map(len,lines)))==1
+  assert len(lines)==1361 and len(set(map(len,lines)))==1
  click('weiche');click('supplierCross:0');assert 'Reichelt' in page.inner_text('dialog');click('close')
  click('export');click('supplierList');click('supplierIndex:0');click('supplierList');save('supplierHtml','Einkauf.html');click('close')
  ev('setProject(multiPreset(4))')

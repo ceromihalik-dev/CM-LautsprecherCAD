@@ -1,0 +1,229 @@
+'use strict';
+// Cabinet frame: X right, Y down, Z back. All inserts share a local coordinate
+// system with z=0 on the outside of the panel and z>0 inside the cabinet.
+globalThis.Cad3=(()=>{
+ const X=[1,0,0],Y=[0,1,0],Z=[0,0,1],neg=v=>v.map(t=>-t);
+ const add=(a,b,k=1)=>a.map((v,i)=>v+b[i]*k);
+ const num=x=>Number.isFinite(x)&&x>0?x:0;
+ const round=x=>+x.toFixed(5);
+ const xml=s=>String(s).replace(/[\x00-\x1f\x7f]/g,' ').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ const green='#149d93',blue='#337dc7',orange='#e0872c',purple='#9966c7',gold='#bb8b42',frame='#7192ab';
+ function plan(p,r){
+  if(p.form)throw Error('Diese Einbauansicht gilt für Standardgehäuse.');
+  const {w,h,d,t}=p;
+  const faces={
+   front:['Front',[0,0,0],X,Y,Z],
+   back:['Rückwand',[w,0,d],neg(X),Y,neg(Z)],
+   left:['Seite links',[0,0,d-t],neg(Z),Y,X],
+   right:['Seite rechts',[w,0,t],Z,Y,neg(X)],
+   top:['Deckel',[t,0,t],X,Z,Y],
+   bottom:['Boden',[t,h,t],X,Z,neg(Y)]
+  };
+  const drivers=[];
+  const push=(d,n)=>{if(d)for(let i=0;i<n;i++)drivers.push(d);};
+  push(p.tweet,p.tweetCount||1);
+  for(const g of p.extra||[])push(g.driver,g.qty);
+  push(p.bass,p.count||1);
+  const items=[];
+  function append(item){
+   const [side,O,u,v,n]=faces[item.face];
+   const center=add(add(O,u,item.x),v,item.y);
+   items.push({...item,side,center,u,v,n});
+  }
+  for(const [i,e] of (r.entries||[]).entries()){
+   const port=e.kind==='br',q=port?null:drivers[i];
+   const a=q&&globalThis.CadIndex?.get?.(q)||{};
+   const W=num(e.d),D=num(e.depth);
+   const outer=port?W:num(q?.outer)||num(a.outer)||(!q?num(e.outer):0);
+   const magnet=num(a.magnet)<=W?num(a.magnet):0;
+   const magnetDepth=num(a.magnetDepth)<D?num(a.magnetDepth):0;
+   const md=magnet?magnetDepth:0;
+   const flange=outer?num(a.flange):0;
+   const label=q?[q.brand,e.label||q.model].filter(Boolean).join(' '):e.label||'Reflexrohr';
+   const profile=port?'Reflexrohr':!W||!D||!outer?'Maße fehlen':md?'Magnetprofil, Korbübergang angenähert':
+    magnet?'Hüllkörper mit Magnetkontur':flange?'Hüllkörper mit Flansch':'Hüllkörper';
+   append({label,driver:q,entry:e,face:'front',x:e.x,y:e.y,W,H:W,D,A:outer,B:outer,magnet,magnetDepth,md,flange,
+    port,bore:port?Math.min(num(p.port),W):0,circle:true,color:port?blue:green,profile});
+  }
+  for(const a of p.accessories||[])if(faces[a.face]){
+   append({fitting:a,face:a.face,label:a.label,x:a.x,y:a.y,W:a.w,H:a.h,D:a.depth,A:a.outerW,B:a.outerH,
+    circle:a.shape==='circle',color:purple,profile:a.depth?'Zubehör-Hüllkörper':'Ausschnitt'});
+  }
+  return items;
+ }
+ function render(p,r,view={},W=700,H=460){
+  const {w,h,d,t}=p,rad=Math.PI/180;
+  const a=(view.angle??32)*rad,b=(view.pitch??18)*rad;
+  const c=Math.cos(a),s=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+  const dx=w*Math.abs(c)+d*Math.abs(s),dy=h*Math.abs(cb)+(w*Math.abs(s)+d*Math.abs(c))*Math.abs(sb);
+  const k=(num(view.zoom)||1)*.90*Math.min(W/dx,H/dy);
+  const xy=([x,y,z])=>[W/2+k*((x-w/2)*c+(z-d/2)*s),H/2+k*((y-h/2)*cb+((x-w/2)*s-(z-d/2)*c)*sb)];
+  const depth=([x,y,z])=>cb*(c*z-s*x)+sb*y;
+  const pt=q=>xy(q).map(n=>+n.toFixed(2)).join(',');
+  const points=q=>q.map(pt).join(' ');
+  const path=(p1,p2,stroke,sw=1,opacity=.8,dash='')=>'<path d="M'+pt(p1)+' L'+pt(p2)+'" fill="none" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-opacity="'+opacity+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+  const polygon=(q,color,fill,opacity=.8,sw=1)=>'<polygon points="'+points(q)+'" fill="'+color+'" fill-opacity="'+fill+'" stroke="'+color+'" stroke-opacity="'+opacity+'" stroke-width="'+sw+'"/>';
+  const layers=[];
+  function put(q,svg){layers.push([depth(q),svg]);}
+  const mid=(q1,q2)=>q1.map((v,i)=>(v+q2[i])/2);
+  // Faces are translucent and depth sorted. Including both skins makes the
+  // wall thickness and chamber clearances visible from behind, too.
+  function block(x,y,z,A,B,C,color,alpha,stroke,sw){
+   const P=[[x,y,z],[x+A,y,z],[x+A,y+B,z],[x,y+B,z]];
+   P.push(...P.map(q=>add(q,Z,C)));
+   for(const ids of [[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]){
+    const q=ids.map(i=>P[i]);
+    put(mid(q[0],q[2]),polygon(q,color,alpha,stroke,sw));
+   }
+  }
+  block(0,0,0,w,h,d,frame,.025,.66,1.05);
+  if(Math.min(w,h,d)>2*t){
+   block(t,t,t,w-2*t,h-2*t,d-2*t,frame,.013,.37,.8);
+   for(const q of r.partitions||[])block(t,q.y,t,w-2*t,t,d-2*t,gold,.17,.75,1.05);
+  }
+  for(const item of plan(p,r)){
+   const {u,v,n,center,W:A,H:B,D,A:outW,B:outH,circle,color,md,magnet,flange=0,bore}=item;
+   const at=z=>add(center,n,z);
+   const ring=(width,height,z)=>{
+    const origin=at(z),N=circle?48:4;
+    return Array.from({length:N},(_,i)=>{
+     const x=circle?Math.cos(2*Math.PI*i/N):[1,1,-1,-1][i];
+     const y=circle?Math.sin(2*Math.PI*i/N):[-1,1,1,-1][i];
+     return add(add(origin,u,x*width/2),v,y*height/2);
+    });
+   };
+   if(!view.skipMesh&&item.driver&&globalThis.CadMesh?.has?.(item.driver)){
+    const mesh=globalThis.CadMesh.draw(item.driver,(x,y,z)=>[...xy([x,y,z]),-depth([x,y,z])],item.entry);
+    if(typeof mesh==='string'&&mesh.trim()){
+     put(at(D/2),mesh);
+     continue;
+    }
+   }
+   const tip='<title>'+xml(item.label+' · '+item.profile)+'</title>';
+   function cap(width,height,z,c,alpha,stroke=1.35){
+    if(width&&height)put(at(z),'<g>'+tip+polygon(ring(width,height,z),c,alpha,.96,stroke)+'</g>');
+   }
+   function barrel(x,y,z,xx,yy,zz,c,alpha){
+    if(!x||!y||zz<=z)return;
+    const start=ring(x,y,z),end=ring(xx,yy,zz);
+    const N=start.length;
+    // In orthographic projection only the two tangent generators of a
+    // cylinder delimit its silhouette. Detect them via edge winding.
+    const winds=start.map((q,i)=>{
+     const [a,b]=xy(q),[e,f]=xy(start[(i+1)%N]),[g,h]=xy(end[i]);
+     return (e-a)*(h-b)-(f-b)*(g-a);
+    });
+    let shell='';
+    for(let i=0;i<N;i++){
+     const j=(i+1)%N;
+     const flat=circle&&Math.abs(winds[i])<1e-8;
+     if(!flat){
+      const shade=circle?1+.44*Math.sin(i*Math.PI*2/N):1+(i%2)*.35;
+      shell+=polygon([start[i],start[j],end[j],end[i]],c,(alpha*shade).toFixed(3),alpha*.65,.8);
+     }
+     if(!circle||(winds[i]>0)!==(winds[(i+N-1)%N]>0))shell+=path(start[i],end[i],c,1.2,.9);
+     else if(i%12===0)shell+=path(start[i],end[i],c,.7,.52,'4 4');
+    }
+    put(at((z+zz)/2),'<g>'+tip+shell+'</g>');
+   }
+   if(flange)barrel(outW,outH,-flange,outW,outH,0,color,.24);
+   cap(outW,outH,-flange,color,.14,1.65);
+   if(flange)cap(outW,outH,0,color,.09);
+   if(!A||!B)continue;
+   cap(A,B,0,color,.07);
+   // Reuse the fitting editor's face symbol at the outside surface.
+   // From the inside only its measured envelope should be visible.
+   if(item.fitting&&D>0&&depth(n)>.03&&typeof globalThis.fittingArt==='function'){
+    const art=globalThis.fittingArt({...item.fitting,x:0,y:0});
+    const [x,y]=xy(center),[ux,uy]=xy(add(center,u)),[vx,vy]=xy(add(center,v));
+    const mat=[ux-x,uy-y,vx-x,vy-y,x,y].map(round).join(' ');
+    put(center,'<g opacity="0.64" transform="matrix('+mat+')">'+art+'</g>');
+   }
+   const axis=Math.max(outW,A)*.58;
+   const base=at(-flange);
+   const cross=(u,l)=>path(add(base,u,-l),add(base,u,l),color,.85,.85,'9 3 2 3');
+   put(base,cross(u,axis)+cross(v,Math.max(outH,B)*.58));
+   if(D>0){
+    put(at(D/2),path(at(-flange-axis*.12),at(D+axis*.12),color,.96,.93,'11 3 2 3'));
+    barrel(A,B,0,A,B,D,color,md?.025:.11);
+    cap(A,B,D,color,md?.015:.09,md?.65:1.3);
+    if(md){
+     barrel(A,B,0,magnet,magnet,D-md,color,.125);
+     cap(magnet,magnet,D-md,orange,.29);
+     barrel(magnet,magnet,D-md,magnet,magnet,D,orange,.22);
+    }
+    if(magnet)cap(magnet,magnet,D,orange,.26);
+   }
+   if(bore){cap(bore,bore,0,blue,.11);if(D)cap(bore,bore,D,blue,.07);}
+  }
+  layers.sort((a,b)=>b[0]-a[0]);
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 '+W+' '+H+'" stroke-linejoin="round" role="img" aria-label="Einbauten im transparenten Gehäuse">'+layers.map(q=>q[1]).join('')+'</svg>';
+ }
+ // Map the same frames to Gehaeuse.scad: origin front bottom left,
+ // X follows the width, Y the depth and Z the cabinet height.
+ function matrix(p,{u,v,n,center}){
+  const axes=[u,v,n,center];
+  return [axes.map(q=>q[0]),axes.map(q=>q[2]),axes.map((q,i)=>(i===3?p.h:0)-q[1]),[0,0,0,1]].map(row=>row.map(round));
+ }
+ function cell(v){
+  if(v==null)return '';
+  if(typeof v==='number')return String(round(v)).replace('.',',');
+  const label=String(v).replace(/[\x00-\x1f\x7f]/g,' ');
+  return '"'+(/^\s*[=+@-]/.test(label)?"'":'')+label.replaceAll('"','""')+'"';
+ }
+ function files(p,r){
+  const items=plan(p,r),{w,h,d,t}=p;
+  const rows=[['Nr.','Bauteil','Platte','Form','X lokal (mm)','Y lokal (mm)','X CAD (mm)','Y CAD (mm)','Z CAD (mm)','Außen B (mm)','Außen H (mm)','Ausschnitt B (mm)','Ausschnitt H (mm)','Einbautiefe ab Oberfläche (mm)','Flanschdicke (mm)','Magnet Ø (mm)','Magnettiefe (mm)','Rohr innen Ø (mm)','Profil']];
+  const holes=[],solids=[],aux=[];
+  for(const [i,a] of items.entries()){
+   const {W,H,D,A,B,circle,flange,magnet,md,bore,port}=a;
+   const m=matrix(p,a),tr='  multmatrix('+JSON.stringify(m)+') ';
+   rows.push([i+1,a.label,a.side,circle?'Kreis':'Rechteck',a.x,a.y,...m.slice(0,3).map(row=>row[3]),A||null,B||null,W||null,H||null,D||null,flange||null,magnet||null,a.magnetDepth||null,bore||null,a.profile]);
+   const block=(width,height,z,length)=>circle?
+    'translate([0,0,'+round(z)+']) cylinder(d='+round(width)+', h='+round(length)+');':
+    'translate(['+[-width/2,-height/2,z].map(round)+']) cube(['+[width,height,length].map(round)+']);';
+   const mark=(width,height,z,c)=>aux.push(tr+'color("'+c+'",0.30) '+block(width,height,z,.1));
+   if(A&&B&&!flange&&!port)mark(A,B,-.1,a.color);
+   if(magnet&&!md)mark(magnet,magnet,D,orange);
+   if(!(W&&H))continue;
+   holes.push(tr+block(W,H,-.2,t+.4));
+   if(!(D>0))continue;
+   const body=[];
+   if(flange)body.push('color("'+green+'") '+block(A,B,-flange,flange));
+   if(md){
+    aux.push(tr+'color("'+green+'",0.10) '+block(W,H,0,D));
+    body.push('color("'+green+'",0.65) cylinder(d1='+round(W)+',d2='+round(magnet)+',h='+round(D-md)+');');
+    body.push('color("'+orange+'") '+block(magnet,magnet,D-md,md));
+   }else if(port&&bore>0&&bore<W){
+    body.push('color("'+blue+'") difference(){ '+block(W,H,0,D)+' '+block(bore,bore,-.1,D+.2)+' }');
+   }else if(port&&bore===W){
+    // No material was specified for the tube. Show a preview volume only.
+    aux.push(tr+'color("'+blue+'",0.3) '+block(W,H,0,D));
+   }else body.push('color("'+a.color+'",0.63) '+block(W,H,0,D));
+   if(body.length)solids.push(tr+'{ // Nr. '+(i+1)+' · '+a.profile+'\n    '+body.join('\n    ')+'\n  }');
+  }
+  const lines=[
+   '// CM LautsprecherCAD · Einbauten einer Box, Millimeter',
+   '// Koordinaten wie Gehaeuse.scad. Ursprung links vorne unten, X rechts, Y hinten, Z oben.',
+   '// Einbautiefe ab Außenfläche. Ein bekannter Flansch steht nach außen vor.',
+   '// Einbauhüllen, keine Fertigungsmodelle der Bauteile. Korbübergänge sind lineare Näherungen.',
+   '// Beim Magnetprofil zeigt die Vorschau zusätzlich den zylindrischen Einbauraum.',
+   '// STL-Ansichten bleiben lokal. Unbekannte Flanschdicken und reine Magnetkonturen',
+   '// erscheinen nur in der Vorschau als 0,1 mm starke Markierungen.',
+   '$fn = 96;',
+   'zeige_korpus = true;',
+   'zeige_hilfen = true;',
+   'module einbauten() {',...solids,'}',
+   'module hilfskonturen() {',...aux,'}',
+   'module korpus() {','  difference() {',
+   '    cube(['+[w,d,h].map(round)+']);',
+   '    translate(['+[t,t,t].map(round)+']) cube(['+[w-2*t,d-2*t,h-2*t].map(round)+']);',
+   ...holes.map(q=>'  '+q),'  }',
+   ...(r.partitions||[]).map(q=>'  translate(['+[t,t,h-q.y-t].map(round)+']) cube(['+[w-2*t,d-2*t,t].map(round)+']);'),
+   '}','einbauten();','if ($preview && zeige_korpus) %color("#c4d2df",0.18) korpus();',
+   'if ($preview && zeige_hilfen) %hilfskonturen();',''
+  ];
+  return {'Einbauten.scad':lines.join('\n'),'Einbaumasse.csv':'\uFEFF'+rows.map(row=>row.map(cell).join(';')).join('\r\n')+'\r\n'};
+ }
+ return {render,files};
+})();

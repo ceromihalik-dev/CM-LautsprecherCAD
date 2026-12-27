@@ -45,7 +45,7 @@ function show(title,html,wide=false){
  if(!modal.open)modal.showModal();modal.scrollTop=0;
 }
 function setProject(v,d=false){
- faceId='back';partSel=-1;partDrag=null;clearLab();measuredSet=null;p=structuredClone(v);dirty=d;tab='model';historyStack=[];redoStack=[];refSim=null;view=viewDefault();modal.close();render();
+ cadReset();faceId='back';partSel=-1;partDrag=null;clearLab();measuredSet=null;p=structuredClone(v);dirty=d;tab='model';historyStack=[];redoStack=[];refSim=null;view=viewDefault();modal.close();render();
 }
 function changed(mut){
  const prev=structuredClone(p);mut();
@@ -62,11 +62,12 @@ function head(){
  refresh('nav',button('new','new','Neu')+button('open','folder','Öffnen')+button('save','save','Speichern','','Projekt speichern · Strg+S')+
  '<span class="sep"></span>'+button('updates','rotate',autoState?.phase==='download'?autoState.progress+' %':'Updates')+
  ib('theme',document.documentElement.classList.contains('light')?'moon':'sun','Design wechseln')+ib('help','help','Hilfe · F1')+button('export','download','Exportieren','export'));
- refresh('ribbon',(p.form?[['model','box','Schnittmodell'],['sim','wave','Simulation'],['plans','layers','Bauplan']]:[['model','box','3D-Modell'],['front','ruler','Schallwand'],['sim','wave','Simulation'],['weiche','cross','Frequenzweiche'],['pcb','chip','Platine'],['plans','layers','Bauplan']]).map(([key,i,t])=>button(key,i,t,tab===key?'on':'')).join('')+
+ refresh('ribbon',(p.form?[['model','box','Schnittmodell'],['sim','wave','Simulation'],['plans','layers','Bauplan']]:[['model','box','3D-Modell'],['inside','box','CAD innen'],['front','ruler','Schallwand'],['sim','wave','Simulation'],['weiche','cross','Frequenzweiche'],['pcb','chip','Platine'],['plans','layers','Bauplan']]).map(([key,i,t])=>button(key,i,t,tab===key?'on':'')).join('')+
  '<span class="sep"></span>'+button('accessory','layers','Zubehör',tab==='accessory'?'on':'')+button('shapes','layers','Bauformen')+button('catalog','library','Chassis')+button('nest','nest','CM Nesting')+
  '<div class="spacer"></div>'+button('undo','undo','','icon','Rückgängig · Strg+Z',!historyStack.length)+button('redo','undo','','icon flip','Wiederholen · Strg+Y',!redoStack.length));
 }
 function right(){
+ if(tab==='inside')return insideSettings();
  if(tab==='accessory')return partSettings();
  if(p.form)return shapeRight();
  const common='<section>'+topRow('Gehäuse',button('target','target','Zielvolumen','link'))+'<div class="mode">'+['Geschlossen','Bassreflex'].map(t=>button('type:'+t,null,t,p.type===t?'on':'')).join('')+'</div>'+
@@ -109,6 +110,7 @@ function graph(mode='bass',mini=false){
  '<div class="plot" data-plot="'+mode+'" data-mini="'+(+mini)+'"></div><div class="legend">'+s.map(l=>'<span><i style="background:'+l.color+'"></i>'+esc(l.name)+'</span>').join('')+'<span class="spacer"></span><span class="muted">Hz</span></div>';
 }
 function center(){
+ if(tab==='inside')return insidePage();
  if(tab==='accessory')return accessoryCenter();
  if(p.form)return shapeCenter();
  if(isMW()&&['sim','weiche','pcb'].includes(tab))return multiPage();
@@ -145,6 +147,7 @@ function planPage(){
  '<div class="sheet">'+topRow('Montage')+'<ol><li>Rohmaße und Materialdicke prüfen. Platten zuschneiden, Ausschnitte vorfräsen und Chassis probeweise einsetzen.</li><li>Boden und Deckel zwischen die durchgehenden Seiten setzen. Rechtwinklig verleimen. Rückwand vollflächig auf die Kanten setzen.</li><li>Anschlussfeld und Kabelwege planen. Streben, Weiche und Dämmung befestigen. '+esc(r.damping)+'</li><li>'+(r.br?'Rohr mit '+num(r.L,1)+' mm Gesamtlänge einpassen. ':'')+'Front luftdicht verleimen. Chassis mit Dichtband einsetzen und verschrauben.</li><li>Verdrahtung, Impedanz und Polarität kontrollieren. Bei kleinem Pegel auf Undichtigkeiten prüfen und anschließend messen.</li></ol>'+button('export','download','Werkstattunterlagen','primary full')+'</div></div>';
 }
 function drawModel(){
+ if(tab==='inside')return cadPaint();
  const m=$('model');if(!m)return;
  if(Math.min(r.iw,r.ih,r.id)<=0){m.innerHTML=callout('Außenmaße und Plattenstärke prüfen.',true);return;}
  geom=enclosure(p,r,view,Math.max(300,m.clientWidth),Math.max(150,m.clientHeight));m.innerHTML=geom.svg;
@@ -302,7 +305,7 @@ $('projectFile').onchange=async e=>{
 function help(){
  show('CM LautsprecherCAD · Hilfe','<div class="guide">'+
  '<h3>Eine Box planen</h3><ol><li>Unter „Neu“ eine Vorlage wählen. Die Bibliothek sortiert Modelle nach Hersteller. T/S steht für die Daten der Basssimulation, CAD für die Montageabmessungen. Die Quellenfilter unterscheiden Herstellerangaben, Tests, Archive und eigene Einträge. Mit einem Klick auf den Projektnamen umbenennen. „Einsatz“ ändert nur den Nutzungshinweis. Vorlagen ändern auch die Bestückung und Maße.</li><li>„Chassis hinzufügen“ ergänzt die Box. Ein Klick auf eine bestehende Gruppe ersetzt diese gezielt. Plus und Minus ändern die Stückzahl, der Papierkorb entfernt eine ganze Gruppe. „Boxen“ zählt vollständige Gehäuse. Bis zu zwölf Chassis je Box sind möglich. Zusatzchassis werden in der Konstruktion, im Bauplan und beim Export berücksichtigt. Für drei oder vier Wege nutze die Standbox-Vorlagen. Bei passender Bestückung aktiviert die linke Schaltfläche die Kammern und die Mehrwegeweiche. Die mittleren Gruppen sind von tief nach hoch geordnet. Jeder Anschlusspunkt versorgt eine ganze Gruppe. Wähle die Verschaltung je Gruppe. Die erste Zahl nennt parallele Stränge, die zweite Chassis in Reihe. Die Weiche versorgt auch zehn Chassis, verteilt auf zwei bis vier Wege. Das Weichenpaket enthält den Verdrahtungsplan.</li><li>Die Größenautomatik passt Gehäuse und Reflexrohr bei Änderungen der Bestückung an. Für feste Maße ausschalten. Außenmaße und Plattenstärke in mm eintragen. Das Feld „Einbauten“ ist die geschätzte Verdrängung aller Chassis, Streben, Weiche und Anschlüsse in Litern pro Box. Die Verdrängung des Rohres wird berechnet.</li><li>In „Schallwand“ ändern die Pfeile die Reihenfolge der Chassis oder Kammern. Kreise verschieben oder die Mittelpunkte eingeben. „Verteilen“ zentriert alle Öffnungen neu. Bei einer Bestückungsänderung oder einem Wechsel des Gehäusetyps setzt das Programm die Positionen zurück.</li><li>„Kurve merken“ unter „Simulation“ ermöglicht einen Vergleich nach Änderungen. Werte an der Maus ablesen. Der Merker gilt bis zum nächsten Projekt.</li><li>Für einen Zweiwegeentwurf Trennfrequenz und Ordnung wählen. Vor einer Bestellung Schaltung und Baugrößen prüfen. Beide Wege am fertigen Gehäuse messen, Pegel abgleichen und die Polung testen.</li><li>Über „Exportieren“ den Bauplan als PDF oder alle Werkstattunterlagen als ZIP speichern. In CM Nesting die .cmnest-Datei öffnen und Plattenbestand, Fräser und Abstände festlegen.</li></ol>'+
- '<h3>Zubehör und Einkauf</h3>'+note('Unter Zubehör eine Fläche wählen und die Teile direkt auf das Holz ziehen. Maße und Verdrängung nach dem Originalteil anpassen. Unter Exportieren findest du die Bezugsquellen mit Gesamtmengen für alle Boxen. Händlerseiten öffnen erst nach einem Klick im Browser.')+'<h3>Weitere Bauformen</h3>'+note('Unter Bauformen findest du eigene Entwürfe für Transmissionline, Horn, offene Schallwand, Dipole sowie Bandpass. Diese Varianten besitzen einen eigenen Schnittplan, feste Treiberanzahl und ein eigenes Berechnungsmodell. Parameter manuell anpassen und die Erklärung der Kurve beachten. Die Funktion „Mit Hauptchassis“ übernimmt den Haupttreiber in eine neue Vorlage.')+'<h3>Mehrwegesysteme</h3>'+note('Auf der rechten Seite kannst du die lichten Kammerhöhen und den Einbauverlust je Kammer ändern. Die Basskammer erhält die verbleibende Höhe. „Anpassen“ verteilt die Chassis und passt die Außenmaße an. Beim Wechsel der Ordnung wird die Polung zurückgesetzt. Die Automatik liefert Startwerte. Unter Simulation je Weg FRD und ZMA laden, um die Filter mit eigenen Messungen zu prüfen. Das Werkstattpaket enthält die Modellkurve. Messreihen separat exportieren.')+'<h3>Eigene Daten und Projekte</h3>'+note('Strg+S speichert eine .cmls-Datei mit den verwendeten Chassisdaten. Strg+O öffnet ein Projekt. Strg+Z und Strg+Y machen Änderungen rückgängig oder wiederholen sie. Eigene Chassis liegen zusätzlich lokal in der Bibliothek. Über „JSON“ verlustfrei sichern. „CSV“ exportiert die gesamte Bibliothek für Tabellenprogramme und vereinfacht Sonderzeichen. Beim Import sind JSON-Listen oder UTF-8-CSV mit Semikolon und ohne Textqualifizierer möglich.')+
+ '<h3>CAD innen</h3>'+note('Mit der Maus drehen und mit dem Mausrad zoomen. Öffne in der Chassisliste „Daten“ und „CAD & 3D“ zum Anzeigen der Quellen oder zum Zuordnen einer eigenen STL-Datei. Geprüfte Einbaumaße bleiben für alle Baupläne maßgeblich.')+'<h3>Zubehör und Einkauf</h3>'+note('Unter Zubehör eine Fläche wählen und die Teile direkt auf das Holz ziehen. Maße und Verdrängung nach dem Originalteil anpassen. Unter Exportieren findest du die Bezugsquellen mit Gesamtmengen für alle Boxen. Händlerseiten öffnen erst nach einem Klick im Browser.')+'<h3>Weitere Bauformen</h3>'+note('Unter Bauformen findest du eigene Entwürfe für Transmissionline, Horn, offene Schallwand, Dipole sowie Bandpass. Diese Varianten besitzen einen eigenen Schnittplan, feste Treiberanzahl und ein eigenes Berechnungsmodell. Parameter manuell anpassen und die Erklärung der Kurve beachten. Die Funktion „Mit Hauptchassis“ übernimmt den Haupttreiber in eine neue Vorlage.')+'<h3>Mehrwegesysteme</h3>'+note('Auf der rechten Seite kannst du die lichten Kammerhöhen und den Einbauverlust je Kammer ändern. Die Basskammer erhält die verbleibende Höhe. „Anpassen“ verteilt die Chassis und passt die Außenmaße an. Beim Wechsel der Ordnung wird die Polung zurückgesetzt. Die Automatik liefert Startwerte. Unter Simulation je Weg FRD und ZMA laden, um die Filter mit eigenen Messungen zu prüfen. Das Werkstattpaket enthält die Modellkurve. Messreihen separat exportieren.')+'<h3>Eigene Daten und Projekte</h3>'+note('Strg+S speichert eine .cmls-Datei mit den verwendeten Chassisdaten. Strg+O öffnet ein Projekt. Strg+Z und Strg+Y machen Änderungen rückgängig oder wiederholen sie. Eigene Chassis liegen zusätzlich lokal in der Bibliothek. Über „JSON“ verlustfrei sichern. „CSV“ exportiert die gesamte Bibliothek für Tabellenprogramme und vereinfacht Sonderzeichen. Beim Import sind JSON-Listen oder UTF-8-CSV mit Semikolon und ohne Textqualifizierer möglich.')+
  note('Spalten der CSV · brand, model, role, ohm, fs, qts, vas, sd, xmax, outer, cut, depth, source. Leere Messfelder bleiben leer. Rollen · Bass, Breitband, Mittelton, Hochton oder Subwoofer.')+
  '<h3 style="margin-top:18px">Grenzen der Berechnung</h3>'+note('Thiele/Small-Kleinsignalmodell mit gleicher Anregung aller Tieftöner in einer Kammer. Das Grundmodell der Weiche verwendet konstante Widerstände. Unter „Frequenzweiche“ können vier Messdateien inklusive Phase für eine separate Simulation und CSV-Ausgabe eingelesen werden. Die Messdaten gelten für die Sitzung. Eine Raum- oder Fahrzeugsimulation fehlt. Dämpfung, mechanische Belastung und Dauerleistung separat prüfen.')+'</div>');
 }
@@ -310,7 +313,8 @@ async function act(a){
  const [op,key]=a.split(':');
  if(op.startsWith('part'))return accessoryAction(op,key);
  if(op.startsWith('supplier'))return supplierAction(op,key);
- if(['accessory','model','front','plans','weiche','pcb','sim'].includes(op))return switchTab(op);
+ if(op.startsWith('cad')&&op!=='cad')return cadAction(op,key);
+ if(['inside','accessory','model','front','plans','weiche','pcb','sim'].includes(op))return switchTab(op);
  if(['save','pdf','zip','nest','cad','crossZip','curveCSV'].includes(op))return output(op);
  switch(op){
   case 'close':modal.close();break;
@@ -436,10 +440,10 @@ document.addEventListener('keydown',e=>{
 });
 modal.addEventListener('close',()=>{if(tab==='weiche')render();});
 window.addEventListener('beforeunload',event=>{
- if(dirty||drag||partDrag||document.activeElement?.matches('[data-key],#title,[data-pos],[data-partkey],[data-mw]')){event.preventDefault();event.returnValue=true;}
+ if(dirty||drag||partDrag||cadDrag||document.activeElement?.matches('[data-key],#title,[data-pos],[data-partkey],[data-mw]')){event.preventDefault();event.returnValue=true;}
 });
 window.cmReadyForUpdate=freeze=>{
- if(dirty||drag||partDrag||modal.open||printing||document.activeElement?.matches('[data-key],#title,[data-pos],[data-partkey],[data-mw]'))return false;
+ if(dirty||drag||partDrag||cadDrag||modal.open||printing||document.activeElement?.matches('[data-key],#title,[data-pos],[data-partkey],[data-mw]'))return false;
  if(freeze)document.body.inert=true;return true;
 };
 if(appApi){

@@ -107,7 +107,7 @@ globalThis.Chambers=(()=>{
     continue;
    }
    const d=c.driver;
-   if(!d.cut||!d.outer||!d.depth)errors.push(d.model+' benötigt Außen-Ø, Ausschnitt und Einbautiefe. In der Bibliothek ergänzen.');
+   if(!d.cut||!d.outer||!d.depth)errors.push(d.model+' benötigt '+[!d.outer&&'Außen-Ø',!d.cut&&'Ausschnitt',!d.depth&&'Einbautiefe'].filter(Boolean).join(', ')+'. Über Daten → Als Kopie ändern ergänzen.');
    if(d.depth>id)errors.push(d.model+' ist tiefer als der freie Innenraum.');
    positions.forEach(({x,y},j)=>entries.push({
     x,y,key:c.key,kind:c.key==='ht'?'tw':'extra',label:d.model+(c.qty>1?' '+(j+1):''),
