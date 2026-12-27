@@ -116,9 +116,21 @@ jobs:
           if ($proc.HasExited -or !$proc.MainWindowHandle) { throw 'No window' }
           $null = $proc.CloseMainWindow()
           if (!$proc.WaitForExit(30000)) { throw 'Exit timeout' }
-          $u = Start-Process -FilePath (Join-Path $dir 'Deinstallieren.exe') -ArgumentList '/S' -Wait -PassThru
+          # Simulate a delayed handle release after the main window closes.
+          $handle = [System.IO.File]::Open($exe, 'Open', 'Read', 'Read')
+          try {
+            $u = Start-Process -FilePath (Join-Path $dir 'Deinstallieren.exe') -ArgumentList '/S' -PassThru
+            Start-Sleep -Milliseconds 1800
+          } finally {
+            $handle.Dispose()
+          }
+          if (!$u.WaitForExit(60000)) { throw 'Timeout during uninstall' }
           for ($i=0; $i -lt 30 -and (Test-Path $exe); $i++) { Start-Sleep -Seconds 1 }
-          if ($u.ExitCode -or (Test-Path $exe)) { throw 'Uninstall failed' }
+          if ($u.ExitCode -or (Test-Path $exe)) {
+            Get-Process -Name CM-LautsprecherCAD -ErrorAction SilentlyContinue | Format-Table Id,Path
+            throw "Uninstall failed, exit $($u.ExitCode), file present $(Test-Path $exe)"
+          }
+          Write-Host 'PASS clean installation, launch and uninstall with delayed file release'
 
   publish:
     needs: windows-smoke

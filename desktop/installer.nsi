@@ -169,28 +169,35 @@ FunctionEnd
   ${EndIf}
 !macroend
 
-; Existing 0.9.0 has no application mutex. Opening the executable for
-; exclusive write tests whether its Windows image is still mapped. The
-; subsequent transaction also checks all renames for competing access.
+; Chromium subprocesses can release their executable after the window exits.
+; Never terminate a process or remove any files until exclusive access succeeds.
 !macro WaitForExit
-  StrCpy $Remaining 120
-  IfFileExists "$INSTDIR\CM-LautsprecherCAD.exe" poll done
+  StrCpy $Remaining 8
+  IfSilent longWait checkMode
+  checkMode:
+    StrCmp $UpdateMode 1 longWait checkFile
+  longWait:
+    StrCpy $Remaining 120
+  checkFile:
+    IfFileExists "$INSTDIR\CM-LautsprecherCAD.exe" poll done
   poll:
     System::Call 'kernel32::CreateFileW(w "$INSTDIR\CM-LautsprecherCAD.exe", i 0x40000000, i 0, p 0, i 3, i 0x80, p 0) p .r0'
     ${If} $0 <> -1
       System::Call 'kernel32::CloseHandle(p r0)'
       Goto done
     ${EndIf}
-    ${If} $UpdateMode == 1
-      IntOp $Remaining $Remaining - 1
-      ${If} $Remaining > 0
-        Sleep 250
-        Goto poll
-      ${EndIf}
-    ${Else}
-      MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(QuitApp)" /SD IDCANCEL IDRETRY poll
+    IntOp $Remaining $Remaining - 1
+    ${If} $Remaining > 0
+      Sleep 250
+      Goto checkFile
+    ${EndIf}
+    ${If} $UpdateMode != 1
+      MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(QuitApp)" /SD IDCANCEL IDRETRY retry
     ${EndIf}
     !insertmacro Fail 32 "$(Locked)"
+  retry:
+    StrCpy $Remaining 8
+    Goto checkFile
   done:
 !macroend
 Function WaitForExit
@@ -366,9 +373,16 @@ SectionEnd
 Section "Uninstall"
   SetShellVarContext current
   Call un.WaitForExit
+  StrCpy $Remaining 20
+  removeExe:
   ClearErrors
   Delete "$INSTDIR\CM-LautsprecherCAD.exe"
   ${If} ${Errors}
+    IntOp $Remaining $Remaining - 1
+    ${If} $Remaining > 0
+      Sleep 250
+      Goto removeExe
+    ${EndIf}
     !insertmacro Fail 32 "$(UninstallFailed)"
   ${EndIf}
   Call un.DissociateProject
