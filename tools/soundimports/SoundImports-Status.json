@@ -1,0 +1,17 @@
+{
+  "source": "https://www.soundimports.eu",
+  "time_utc": "2026-12-28T12:23:19.074958+00:00",
+  "catalog_complete": false,
+  "catalog_counts": {},
+  "unique_seen": 28,
+  "parsed": 28,
+  "new_profiles": 16,
+  "matched_existing": 4,
+  "matching_profiles_skipped": 1,
+  "existing_archive_skipped": 2,
+  "duplicate_or_existing_source": 0,
+  "review": 9,
+  "errors": {},
+  "ts_complete": 15,
+  "cad_complete": 13
+}
